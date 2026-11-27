@@ -1,31 +1,5 @@
 {
- "products": {
-  "gh2ci8g5xsz7": {
-   "n": "2009 PARIS",
-   "b": "Maison Margiela",
-   "p": 2111,
-   "op": 0,
-   "c": "Худі",
-   "t": "Знижка",
-   "s": [
-    "S",
-    "M",
-    "L",
-    "XL"
-   ],
-   "so": [],
-   "look": "",
-   "k": "hoodie",
-   "col": "#d9d2e6",
-   "img": "jw3zyx6g6md2cq-w",
-   "imgs": [
-    "jw3zyx6g6md2cq-w"
-   ],
-   "d": "",
-   "lookPos": 9,
-   "created": 1795789687920
-  }
- },
+ "products": {},
  "settings": {
   "orderUrl": "https://mason-orders.eliejahh.workers.dev/",
   "style": "archive",
@@ -37,5 +11,5 @@
   "cfToken": ""
  },
  "v": 1,
- "updated": 1795789689390
+ "updated": 1795789746963
 }
