@@ -6,8 +6,10 @@
   "font": "playfair",
   "bg": "white",
   "theme": "dark",
-  "night": true
+  "night": true,
+  "tsKey": "0x4AAAAAAGVzD15TZXgogyTi",
+  "cfToken": ""
  },
  "v": 1,
- "updated": 1795779625272
+ "updated": 1795789401261
 }
