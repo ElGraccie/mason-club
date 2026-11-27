@@ -1,85 +1,315 @@
 /*
  * Mason Club — обробник замовлень (Cloudflare Worker).
- * Сайт надсилає сюди замовлення, а цей код пересилає його менеджеру в Telegram.
- * Ключ бота зберігається тільки тут, у налаштуваннях Cloudflare, тому на сайті його ніхто не побачить.
  *
- * Що потрібно в Settings → Variables and Secrets:
- *   BOT_TOKEN  (Secret) — ключ бота від @BotFather
- *   CHAT_ID    (Text)   — куди слати замовлення; відкрий адресу цього обробника в браузері, і він підкаже число
+ * Що вміє:
+ *  - приймає замовлення з сайту і надсилає менеджеру в Telegram з кнопками статусу;
+ *  - перевіряє ціни, розміри й наявність за каталогом сайту (data/shop.json);
+ *  - захищає від спаму: невидима перевірка Cloudflare Turnstile і ліміт замовлень з однієї адреси;
+ *  - веде журнал замовлень (для таблиці в адмінці), якщо підключене сховище KV;
+ *  - публікує новий товар у канал за командою з адмінки;
+ *  - підказує міста й відділення Нової Пошти, якщо браузер покупця не дістає до неї напряму.
+ *
+ * Налаштування (Settings → Variables and Secrets / Bindings):
+ *   BOT_TOKEN         Secret   ключ бота від @BotFather (обов'язково)
+ *   CHAT_ID           Text     куди слати замовлення; відкрий адресу обробника в браузері, і він підкаже число
+ *   TURNSTILE_SECRET  Secret   секретний ключ Turnstile (необов'язково, вмикає захист від спаму)
+ *   CHANNEL_ID        Text     канал для автопостів (необов'язково, за замовчуванням @themasonclub)
+ *   NP_KEY            Secret   ключ API Нової Пошти (необов'язково)
+ *   ORDERS            KV-сховище (Bindings → KV namespace) — журнал замовлень і ліміт спаму (необов'язково)
  */
+const REPO = 'ElGraccie/mason-club';
+const SHOP_URL = `https://raw.githubusercontent.com/${REPO}/main/data/shop.json`;
+const SITE_URL = 'https://elgraccie.github.io/mason-club/';
 const MAX_ITEMS = 30;
+const RATE_MAX = 5;             // замовлень з однієї адреси
+const RATE_WINDOW = 10 * 60;    // за 10 хвилин
+const KEEP = 180 * 24 * 3600;   // журнал зберігається 180 днів
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, X-GH-Token',
+  'Access-Control-Max-Age': '86400',
+};
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' } });
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const str = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const money = (n) => Math.round(n).toLocaleString('uk-UA').replace(/ /g, ' ') + ' ₴';
+const kyivTime = (ts = Date.now()) =>
+  new Date(ts).toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 export default {
-  async fetch(request, env) {
-    const cors = {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    };
-    const json = (body, status = 200) =>
-      new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json; charset=utf-8' } });
-
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (request.method === 'GET') return setupPage(env, cors);
-    if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
-
-    let o;
-    try { o = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
-    if (!o || typeof o !== 'object') return json({ ok: false, error: 'bad_json' }, 400);
-    if (o.np) return novaPoshta(o.np, env, json); // підказки міст і відділень, якщо браузер не дістає до Нової Пошти напряму
-    if (!env.BOT_TOKEN || !env.CHAT_ID) return json({ ok: false, error: 'not_configured' }, 503);
-    if (o.hp) return json({ ok: true, id: 'MC-0000' }); // пастка для ботів: людина це поле не бачить
-
-    const str = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
-    const name = str(o.name, 80), phone = str(o.phone, 24), tg = str(o.tg, 40);
-    const city = str(o.city, 60), branch = str(o.branch, 80), comment = String(o.comment ?? '').trim().slice(0, 500);
-    const test = o.test === true;
-    const id = /^MC-[A-Z0-9]{4,8}$/.test(o.id) ? o.id : 'MC-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-    const items = (Array.isArray(o.items) ? o.items : []).slice(0, MAX_ITEMS).map((x) => ({
-      n: str(x && x.n, 80), b: str(x && x.b, 40), s: str(x && x.s, 12),
-      q: Math.max(1, Math.min(99, Math.round(+(x && x.q)) || 1)), p: Math.max(0, Math.round(+(x && x.p)) || 0),
-    })).filter((x) => x.n);
-
-    if (!test && (!name || phone.replace(/\D/g, '').length < 10 || !tg || !city || !branch || !items.length))
-      return json({ ok: false, error: 'missing_fields' }, 400);
-
-    const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const money = (n) => n.toLocaleString('uk-UA').replace(/ /g, ' ') + ' ₴';
-    const total = items.reduce((a, x) => a + x.p * x.q, 0);
-    const nick = /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg) ? tg.replace(/^@/, '') : '';
-    const lines = [
-      test ? '<b>Тестове замовлення</b> — так виглядатимуть справжні.' : `<b>Нове замовлення ${e(id)}</b>`,
-      '',
-      `<b>Ім’я:</b> ${e(name || '—')}`,
-      `<b>Телефон:</b> ${e(phone || '—')}`,
-      `<b>Telegram:</b> ${nick ? `<a href="https://t.me/${e(nick)}">@${e(nick)}</a>` : e(tg || '—')}`,
-      `<b>Нова Пошта:</b> ${e(city || '—')}, ${e(branch || '—')}`,
-      comment ? `<b>Коментар:</b> ${e(comment)}` : '',
-      '',
-      '<b>Товари:</b>',
-      ...items.map((x, i) => `${i + 1}. ${e(x.n)}${x.b ? ` (${e(x.b)})` : ''} — розмір ${e(x.s || '—')} × ${x.q} — ${money(x.p * x.q)}`),
-      '',
-      `<b>Разом:</b> ${money(total)}`,
-      'Передплата 100 ₴, решта при отриманні.',
-    ].filter((l, i, a) => !(l === '' && a[i - 1] === ''));
-
-    const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.CHAT_ID, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }),
-    });
-    const tgRes = await r.json().catch(() => ({}));
-    if (!r.ok || !tgRes.ok) return json({ ok: false, error: 'telegram', detail: tgRes.description || r.status }, 502);
-    return json({ ok: true, id });
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    try {
+      if (url.pathname === '/tg') return await telegramUpdate(request, env);
+      if (request.method === 'GET') {
+        if (url.pathname === '/orders') return await listOrders(request, env);
+        if (url.searchParams.has('hook')) return await connectButtons(url, env);
+        return await setupPage(url, env);
+      }
+      if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+      let o;
+      try { o = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
+      if (!o || typeof o !== 'object') return json({ ok: false, error: 'bad_json' }, 400);
+      if (o.np) return await novaPoshta(o.np, env);
+      if (o.post) return await channelPost(o.post, request, env);
+      return await newOrder(o, request, env, ctx);
+    } catch (e) {
+      return json({ ok: false, error: 'server', detail: String(e && e.message || e).slice(0, 200) }, 500);
+    }
   },
 };
 
-/* Нова Пошта: тільки пошук міст і відділень. NP_KEY (ключ API Нової Пошти) — необов'язковий */
+/* ---------- Telegram ---------- */
+async function tg(env, method, body) {
+  const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  return r.json().catch(() => ({ ok: false, description: 'bad response' }));
+}
+async function hookSecret(env) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('mason:' + env.BOT_TOKEN));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 48);
+}
+const STATUS = {
+  new: '🆕 Нове',
+  ok: '✅ Підтверджено',
+  sent: '📦 Відправлено',
+  no: '❌ Скасовано',
+};
+/* кнопки під замовленням: статус зверху, дії нижче; нік покупця й ТТН зберігаються в самих кнопках */
+function keyboard(st, nick, ttn, when) {
+  const rows = [];
+  if (nick) rows.push([{ text: `✉️ Написати @${nick}`, url: `https://t.me/${nick}` }]);
+  if (st !== 'new') rows.push([{ text: `${STATUS[st]}${when ? ' · ' + when : ''}`, callback_data: 'noop' }]);
+  if (ttn) rows.push([{ text: `🔎 ТТН ${ttn}`, url: `https://novaposhta.ua/tracking/?cargo_number=${ttn}` }]);
+  if (st === 'new') rows.push([{ text: '✅ Підтвердити', callback_data: 's:ok' }, { text: '❌ Скасувати', callback_data: 's:no' }]);
+  if (st === 'new' || st === 'ok') rows.push([{ text: '📦 Відправлено', callback_data: 's:sent' }]);
+  if (st === 'ok') rows.push([{ text: '❌ Скасувати', callback_data: 's:no' }]);
+  if (st === 'sent' && !ttn) rows.push([{ text: 'ℹ️ Відповідай на це повідомлення номером ТТН', callback_data: 'noop' }]);
+  if (st === 'sent' || st === 'no') rows.push([{ text: '↩️ Змінити статус', callback_data: 's:back' }]);
+  return { inline_keyboard: rows };
+}
+function readKeyboard(markup) {
+  let nick = '', ttn = '', st = 'new';
+  for (const row of (markup && markup.inline_keyboard) || []) for (const b of row) {
+    for (const [k, label] of Object.entries(STATUS)) if (b.callback_data === 'noop' && String(b.text).startsWith(label)) st = k;
+    const m1 = /^https:\/\/t\.me\/([A-Za-z0-9_]+)$/.exec(b.url || ''); if (m1) nick = m1[1];
+    const m2 = /cargo_number=(\d+)/.exec(b.url || ''); if (m2) ttn = m2[1];
+  }
+  return { nick, ttn, st };
+}
+
+async function telegramUpdate(request, env) {
+  if (!env.BOT_TOKEN || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== await hookSecret(env)) return new Response('no', { status: 403 });
+  const u = await request.json().catch(() => ({}));
+  const chatOk = (c) => c && String(c.id) === String(env.CHAT_ID);
+
+  const cq = u.callback_query;
+  if (cq && cq.message && chatOk(cq.message.chat)) {
+    const m = /^s:(ok|no|sent|back)$/.exec(cq.data || '');
+    if (!m) { await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id }); return new Response('ok'); }
+    const cur = readKeyboard(cq.message.reply_markup), { nick, ttn } = cur;
+    const st = m[1] === 'back' ? (cur.st === 'sent' ? 'ok' : 'new') : m[1];
+    await tg(env, 'editMessageReplyMarkup', {
+      chat_id: cq.message.chat.id, message_id: cq.message.message_id,
+      reply_markup: keyboard(st, nick, st === 'sent' ? ttn : '', kyivTime()),
+    });
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: STATUS[st] });
+    await saveStatus(env, cq.message.message_id, { st, ...(st === 'sent' ? {} : { ttn: '' }) });
+    return new Response('ok');
+  }
+
+  const msg = u.message;
+  if (msg && chatOk(msg.chat) && msg.reply_to_message && msg.reply_to_message.from && msg.reply_to_message.from.is_bot) {
+    const t = /(?:^|\D)(\d{14})(?:\D|$)/.exec(String(msg.text || '').replace(/\s+/g, ''));
+    if (t) {
+      const orig = msg.reply_to_message;
+      const { nick } = readKeyboard(orig.reply_markup);
+      await tg(env, 'editMessageReplyMarkup', {
+        chat_id: orig.chat.id, message_id: orig.message_id, reply_markup: keyboard('sent', nick, t[1], kyivTime()),
+      });
+      await tg(env, 'setMessageReaction', { chat_id: msg.chat.id, message_id: msg.message_id, reaction: [{ type: 'emoji', emoji: '👍' }] });
+      await saveStatus(env, orig.message_id, { st: 'sent', ttn: t[1] });
+    }
+  }
+  return new Response('ok');
+}
+
+/* ---------- журнал замовлень (KV) ---------- */
+const orderKey = (ts, id) => `o:${String(9999999999999 - ts).padStart(13, '0')}:${id}`;
+async function saveStatus(env, messageId, patch) {
+  if (!env.ORDERS) return;
+  const key = await env.ORDERS.get(`m:${messageId}`);
+  if (!key) return;
+  const { value, metadata } = await env.ORDERS.getWithMetadata(key);
+  if (!value) return;
+  const o = JSON.parse(value);
+  Object.assign(o, patch, { changed: Date.now() });
+  await env.ORDERS.put(key, JSON.stringify(o), { expirationTtl: KEEP, metadata: { ...(metadata || {}), st: o.st, ttn: o.ttn || '' } });
+}
+async function listOrders(request, env) {
+  if (!await isAdmin(request)) return json({ ok: false, error: 'auth' }, 401);
+  if (!env.ORDERS) return json({ ok: false, error: 'no_kv' });
+  const r = await env.ORDERS.list({ prefix: 'o:', limit: 200 });
+  return json({ ok: true, orders: r.keys.map((k) => k.metadata).filter(Boolean) });
+}
+
+/* ---------- адмін: ключ GitHub, який може змінювати репозиторій сайту ---------- */
+const adminCache = new Map();
+async function isAdmin(request) {
+  const token = request.headers.get('X-GH-Token') || '';
+  if (token.length < 20) return false;
+  const hit = adminCache.get(token);
+  if (hit && hit > Date.now()) return true;
+  const r = await fetch(`https://api.github.com/repos/${REPO}`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'mason-orders' },
+  });
+  if (!r.ok) return false;
+  const j = await r.json().catch(() => ({}));
+  const ok = !!(j.permissions && j.permissions.push);
+  if (ok) adminCache.set(token, Date.now() + 10 * 60 * 1000);
+  return ok;
+}
+
+/* ---------- нове замовлення ---------- */
+async function newOrder(o, request, env, ctx) {
+  if (!env.BOT_TOKEN || !env.CHAT_ID) return json({ ok: false, error: 'not_configured' }, 503);
+  if (o.hp) return json({ ok: true, id: 'MC-0000' }); // пастка для ботів: людина це поле не бачить
+  const test = o.test === true;
+  const admin = test && await isAdmin(request);
+  const ip = request.headers.get('CF-Connecting-IP') || '';
+
+  if (env.TURNSTILE_SECRET && !admin) {
+    const form = new FormData();
+    form.append('secret', env.TURNSTILE_SECRET);
+    form.append('response', str(o.ts, 2048));
+    if (ip) form.append('remoteip', ip);
+    const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).then((r) => r.json()).catch(() => ({}));
+    if (!v.success) return json({ ok: false, error: 'captcha' }, 403);
+  }
+  if (env.ORDERS && ip && !admin) {
+    const rk = `r:${ip}`, n = +(await env.ORDERS.get(rk)) || 0;
+    if (n >= RATE_MAX) return json({ ok: false, error: 'rate' }, 429);
+    await env.ORDERS.put(rk, String(n + 1), { expirationTtl: RATE_WINDOW });
+  }
+
+  const name = str(o.name, 80), phone = str(o.phone, 24), tgNick = str(o.tg, 40);
+  const city = str(o.city, 120), branch = str(o.branch, 200), comment = String(o.comment ?? '').trim().slice(0, 500);
+  const id = /^MC-[A-Z0-9]{4,8}$/.test(o.id) ? o.id : 'MC-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const items = (Array.isArray(o.items) ? o.items : []).slice(0, MAX_ITEMS).map((x) => ({
+    id: str(x && x.id, 40), n: str(x && x.n, 80), b: str(x && x.b, 40), s: str(x && x.s, 12),
+    q: Math.max(1, Math.min(99, Math.round(+(x && x.q)) || 1)), p: Math.max(0, Math.round(+(x && x.p)) || 0),
+  })).filter((x) => x.n);
+  if (!test && (!name || phone.replace(/\D/g, '').length < 10 || !tgNick || !city || !branch || !items.length))
+    return json({ ok: false, error: 'missing_fields' }, 400);
+
+  // звіряємо з каталогом сайту: ціна, розмір, наявність
+  const shop = await fetch(SHOP_URL, { cf: { cacheTtl: 30 } }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const products = (shop && shop.products) || {};
+  let total = 0;
+  const lines = items.map((x, i) => {
+    const p = x.id && products[x.id];
+    const warn = [];
+    let price = x.p;
+    if (!p) warn.push('немає в каталозі сайту — перевір');
+    else {
+      price = Math.max(0, Math.round(+p.p) || 0);
+      if (price !== x.p) warn.push(`у заявці була ціна ${money(x.p)}`);
+      const sizes = Array.isArray(p.s) ? p.s : [], sold = Array.isArray(p.so) ? p.so : [];
+      if (sizes.length && x.s && !sizes.includes(x.s)) warn.push(`розміру ${x.s} немає`);
+      if (sold.includes(x.s) || (!sizes.length && sold.includes('*'))) warn.push('розмір позначено проданим');
+    }
+    total += price * x.q;
+    const name = p ? str(p.n, 80) : x.n, brand = p ? str(p.b, 40) : x.b;
+    return `${i + 1}. ${esc(name)}${brand ? ` (${esc(brand)})` : ''} — розмір ${esc(x.s || '—')} × ${x.q} — ${money(price * x.q)}` +
+      (warn.length ? `\n    ⚠️ ${esc(warn.join('; '))}` : '');
+  });
+
+  const nick = /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tgNick) ? tgNick.replace(/^@/, '') : '';
+  const text = [
+    test ? '<b>Тестове замовлення</b> — так виглядатимуть справжні.' : `<b>Нове замовлення ${esc(id)}</b>`,
+    '',
+    `<b>Ім’я:</b> ${esc(name || '—')}`,
+    `<b>Телефон:</b> ${esc(phone || '—')}`,
+    `<b>Telegram:</b> ${nick ? '@' + esc(nick) : esc(tgNick || '—')}`,
+    `<b>Місто:</b> ${esc(city || '—')}`,
+    `<b>Нова Пошта:</b> ${esc(branch || '—')}`,
+    ...(comment ? [`<b>Коментар:</b> ${esc(comment)}`] : []),
+    '',
+    '<b>Товари:</b>',
+    ...(lines.length ? lines : ['—']),
+    '',
+    `<b>Разом:</b> ${money(total)} (за цінами сайту)`,
+    'Передплата 100 ₴, решта при отриманні.',
+  ].join('\n').slice(0, 4000);
+
+  const sent = await tg(env, 'sendMessage', {
+    chat_id: env.CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: keyboard('new', nick, '', ''),
+  });
+  if (!sent.ok) return json({ ok: false, error: 'telegram', detail: sent.description || '' }, 502);
+
+  if (env.ORDERS && !test) {
+    const ts = Date.now(), key = orderKey(ts, id);
+    const rec = { id, ts, name, phone, tg: nick ? '@' + nick : tgNick, city, branch, comment, items, total, st: 'new', ttn: '', msg: sent.result.message_id };
+    const meta = { id, t: ts, n: name.slice(0, 60), tg: rec.tg.slice(0, 40), c: city.slice(0, 60), sum: total, q: items.reduce((a, x) => a + x.q, 0), st: 'new', ttn: '' };
+    const save = Promise.all([
+      env.ORDERS.put(key, JSON.stringify(rec), { expirationTtl: KEEP, metadata: meta }),
+      env.ORDERS.put(`m:${sent.result.message_id}`, key, { expirationTtl: KEEP }),
+    ]);
+    ctx && ctx.waitUntil ? ctx.waitUntil(save) : await save;
+  }
+  return json({ ok: true, id });
+}
+
+/* ---------- автопост у канал ---------- */
+async function channelPost(p, request, env) {
+  if (!env.BOT_TOKEN) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!await isAdmin(request)) return json({ ok: false, error: 'auth' }, 401);
+  const chat = env.CHANNEL_ID || '@themasonclub';
+  const n = str(p.n, 80), b = str(p.b, 40), price = Math.round(+p.p) || 0, old = Math.round(+p.op) || 0;
+  const sizes = (Array.isArray(p.s) ? p.s : []).map((s) => str(s, 12)).filter(Boolean).slice(0, 12);
+  const sold = Array.isArray(p.so) ? p.so.map(String) : [];
+  const link = /^https:\/\/[^\s"<>]+$/.test(p.link || '') ? p.link : SITE_URL;
+  const desc = str(p.d, 400);
+  const caption = [
+    `<b>${esc(n)}</b>${b ? `\n${esc(b)}` : ''}`,
+    '',
+    `${old > price ? `<s>${money(old)}</s>  ` : ''}<b>${money(price)}</b>`,
+    sizes.length ? `Розміри: ${sizes.map((s) => (sold.includes(s) ? `<s>${esc(s)}</s>` : esc(s))).join(' · ')}` : '',
+    desc ? `\n${esc(desc)}` : '',
+  ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').slice(0, 1000);
+  const markup = { inline_keyboard: [[{ text: 'Замовити на сайті', url: link }]] };
+
+  let res;
+  if (p.img && typeof p.img === 'string' && p.img.length < 14_000_000) {
+    const bytes = Uint8Array.from(atob(p.img), (c) => c.charCodeAt(0));
+    const form = new FormData();
+    form.append('chat_id', chat);
+    form.append('caption', caption);
+    form.append('parse_mode', 'HTML');
+    form.append('reply_markup', JSON.stringify(markup));
+    form.append('photo', new Blob([bytes], { type: str(p.mime, 40) || 'image/jpeg' }), 'photo.' + (/png/.test(p.mime) ? 'png' : /webp/.test(p.mime) ? 'webp' : 'jpg'));
+    res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendPhoto`, { method: 'POST', body: form }).then((r) => r.json()).catch(() => ({}));
+  } else {
+    res = await tg(env, 'sendMessage', { chat_id: chat, text: caption, parse_mode: 'HTML', reply_markup: markup });
+  }
+  if (!res.ok) {
+    const d = String(res.description || '');
+    return json({ ok: false, error: /chat not found|not enough rights|not a member|administrator/i.test(d) ? 'channel_rights' : 'telegram', detail: d }, 502);
+  }
+  return json({ ok: true });
+}
+
+/* ---------- Нова Пошта: тільки пошук міст і відділень ---------- */
 const NP_METHODS = {
   searchSettlements: ['CityName', 'Limit', 'Page'],
   getWarehouses: ['CityRef', 'SettlementRef', 'FindByString', 'Limit', 'Page', 'Language', 'TypeOfWarehouseRef'],
 };
-async function novaPoshta(q, env, json) {
+async function novaPoshta(q, env) {
   const keys = NP_METHODS[q && q.method];
   if (!keys) return json({ success: false, error: 'method' }, 400);
   const props = {};
@@ -93,23 +323,45 @@ async function novaPoshta(q, env, json) {
   return json({ success: !!d.success, data: Array.isArray(d.data) ? d.data : [] });
 }
 
-/* Сторінка для налаштування: показує, чи все підключено, і підказує CHAT_ID */
-async function setupPage(env, cors) {
-  const page = (body) =>
-    new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mason Club — замовлення</title><body style="font:16px/1.5 system-ui;max-width:560px;margin:40px auto;padding:0 16px">${body}</body>`,
-      { headers: { ...cors, 'Content-Type': 'text/html; charset=utf-8' } });
+/* ---------- сторінка налаштування ---------- */
+const page = (body) =>
+  new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mason Club — замовлення</title><body style="font:16px/1.55 system-ui;max-width:600px;margin:40px auto;padding:0 16px">${body}</body>`,
+    { headers: { ...CORS, 'Content-Type': 'text/html; charset=utf-8' } });
+
+async function connectButtons(url, env) {
+  if (!env.BOT_TOKEN || !env.CHAT_ID) return page('<h2>Спершу додай BOT_TOKEN і CHAT_ID</h2>');
+  const r = await tg(env, 'setWebhook', {
+    url: `${url.origin}/tg`, secret_token: await hookSecret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true,
+  });
+  return page(r.ok
+    ? '<h2>Кнопки підключено ✓</h2><p>Тепер під кожним замовленням у Telegram будуть кнопки «Підтвердити», «Скасувати», «Відправлено». Щоб додати ТТН, дай відповідь на повідомлення із замовленням номером накладної.</p><p><a href="./">← Назад</a></p>'
+    : `<h2>Не вийшло підключити кнопки</h2><p>${esc(r.description || '')}</p>`);
+}
+
+async function setupPage(url, env) {
   if (!env.BOT_TOKEN) return page('<h2>Майже готово</h2><p>Додай секрет <b>BOT_TOKEN</b> (ключ бота від @BotFather) у Settings → Variables and Secrets і онови цю сторінку.</p>');
-  if (env.CHAT_ID) return page('<h2>Обробник замовлень працює ✓</h2><p>Встав адресу цієї сторінки в адмінці сайту: вкладка «Замовлення».</p>');
-  const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/getUpdates`);
-  const d = await r.json().catch(() => ({}));
-  if (!d.ok) return page('<h2>Ключ бота не підходить</h2><p>Перевір <b>BOT_TOKEN</b>: скопіюй його з @BotFather ще раз.</p>');
-  const seen = new Map();
-  for (const u of d.result || []) {
-    const c = (u.message || u.edited_message || u.channel_post || {}).chat;
-    if (c) seen.set(c.id, c.username ? '@' + c.username : c.title || c.first_name || '');
+  if (!env.CHAT_ID) {
+    const d = await tg(env, 'getUpdates', {});
+    if (!d.ok) return page('<h2>Не вдалося прочитати бота</h2><p>Перевір <b>BOT_TOKEN</b>: скопіюй його з @BotFather ще раз.</p>');
+    const seen = new Map();
+    for (const u of d.result || []) {
+      const c = (u.message || u.edited_message || u.channel_post || {}).chat;
+      if (c) seen.set(c.id, c.username ? '@' + c.username : c.title || c.first_name || '');
+    }
+    if (!seen.size) return page('<h2>Ще один крок</h2><p>З акаунта менеджера відкрий свого бота в Telegram, натисни <b>Start</b> (або напиши будь-що) і онови цю сторінку.</p>');
+    return page('<h2>Знайшов, хто писав боту</h2><p>Скопіюй число навпроти акаунта менеджера і додай його як змінну <b>CHAT_ID</b>:</p><ul>' +
+      [...seen].map(([id, who]) => `<li><b>${esc(who)}</b> — <code style="font-size:18px">${id}</code></li>`).join('') + '</ul>');
   }
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  if (!seen.size) return page('<h2>Ще один крок</h2><p>З акаунта менеджера відкрий свого бота в Telegram, натисни <b>Start</b> (або напиши будь-що) і онови цю сторінку.</p>');
-  return page('<h2>Знайшов, хто писав боту</h2><p>Скопіюй число навпроти акаунта менеджера і додай його як змінну <b>CHAT_ID</b>:</p><ul>' +
-    [...seen].map(([id, who]) => `<li><b>${esc(who)}</b> — <code style="font-size:18px">${id}</code></li>`).join('') + '</ul>');
+  const hook = await tg(env, 'getWebhookInfo', {});
+  const hooked = hook.ok && hook.result && hook.result.url === `${url.origin}/tg`;
+  const row = (ok, text) => `<li>${ok ? '✅' : '⬜️'} ${text}</li>`;
+  return page(`<h2>Обробник замовлень працює ✓</h2>
+<p>Встав адресу цієї сторінки в адмінці сайту: вкладка «Замовлення».</p>
+<ul style="padding-left:20px">
+${row(true, 'Замовлення надходять у Telegram')}
+${row(hooked, hooked ? 'Кнопки статусу підключені' : 'Кнопки статусу: <a href="?hook=1"><b>підключити</b></a>')}
+${row(!!env.TURNSTILE_SECRET, 'Захист від спаму (TURNSTILE_SECRET)')}
+${row(!!env.ORDERS, 'Журнал замовлень для адмінки (KV-сховище ORDERS)')}
+${row(true, `Автопост у канал ${esc(env.CHANNEL_ID || '@themasonclub')} — бот має бути адміністратором каналу`)}
+</ul>`);
 }

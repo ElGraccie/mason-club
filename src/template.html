@@ -771,6 +771,51 @@ html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#1
 .acl li b{font-weight:700;font-size:15px}.acl li small{color:var(--mute);font-size:12.5px;line-height:1.35}
 .acl li:hover,.acl li.on{background:rgba(127,127,127,.14)}
 .acl li.none{cursor:default;color:var(--mute);font-size:14px}.acl li.none:hover{background:none}
+/* coming soon */
+.soon{grid-column:1/-1;display:grid;justify-items:center;text-align:center;gap:14px;padding:72px 20px 80px;border:1px dashed var(--line);border-radius:28px}
+.soon b{font-size:clamp(44px,9vw,110px);line-height:.95;letter-spacing:-.02em}
+.soon p{margin:0;max-width:44ch;color:var(--mute);line-height:1.55}
+.soon .btn{margin-top:6px}
+#drop.is-soon .tools,#drop.is-soon #gEmpty{display:none}
+.gload{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.gload i{display:block;aspect-ratio:4/5;border-radius:20px;background:linear-gradient(100deg,rgba(127,127,127,.08) 30%,rgba(127,127,127,.18) 50%,rgba(127,127,127,.08) 70%);background-size:300% 100%;animation:gl 1.4s linear infinite}
+@keyframes gl{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.gload i{animation:none}}
+/* sold out */
+.card.sold .ph{filter:grayscale(.6);opacity:.72}
+.card .tag.sold{background:var(--ink);color:var(--on-ink,#111)}
+.szs span.x,.pvsz button.x{text-decoration:line-through;opacity:.38}
+.pvsz button.x{cursor:not-allowed}
+.pvadd:disabled{opacity:.45;cursor:not-allowed}
+.pvsold{margin:10px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
+.soldm{color:#e5484d;font-style:normal;font-weight:700}
+.fso{display:grid;gap:8px;margin:-4px 0 14px;font-size:13px;color:var(--mute)}
+.soq{display:flex;flex-wrap:wrap;gap:6px}
+.soq button{min-width:40px;height:32px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.soq button.x{text-decoration:line-through;opacity:.5;background:rgba(229,72,77,.16);border-color:rgba(229,72,77,.45)}
+.prow .soq{margin-top:6px}.prow .soq button{min-width:34px;height:28px;font-size:12px}
+/* admin: channel post, orders journal; checkout anti-spam */
+.chk{display:flex!important;align-items:center;gap:10px;font-size:14px;font-weight:600;margin:4px 0 14px;cursor:pointer}
+.chk input{width:18px;height:18px;min-height:0;accent-color:#fff}
+.chk[hidden]{display:none!important}
+.olh{margin:26px 0 10px}
+.olist{margin-top:12px}
+.otw{overflow-x:auto;border:1px solid rgba(255,255,255,.14);border-radius:14px}
+.otab{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.otab th,.otab td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.otab th{font-size:12px;opacity:.7;font-weight:600}
+.otab tr:last-child td{border-bottom:0}
+.otab small{display:block;opacity:.65;margin-top:2px}
+.otab a{color:inherit}
+.cots{margin:0 0 10px}.cots:empty{display:none}
+/* archive: brand collage behind the page, the sky fades into it */
+.brandbg{display:none}
+html[data-style=archive] .brandbg{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0b0b0b}
+.brandbg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:.95}
+.brandbg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(11,11,11,.28) 0%,rgba(11,11,11,.62) 70%,rgba(11,11,11,.82) 100%)}
+html[data-style=archive] body>.sky2{background:linear-gradient(180deg,#0b0b0b 0,rgba(11,11,11,.86) 220px,rgba(11,11,11,.2) 620px,rgba(11,11,11,.2) calc(100% - 520px),rgba(11,11,11,.9) 100%)}
+html[data-style=archive] body>.sky2 .wisp{opacity:.08!important}
+@media(max-width:700px){.brandbg img{object-position:58% 50%}}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -839,6 +884,7 @@ html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#1
   </div>
 </section>
 
+<div class="brandbg" aria-hidden="true"><img src="__BB__" alt=""></div>
 <div class="sky2">
 <div class="far" id="st3"></div>
 <div class="wisp" style="width:36vw;left:-18vw;top:14%;opacity:.16"><img src="__D3__" alt="" style="--d:60s"></div>
@@ -974,7 +1020,7 @@ html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#1
       <div class="pvpr" id="pvPr"></div>
       <div class="pvsz-h"><span>Розмір</span><button class="lnk" type="button" data-size>Розмірна сітка</button></div>
       <div class="pvsz" id="pvSz" role="radiogroup" aria-label="Розмір"></div>
-      <button class="btn d pvadd" id="pvAdd" type="button">У кошик</button>
+      <button class="btn d pvadd" id="pvAdd" type="button">У кошик</button><p class="pvsold" id="pvSold" hidden>Усі розміри розібрали. Напиши менеджеру — можливо, привеземо ще.</p>
       <p class="pvd" id="pvD"></p>
       <ul class="pvperks"><li>Доставка Новою Поштою за 1–2 дні</li><li>Передплата 100 ₴, решта при отриманні</li><li>Примірка у відділенні перед оплатою</li></ul>
     </div>
@@ -1008,6 +1054,7 @@ html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#1
       <label><span>Коментар <small>необов’язково</small></span><textarea id="coM" rows="2" maxlength="500" placeholder="Наприклад, коли зручно отримати"></textarea></label>
       <input class="hp" id="coHp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cosum" id="coSum"></div>
+      <div class="cots" id="coTs"></div>
     </div>
     <div class="df"><button class="btn d" id="coGo" type="submit">Підтвердити замовлення</button><p class="note dfn" id="coMsg" role="status" aria-live="polite"></p>
       <div class="cofail" id="coFail" hidden><p>Не вдалося надіслати автоматично. Надішли замовлення менеджеру в Telegram — ми вже скопіювали його, просто встав у чат.</p><a class="btn o" id="coTg" href="https://t.me/masonclubb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3-15.2c.2-1-.8-1.8-1.9-1.4Z"/><path d="m7.6 14.1 9.6-6.4-7.3 7.6"/></svg>Надіслати в Telegram</a></div>
@@ -1067,8 +1114,10 @@ html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#1
         <div class="two"><label>Ціна, ₴<input id="fP" type="number" min="1" step="1" inputmode="numeric" placeholder="2299"></label><label>Стара ціна, ₴<input id="fOP" type="number" min="0" step="1" inputmode="numeric" placeholder="для знижки"></label></div>
         <div class="two"><label>Категорія<input id="fC" list="catList" maxlength="40" placeholder="Худі" autocomplete="off"></label><label>Позначка<select id="fT"><option value="">Без позначки</option><option>Новинка</option><option>Хіт</option><option>Останні</option><option>Знижка</option></select></label></div>
         <label>Розміри, через кому<input id="fS" value="S, M, L, XL" maxlength="120" autocomplete="off"></label>
+        <div class="fso"><span>Продані розміри — натисни, щоб позначити:</span><div id="fSo" class="soq"></div></div>
         <label>Опис (необов’язково)<textarea id="fD" rows="3" maxlength="1200" placeholder="Тканина, посадка, на кого розмір на фото"></textarea></label>
         <details><summary>Немає фото? Обери намальований силует</summary><div class="two"><label>Тип<select id="fK"></select></label><label>Колір<input id="fCol" type="color" value="#d9d2e6"></label></div></details>
+        <label class="chk" id="fPostW"><input type="checkbox" id="fPost" checked> Опублікувати в каналі @themasonclub</label>
         <div class="pfb"><button class="btn d" id="fSave" type="submit">Додати на сайт</button><button class="btn o" type="button" id="fCancel" hidden>Скасувати</button></div>
         <p class="note fmsg" id="fMsg" role="status" aria-live="polite"></p>
       </form>
@@ -1107,16 +1156,22 @@ html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#1
       <h4>Замовлення в Telegram</h4>
       <p class="note">Коли покупець натискає «Підтвердити замовлення», сайт сам надсилає замовлення менеджеру в Telegram через вашого бота. Поки адреси немає, у покупця відкривається чат з менеджером, а замовлення копіюється, щоб його вставити.</p>
       <div class="pf"><label>Адреса обробника замовлень<input id="oUrl" maxlength="200" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://mason-orders.….workers.dev"></label>
+        <label>Захист від спаму: Turnstile Site Key <small>необов’язково</small><input id="oTs" maxlength="80" autocomplete="off" spellcheck="false" placeholder="0x4AAAAAAA…"></label>
+        <label>Статистика: токен Cloudflare Web Analytics <small>необов’язково</small><input id="oCf" maxlength="80" autocomplete="off" spellcheck="false" placeholder="32 символи з коду, який дає Cloudflare"></label>
         <div class="pfb"><button class="btn d" id="oSave" type="button">Зберегти</button><button class="btn o" id="oTest" type="button">Надіслати тестове</button></div>
         <p class="note fmsg" id="oMsg" role="status" aria-live="polite"></p></div>
-      <details class="ghhow"><summary>Як налаштувати (безкоштовно, хвилин 10)</summary><ol>
-        <li>У Telegram відкрий <b>@BotFather</b> → <b>/newbot</b> → дай назву, наприклад «Mason Club замовлення» → скопіюй ключ (token).</li>
-        <li>З акаунта менеджера відкрий нового бота й натисни <b>Start</b>.</li>
-        <li>Зайди на dash.cloudflare.com → <b>Workers &amp; Pages</b> → <b>Create</b> → Worker (Hello World), назви <b>mason-orders</b> → <b>Deploy</b>.</li>
-        <li><b>Edit code</b> → заміни все кодом з файлу <a href="https://github.com/ElGraccie/mason-club/blob/main/worker/orders.js" target="_blank" rel="noopener">worker/orders.js</a> → <b>Deploy</b>.</li>
-        <li><b>Settings</b> → <b>Variables and Secrets</b> → Add: тип <b>Secret</b>, назва <b>BOT_TOKEN</b>, значення — ключ бота.</li>
-        <li>Відкрий адресу обробника в браузері — він покаже число для акаунта менеджера. Додай змінну <b>CHAT_ID</b> з цим числом.</li>
-        <li>Встав адресу обробника сюди, натисни «Зберегти», потім «Надіслати тестове».</li>
+      <h4 class="olh">Журнал замовлень</h4>
+      <div class="pfb"><button class="btn o" id="oLoad" type="button">Показати замовлення</button></div>
+      <div class="olist" id="oList"></div>
+      <details class="ghhow"><summary>Як налаштувати обробник (безкоштовно)</summary><ol>
+        <li>У Telegram відкрий <b>@BotFather</b> → <b>/newbot</b> → скопіюй ключ бота. З акаунта менеджера відкрий бота й натисни <b>Start</b>.</li>
+        <li>На dash.cloudflare.com → <b>Workers &amp; Pages</b> → <b>Create</b> → <b>Start with Hello World!</b>, назви <b>mason-orders</b> → <b>Deploy</b> → <b>Edit code</b> → встав код з <a href="https://github.com/ElGraccie/mason-club/blob/main/worker/orders.js" target="_blank" rel="noopener">worker/orders.js</a> → <b>Deploy</b>.</li>
+        <li><b>Settings → Variables and Secrets</b>: секрет <b>BOT_TOKEN</b>. Відкрий адресу обробника — він покаже число для <b>CHAT_ID</b>.</li>
+        <li><b>Кнопки статусу й ТТН</b>: відкрий адресу обробника й натисни «підключити».</li>
+        <li><b>Автопост у канал</b>: додай бота в адміністратори @themasonclub з правом публікувати.</li>
+        <li><b>Журнал замовлень</b>: Storage &amp; Databases → <b>KV</b> → Create namespace <b>mason-orders</b>. В обробнику: <b>Settings → Bindings → Add → KV namespace</b>, назва змінної <b>ORDERS</b>.</li>
+        <li><b>Захист від спаму</b>: <b>Turnstile</b> → Add widget, домен <b>elgraccie.github.io</b>, режим Managed. Site Key встав сюди, Secret Key — в обробник як секрет <b>TURNSTILE_SECRET</b>.</li>
+        <li><b>Статистика</b>: <b>Web Analytics</b> → Add a site → elgraccie.github.io → скопіюй з коду значення <b>token</b> і встав сюди.</li>
       </ol></details>
     </div>
   </div>
@@ -1152,15 +1207,16 @@ const SAMPLE=[
 const SB={s1:'Rick Owens',s2:'ERD',s3:'Vetements',s4:'Balenciaga',s5:'Rick Owens',s6:'Maison Margiela',s7:'Supreme',s8:'Stone Island'};
 const BRANDS0=['ERD','Supreme','Vetements','Rick Owens','Balenciaga','Maison Margiela','Essentials','Stone Island','Chrome Hearts','Acne Studios'];
 SAMPLE.forEach(s=>{s.b=SB[s.id];s.d='Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.'});
-let P=SAMPLE.slice(),realMode=false,curCat='Все';
+const liveGH=!(window.claude&&typeof window.claude.use==='function')&&/^https?:$/.test(location.protocol);
+let P=liveGH?[]:SAMPLE.slice(),realMode=false,curCat='Все',soon=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(+n||0).toLocaleString('uk-UA').replace(/ |,/g,' ')+' ₴';
 const getP=id=>P.find(p=>p.id===id);
 const fine=matchMedia('(pointer: fine)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isNight=()=>document.documentElement.classList.contains('night');
 const isArch=()=>document.documentElement.dataset.style==='archive';
-const IMG=k=>(/^D[1-4]$/.test(k)&&(isArch()?A['G'+k[1]]:(isNight()&&A['N'+k[1]])))||A[k];
-function paintImgs(){document.querySelectorAll('[data-a]').forEach(i=>{const s=IMG(i.dataset.a);if(i.src!==s)i.src=s});document.documentElement.style.setProperty('--cl4',`url(${IMG('D4')})`)}
+const IMG=k=>k==='BB'&&!isArch()?'':(/^D[1-4]$/.test(k)&&(isArch()?A['G'+k[1]]:(isNight()&&A['N'+k[1]])))||A[k];
+function paintImgs(){document.querySelectorAll('[data-a]').forEach(i=>{const s=IMG(i.dataset.a);if(s&&i.src!==s)i.src=s});document.documentElement.style.setProperty('--cl4',`url(${IMG('D4')})`)}
 paintImgs();
 /* heading fonts the owner can pick in the admin panel (all with Ukrainian letters) */
 const FONTS={
@@ -1249,9 +1305,9 @@ const S={
   if(!assets)throw{code:'not_granted'};
   const r=await assets.upload(blob,{type:['image/webp','image/jpeg','image/png','image/gif'].includes(blob.type)?blob.type:'image/jpeg'});return{id:r.id}},
  async saveProduct(id,data,add,drop){
-  if(onGH){const nid=id||rid(12);return ghCommit((id?'Зміна товару: ':'Новий товар: ')+data.n,st=>{st.products[nid]=data},[...add,...drop.map(dropEntry)])}
-  const col=db.collection('products');await(id?col.doc(id):col.doc()).set(data);
-  if(assets)for(const old of drop){try{await assets.delete(old)}catch(_){}}},
+  if(onGH){const nid=id||rid(12);await ghCommit((id?'Зміна товару: ':'Новий товар: ')+data.n,st=>{st.products[nid]=data},[...add,...drop.map(dropEntry)]);return nid}
+  const col=db.collection('products'),ref=id?col.doc(id):col.doc();await ref.set(data);
+  if(assets)for(const old of drop){try{await assets.delete(old)}catch(_){}}return ref.id||id},
  async delProduct(p){
   if(onGH)return ghCommit('Видалено товар: '+p.n,st=>{delete st.products[p.id]},(p.imgs||[]).map(dropEntry));
   await db.collection('products').doc(p.id).delete();if(assets)for(const id of p.imgs||[]){try{await assets.delete(id)}catch(_){}}},
@@ -1273,7 +1329,7 @@ async function ghLoad(){
  try{let j=null;
   if(ghTok){const r=await ghRaw(GH.branch);if(r.ok)j=await r.json();else if(r.status===404)j={};else if(r.status===401){ghLogout();toast('Ключ GitHub більше не діє — увійди в адмінку знову')}}
   if(!j){const r=await fetch(`${GH.file}?t=${Math.floor(Date.now()/6e4)}`,{cache:'no-store'});if(r.ok)j=await r.json()}
-  if(j)applyData(j)}catch(e){}}
+  if(j)applyData(j);else if(liveGH&&!realMode){soon=true;renderShop()}}catch(e){if(liveGH&&!realMode){soon=true;renderShop()}}}
 
 /* product picture: uploaded photo, or a drawn silhouette */
 const okImg=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,80}$/.test(v);
@@ -1293,14 +1349,15 @@ function renderShop(){
  if(!cats.includes(curCat))curCat='Все';
  $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
  $('#ftCats').innerHTML=cats.slice(1,6).map(c=>`<a href="#drop" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
- $('#grid').innerHTML=P.map((p,i)=>`<article class="card" data-c="${esc(p.c)}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})">
- <button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${okImg(p.img)?'':`<img class="pc" src="${IMG('D4')}" alt="">`}${vis(p,'g')}${p.t?`<span class="tag${isHot(p)?' hot':''}">${esc(p.t)}</span>`:''}${p.imgs&&p.imgs.length>1?`<span class="nph">${p.imgs.length} фото</span>`:''}</button>
+ $('#grid').innerHTML=P.map((p,i)=>`<article class="card${soldAll(p)?' sold':''}" data-c="${esc(p.c)}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})">
+ <button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${okImg(p.img)?'':`<img class="pc" src="${IMG('D4')}" alt="">`}${vis(p,'g')}${soldAll(p)?'<span class="tag sold">Продано</span>':p.t?`<span class="tag${isHot(p)?' hot':''}">${esc(p.t)}</span>`:''}${p.imgs&&p.imgs.length>1?`<span class="nph">${p.imgs.length} фото</span>`:''}</button>
  <span class="brd">${esc(p.b||'')}</span><button class="nm" data-open="${esc(p.id)}" title="${esc(p.n)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}</div>
- <div class="szs">${p.s.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
- <button class="add" data-open="${esc(p.id)}">Обрати розмір</button></article>`).join('')||'<p class="note">Скоро тут з’являться товари.</p>';
+ <div class="szs">${p.s.map(s=>`<span${isSold(p,s)?' class="x" title="Продано"':''}>${esc(s)}</span>`).join('')}</div>
+ <button class="add" data-open="${esc(p.id)}">${soldAll(p)?'Продано':'Обрати розмір'}</button></article>`).join('')||(soon?`<div class="soon"><b class="disp">Скоро дроп</b><p>Нові речі вже в дорозі. Підпишись на канал, щоб першим побачити дроп і встигнути забрати свій розмір.</p><a class="btn d" href="https://t.me/themasonclub" target="_blank" rel="noopener">Наш канал</a></div>`:'<div class="gload" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
+ $('#drop').classList.toggle('is-soon',soon);
  applyFilter();
- $('#sampleNote').hidden=realMode;
- const k=P.length,m10=k%10,m100=k%100,w=m10===1&&m100!==11?'річ':m10>=2&&m10<=4&&(m100<12||m100>14)?'речі':'речей';$('#stock').textContent=`${k} ${w} у наявності`;$('#stockN').textContent=k;$('#stockW').textContent=`${w} у наявності`;
+ $('#sampleNote').hidden=realMode||liveGH;
+ const k=P.length,m10=k%10,m100=k%100,w=m10===1&&m100!==11?'річ':m10>=2&&m10<=4&&(m100<12||m100>14)?'речі':'речей';if(!k&&liveGH){$('#stock').textContent=soon?'Скоро новий дроп':'Завантажую каталог…';$('#stockN').textContent='NEW';$('#stockW').textContent='скоро дроп'}else{$('#stock').textContent=`${k} ${w} у наявності`;$('#stockN').textContent=k;$('#stockW').textContent=`${w} у наявності`}
  renderLooks();renderBrands();watch(document);
 }
 function brandList(){const own=[...new Set(P.map(p=>p.b).filter(Boolean))];return own.length?own:BRANDS0}
@@ -1332,6 +1389,9 @@ if(fine&&!reduce){let tp=null,te=null;
 let cart=[];try{cart=JSON.parse(localStorage.getItem('mason_cart2')||'[]');if(!Array.isArray(cart))cart=[]}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('mason_cart2',JSON.stringify(cart))}catch(e){}};
 const items=()=>cart.map((x,i)=>({x,i,p:getP(x.id)})).filter(o=>o.p);
+/* stock: sizes marked sold in the admin; a product with no sizes is sold as a whole ('*') */
+const isSold=(p,s)=>!!p&&Array.isArray(p.so)&&(p.so.includes(s)||(!p.s.length&&p.so.includes('*')));
+const soldAll=p=>!!p&&Array.isArray(p.so)&&p.so.length>0&&(p.s.length?p.s.every(s=>p.so.includes(s)):p.so.includes('*'));
 const total=()=>items().reduce((a,o)=>a+o.x.q*o.p.p,0);
 function add(id,s){const f=cart.find(x=>x.id===id&&x.s===s);f?f.q++:cart.push({id,s,q:1});save();render(true);
  const p=getP(id);toast(`Додано: ${p.n}, ${s}`);}
@@ -1340,7 +1400,7 @@ function render(bump){
  if(bump){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
  $('#tot').textContent=fmt(total());$('#checkout').classList.toggle('off',!n);
  $('#dl').innerHTML=n?its.map(({x,i,p})=>`<div class="it"><div class="mini">${vis(p,'')}</div>
-  <div><button class="ln" data-open="${esc(p.id)}"><b>${esc(p.n)}</b></button><small>Розмір ${esc(x.s)}</small><div class="qty"><button data-q="-1" data-i="${i}" aria-label="Менше">−</button><span style="min-width:24px;text-align:center">${x.q}</span><button data-q="1" data-i="${i}" aria-label="Більше">+</button></div></div>
+  <div><button class="ln" data-open="${esc(p.id)}"><b>${esc(p.n)}</b></button><small>Розмір ${esc(x.s)}${isSold(p,x.s)?' · <em class="soldm">вже продано</em>':''}</small><div class="qty"><button data-q="-1" data-i="${i}" aria-label="Менше">−</button><span style="min-width:24px;text-align:center">${x.q}</span><button data-q="1" data-i="${i}" aria-label="Більше">+</button></div></div>
   <div style="text-align:right"><div class="pr">${fmt(p.p*x.q)}</div><button class="rm" data-rm="${i}">Прибрати</button></div></div>`).join('')
   :`<div class="empty"><img src="${IMG('D4')}" alt="">Тут поки що лише хмари.<br>Додай щось із каталогу.</div>`;}
 $('#dl').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openCart(false);openProduct(o.dataset.open);return}const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
@@ -1350,13 +1410,19 @@ const openCart=o=>{if(o&&typeof dvNow!=='undefined'&&dvNow==='done')dView('cart'
 $('#cartBtn').onclick=()=>openCart(true);$('#dclose').onclick=$('#ov').onclick=()=>openCart(false);
 /* checkout: the buyer fills in delivery details and the site sends the order to the manager's Telegram */
 const coF=$('#coForm'),coMsg=t=>{$('#coMsg').textContent=t},CO=['coN','coP','coT','coC','coB','coM'];
-let orderUrl='',coBusy=false,lastOrder=null,dvNow='cart';
+let orderUrl='',tsKey='',tsTok='',tsW=null,tsLoad=null,coBusy=false,lastOrder=null,dvNow='cart';
 function dView(v){dvNow=v;$('#dvCart').hidden=v!=='cart';coF.hidden=v!=='form';$('#coDone').hidden=v!=='done';
  $('#dT').textContent=v==='form'?'Оформлення':v==='done'?'Готово':'Кошик';
- if(v==='form'){fillBuyer();coSumm();coMsg('');$('#coFail').hidden=true;coF.querySelector('.cob').scrollTop=0;if(fine)setTimeout(()=>{const f=CO.map(k=>$('#'+k)).find(x=>!x.value);if(f)f.focus({preventScroll:true})},420)}}
+ if(v==='form'){fillBuyer();coSumm();tsInit();coMsg('');$('#coFail').hidden=true;coF.querySelector('.cob').scrollTop=0;if(fine)setTimeout(()=>{const f=CO.map(k=>$('#'+k)).find(x=>!x.value);if(f)f.focus({preventScroll:true})},420)}}
 function fillBuyer(){let b={};try{b=JSON.parse(localStorage.getItem('mason_buyer')||'{}')||{}}catch(_){}CO.forEach(k=>{const el=$('#'+k);if(!el.value&&typeof b[k]==='string'&&k!=='coM')el.value=b[k]});if(!npCity&&b.coCref&&$('#coC').value===b.coC)npCity={ref:b.coCref,name:b.coC}}
 function coSumm(){const its=items(),n=its.reduce((a,o)=>a+o.x.q,0);
  $('#coSum').innerHTML=`<div class="row"><span>${n} ${n===1?'річ':n>1&&n<5?'речі':'речей'}</span><b class="pr">${fmt(total())}</b></div><small>Передплата 100 ₴, решта — при отриманні. Менеджер напише тобі в Telegram, щоб підтвердити.</small>`}
+/* invisible anti-spam check (Cloudflare Turnstile), only when the admin set a site key */
+function tsInit(){if(!tsKey||tsW!==null)return;
+ if(!tsLoad)tsLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>{tsLoad=null});
+ tsLoad.then(()=>{if(tsW!==null||!window.turnstile)return;try{tsW=turnstile.render('#coTs',{sitekey:tsKey,theme:isArch()||isNight()?'dark':'light',size:'flexible',appearance:'interaction-only',language:'uk',callback:x=>{tsTok=x},'expired-callback':()=>{tsTok=''},'error-callback':()=>{tsTok=''}})}catch(_){}})}
+async function tsToken(){if(!tsKey)return'';for(let i=0;i<20&&!tsTok;i++){try{if(window.turnstile&&tsW!==null){const r=turnstile.getResponse(tsW);if(r){tsTok=r;break}}}catch(_){}await new Promise(r=>setTimeout(r,250))}return tsTok}
+function tsReset(){tsTok='';try{if(window.turnstile&&tsW!==null)turnstile.reset(tsW)}catch(_){}}
 const digits=s=>String(s).replace(/\D/g,'');
 function normPhone(s){let d=digits(s);if(d.length===10&&d[0]==='0')d='38'+d;else if(d.length===9)d='380'+d;return d.length>=11&&d.length<=13?'+'+d:''}
 function normTg(s){s=String(s).trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'');return/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(s)?'@'+s.replace(/^@/,''):''}
@@ -1412,22 +1478,26 @@ $('#cdTg').addEventListener('click',()=>{if(lastOrder)copyOrder(lastOrder)});
 coF.addEventListener('input',e=>{const l=e.target.closest('label');if(l&&l.classList.contains('bad')){l.classList.remove('bad');if(!coF.querySelector('label.bad'))coMsg('')}});
 coF.addEventListener('submit',async e=>{e.preventDefault();if(coBusy)return;
  const its=items();if(!its.length){dView('cart');return}
+ const gone=its.filter(({x,p})=>isSold(p,x.s));if(gone.length){coMsg(`«${gone[0].p.n}», розмір ${gone[0].x.s}, вже продано — прибери з кошика.`);return}
  const v={name:$('#coN').value.trim(),phone:normPhone($('#coP').value),tg:normTg($('#coT').value),city:$('#coC').value.trim(),branch:$('#coB').value.trim(),comment:$('#coM').value.trim()};
  const bad=[];if(v.name.length<3)bad.push(['coN','ім’я та прізвище']);if(!v.phone)bad.push(['coP','телефон']);if(!v.tg)bad.push(['coT','Telegram']);if(!v.city)bad.push(['coC','місто']);if(!v.branch)bad.push(['coB','відділення']);
  CO.forEach(k=>$('#'+k).closest('label').classList.toggle('bad',bad.some(b=>b[0]===k)));
  if(bad.length){const tgBad=bad.length===1&&bad[0][0]==='coT'&&$('#coT').value.trim();coMsg(tgBad?'Вкажи нік у Telegram, наприклад @ivan_petr — без номера телефону.':'Заповни: '+bad.map(b=>b[1]).join(', ')+'.');$('#'+bad[0][0]).focus();return}
  try{localStorage.setItem('mason_buyer',JSON.stringify({coN:v.name,coP:$('#coP').value.trim(),coT:$('#coT').value.trim(),coC:v.city,coB:v.branch,coCref:npCity&&npCity.name===v.city?npCity.ref:''}))}catch(_){}
- const o={id:'MC-'+rid(5).toUpperCase(),...v,hp:$('#coHp').value,items:its.map(({x,p})=>({n:p.n,b:p.b||'',s:x.s,q:x.q,p:p.p})),total:total(),site:location.href};lastOrder=o;
+ const o={id:'MC-'+rid(5).toUpperCase(),...v,hp:$('#coHp').value,items:its.map(({x,p})=>({id:p.id,n:p.n,b:p.b||'',s:x.s,q:x.q,p:p.p})),total:total(),site:location.href};lastOrder=o;
  if(!orderUrl){copyOrder(o);window.open('https://t.me/masonclubb','_blank','noopener');
   $('#cdT').textContent='Майже готово';$('#cdP').textContent=`Замовлення ${o.id} скопійоване. У Telegram відкрився чат з менеджером — встав замовлення і надішли.`;$('#cdTg').hidden=false;dView('done');return}
- coBusy=true;$('#coGo').disabled=true;$('#coFail').hidden=true;coMsg('Надсилаю замовлення…');
- const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);
- try{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ac.signal});const d=await r.json().catch(()=>({}));
-  if(!r.ok||!d.ok)throw 0;
+ coBusy=true;$('#coGo').disabled=true;$('#coFail').hidden=true;coMsg(tsKey&&!tsTok?'Секунду — перевіряємо, що ти не бот…':'Надсилаю замовлення…');
+ const ac=new AbortController();let tm=0;
+ try{o.ts=await tsToken();coMsg('Надсилаю замовлення…');tm=setTimeout(()=>ac.abort(),15000);
+  const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:ac.signal});const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.ok)throw d.error||'net';
   cart=[];save();render();$('#coM').value='';
   $('#cdT').textContent='Замовлення надіслано';$('#cdP').textContent=`Номер ${o.id}. Менеджер напише тобі в Telegram (${o.tg}), щоб підтвердити наявність і розмір. Передплата 100 ₴, решта — при отриманні.`;$('#cdTg').hidden=true;dView('done')}
- catch(_){coMsg('');copyOrder(o);$('#coFail').hidden=false}
- finally{clearTimeout(tm);coBusy=false;$('#coGo').disabled=false}});
+ catch(err){coMsg('');copyOrder(o);
+  $('#coFail p').textContent=err==='rate'?'Забагато замовлень за короткий час. Надішли це замовлення менеджеру в Telegram — ми вже скопіювали його, просто встав у чат.':err==='captcha'?'Не вдалося перевірити, що ти не бот. Надішли замовлення менеджеру в Telegram — ми вже скопіювали його, просто встав у чат.':'Не вдалося надіслати автоматично. Надішли замовлення менеджеру в Telegram — ми вже скопіювали його, просто встав у чат.';
+  $('#coFail').hidden=false}
+ finally{clearTimeout(tm);tsReset();coBusy=false;$('#coGo').disabled=false}});
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 
 /* mobile nav */
@@ -1448,8 +1518,8 @@ function renderLooks(){
  lr.scrollLeft=0;requestAnimationFrame(lookNav);
 }
 lr.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openProduct(o.dataset.open);return}const b=e.target.closest('[data-look]');if(!b)return;
- b.dataset.look.split(',').forEach(i=>{const p=getP(i);if(!p)return;const s=p.s[Math.min(1,p.s.length-1)]||'—',f=cart.find(x=>x.id===p.id&&x.s===s);
-  f?f.q++:cart.push({id:p.id,s,q:1})});save();render(true);toast('Образ додано в кошик');});
+ let skip=0;b.dataset.look.split(',').forEach(i=>{const p=getP(i);if(!p)return;if(soldAll(p)){skip++;return}const free=p.s.filter(s=>!isSold(p,s)),s=free[Math.min(1,free.length-1)]||'—',f=cart.find(x=>x.id===p.id&&x.s===s);
+  f?f.q++:cart.push({id:p.id,s,q:1})});save();render(true);toast(skip?'Образ додано в кошик, крім проданих речей':'Образ додано в кошик');});
 /* pages = how many whole-card positions the row can scroll to */
 const cardW=()=>{const c=lr.querySelector('.look');return c?c.getBoundingClientRect().width+18:1};
 const lPages=()=>{const n=lr.children.length,per=Math.max(1,Math.round((lr.clientWidth+18)/cardW()));return Math.max(1,n-per+1)};
@@ -1514,7 +1584,6 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;const 
  $('#pvN').textContent=p.n;$('#pvB').textContent=p.b||'';$('#pvCrumb').textContent=`Каталог / ${p.c}`;document.title=`${p.n} — Mason Club`;setLd(p);$('#pvPr').innerHTML=(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p);
  renderSizes();
  $('#pvD').textContent=p.d||'';$('#pvD').hidden=!p.d;
- $('#pvAdd').textContent='У кошик';
  const same=P.filter(x=>x.id!==p.id&&x.c===p.c),other=P.filter(x=>x.id!==p.id&&x.c!==p.c),rel=[...same,...other].slice(0,4);
  $('#pvRelW').hidden=!rel.length;
  $('#pvRel').innerHTML=rel.map(x=>`<button class="rc" type="button" data-open="${esc(x.id)}"><span class="ph${okImg(x.img)?' has-photo':''}" style="--tint:var(--t${Math.max(0,P.indexOf(x))%5})">${vis(x,'g')}</span><b>${esc(x.n)}</b><span class="pr">${fmt(x.p)}</span></button>`).join('');
@@ -1526,7 +1595,9 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;const 
  if(push&&location.hash!==h){if(wasOpen&&location.hash.startsWith('#p-'))history.replaceState(null,'',h);else{pvPushed=true;location.hash=h}}
  setTimeout(()=>{if(pvCur===p)$('#pvBack').focus({preventScroll:true})},60);
 }
-function renderSizes(){const p=pvCur;$('#pvSz').innerHTML=p.s.length?p.s.map(s=>`<button type="button" role="radio" aria-checked="${s===pvSize}" class="${s===pvSize?'on':''}" data-ps="${esc(s)}">${esc(s)}</button>`).join(''):'<span class="note">Один розмір</span>'}
+function renderSizes(){const p=pvCur;if(pvSize&&isSold(p,pvSize))pvSize=null;
+ $('#pvSz').innerHTML=p.s.length?p.s.map(s=>{const x=isSold(p,s);return `<button type="button" role="radio" aria-checked="${s===pvSize}" class="${s===pvSize?'on':''}${x?' x':''}" data-ps="${esc(s)}"${x?' aria-disabled="true" title="Продано"':''}>${esc(s)}</button>`}).join(''):'<span class="note">Один розмір</span>';
+ const all=soldAll(p),b=$('#pvAdd');b.disabled=all;b.textContent=all?'Продано':'У кошик';$('#pvSold').hidden=!all}
 function closeProduct(fromHash){if(!pvCur)return;pvCur=null;document.title=baseTitle;setLd(null);pvw.classList.remove('on');document.documentElement.classList.remove('pv-open');killFly();
  setTimeout(()=>{if(!pvCur)pvw.hidden=true},500);
  if(fromHash){pvPushed=false;return}
@@ -1536,10 +1607,11 @@ addEventListener('hashchange',checkHash);
 $('#pvBack').onclick=()=>closeProduct();
 pvw.addEventListener('click',e=>{if(e.target===pvw)closeProduct()});
 $('#pvCart').onclick=()=>openCart(true);
-$('#pvSz').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;pvSize=b.dataset.ps;renderSizes()});
-$('#pvAdd').onclick=()=>{const p=pvCur;if(!p)return;
- if(!pvSize&&p.s.length>1){const z=$('#pvSz');z.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});z.classList.remove('shake');void z.offsetWidth;z.classList.add('shake');toast('Обери розмір');return}
- add(p.id,pvSize||p.s[0]||'—');const b=$('#pvAdd');b.textContent='Додано в кошик';clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='У кошик'},1800)};
+$('#pvSz').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;if(isSold(pvCur,b.dataset.ps)){toast(`Розмір ${b.dataset.ps} вже продано`);return}pvSize=b.dataset.ps;renderSizes()});
+$('#pvAdd').onclick=()=>{const p=pvCur;if(!p||soldAll(p))return;
+ const free=p.s.filter(s=>!isSold(p,s));
+ if(!pvSize&&free.length>1){const z=$('#pvSz');z.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});z.classList.remove('shake');void z.offsetWidth;z.classList.add('shake');toast('Обери розмір');return}
+ add(p.id,pvSize||free[0]||'—');const b=$('#pvAdd');b.textContent='Додано в кошик';clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='У кошик'},1800)};
 $('#pvRel').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.querySelector('.ph'))});
 /* gallery: swipe on phones, arrows and thumbnails on computers, click a photo to zoom */
 const gIdx=()=>Math.round(gm.scrollLeft/Math.max(1,gm.clientWidth));
@@ -1607,8 +1679,8 @@ function renderAdminList(){
  const list=realMode?P:[];
  $('#pCount').textContent=list.length?`(${list.length})`:'';
  $('#pList').innerHTML=list.length?list.map(p=>`<div class="prow"><div class="th">${vis(p,'')}</div>
-  <div><b>${esc(p.n)}</b><small>${esc(p.c)}${p.look?' · образ «'+esc(p.look)+'»':''}</small><span class="qpw"><input class="qp" type="number" min="1" step="1" inputmode="numeric" value="${p.p}" data-qp="${esc(p.id)}" aria-label="Ціна ${esc(p.n)}"> ₴</span></div>
-  <div class="acts"><button class="mb" data-ed="${esc(p.id)}">Змінити</button><button class="mb del" data-del="${esc(p.id)}">Видалити</button></div></div>`).join('')
+  <div><b>${esc(p.n)}</b><small>${esc(p.c)}${p.look?' · образ «'+esc(p.look)+'»':''}</small><span class="soq" title="Натисни розмір, щоб позначити проданим">${(p.s.length?p.s:['*']).map(k=>`<button type="button" class="${p.so.includes(k)?'x':''}" data-soq="${esc(p.id)}" data-k="${esc(k)}" aria-pressed="${p.so.includes(k)}">${k==='*'?'Є/немає':esc(k)}</button>`).join('')}</span><span class="qpw"><input class="qp" type="number" min="1" step="1" inputmode="numeric" value="${p.p}" data-qp="${esc(p.id)}" aria-label="Ціна ${esc(p.n)}"> ₴</span></div>
+  <div class="acts"><button class="mb" data-ed="${esc(p.id)}">Змінити</button>${onGH?`<button class="mb" data-post="${esc(p.id)}">У канал</button>`:''}<button class="mb del" data-del="${esc(p.id)}">Видалити</button></div></div>`).join('')
   :`<p class="note">Поки що на сайті показані приклади. Додай перший товар — приклади зникнуть, і на сайті будуть лише твої.</p><button class="btn o" id="impS" type="button" style="margin-top:12px">Перенести приклади в адмінку, щоб редагувати</button>`;
  const uniq=a=>[...new Set(a.filter(Boolean))];
  $('#brandList').innerHTML=uniq([...P.map(p=>p.b),...BRANDS0]).map(c=>`<option value="${esc(c)}">`).join('');
@@ -1619,11 +1691,11 @@ function renderPhotos(){$('#photos').innerHTML=photos.map((ph,i)=>`<div class="p
 $('#photos').addEventListener('click',e=>{const m=e.target.closest('[data-mv]'),r=e.target.closest('[data-rmph]');
  if(m){const i=+m.dataset.mv,j=i+(+m.dataset.d);if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]];renderPhotos()}
  else if(r){photos.splice(+r.dataset.rmph,1);renderPhotos()}});
-function resetForm(keepMsg){editId=null;photos=[];renderPhotos();pf.reset();$('#fS').value='S, M, L, XL';$('#fCol').value='#d9d2e6';$('#fD').value='';$('#fB').value='';
+function resetForm(keepMsg){editId=null;photos=[];renderPhotos();pf.reset();$('#fS').value='S, M, L, XL';fSold=[];renderSoldPick();$('#fPost').checked=true;$('#fPostW').hidden=!onGH;$('#fCol').value='#d9d2e6';$('#fD').value='';$('#fB').value='';
  $('#pfT').textContent='Новий товар';$('#fSave').textContent='Додати на сайт';$('#fCancel').hidden=true;if(!keepMsg)msg('')}
 function fillForm(p){if(!p)return;editId=p.id;photos=(p.imgs||[]).map(id=>({id,url:blobUrl(id)}));renderPhotos();$('#fD').value=p.d||'';
  $('#fN').value=p.n;$('#fB').value=p.b||'';$('#fP').value=p.p||'';$('#fOP').value=p.op||'';$('#fC').value=p.c;$('#fT').value=['Новинка','Хіт','Останні','Знижка'].includes(p.t)?p.t:'';
- $('#fS').value=p.s.join(', ');$('#fK').value=G[p.k]?p.k:'hoodie';$('#fCol').value=okCol(p.col);
+ $('#fS').value=p.s.join(', ');fSold=(p.so||[]).slice();renderSoldPick();$('#fPost').checked=false;$('#fPostW').hidden=!onGH;$('#fK').value=G[p.k]?p.k:'hoodie';$('#fCol').value=okCol(p.col);
  $('#pfT').textContent='Редагування: '+p.n;$('#fSave').textContent='Зберегти зміни';$('#fCancel').hidden=false;msg('');
  admM.querySelector('.mbox').scrollTo({top:0,behavior:'smooth'});$('#fN').focus({preventScroll:true})}
 $('#fCancel').onclick=()=>resetForm();
@@ -1643,7 +1715,7 @@ const dz=$('#dropZ');
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
 dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');takeFiles(e.dataTransfer.files)});
-const errText=err=>({quota_exceeded:'Місце в базі закінчилось — видали старі товари.',quota_or_state:'Сховище фото заповнене — видали старі товари.',too_large:'Фото завелике (до 20 МБ).',unsupported_type:'Цей формат фото не підтримується — збережи як JPG або PNG.',invalid_argument:'Немає прав на зміни або дані неправильні.',rate_limited:'Забагато дій поспіль — зачекай кілька секунд.',gh_auth:'Ключ GitHub не підходить або закінчився — вийди й увійди знову.',gh_perm:'Ключу бракує прав: потрібен доступ Contents — Read and write до mason-club.',conflict:'Сайт щойно змінився з іншого пристрою — спробуй ще раз.',gh:'GitHub зараз не відповідає — спробуй ще раз за хвилину.'}[err&&err.code]||'Не вдалося зберегти — спробуй ще раз.');
+const errText=err=>({quota_exceeded:'Місце в базі закінчилось — видали старі товари.',quota_or_state:'Сховище фото заповнене — видали старі товари.',too_large:'Фото завелике (до 20 МБ).',unsupported_type:'Цей формат фото не підтримується — збережи як JPG або PNG.',invalid_argument:'Немає прав на зміни або дані неправильні.',rate_limited:'Забагато дій поспіль — зачекай кілька секунд.',gh_auth:'Ключ GitHub не підходить або закінчився — вийди й увійди знову.',gh_perm:'Ключу бракує прав: потрібен доступ Contents — Read and write до mason-club.',conflict:'Сайт щойно змінився з іншого пристрою — спробуй ще раз.',gh:'GitHub зараз не відповідає — спробуй ще раз за хвилину.',post_gh:'Публікувати в канал і дивитися замовлення можна з адмінки на GitHub-сайті.',post_url:'Спершу встав адресу обробника у вкладці «Замовлення».',post_rights:'Бот не може писати в канал: додай його в адміністратори @themasonclub з правом публікувати повідомлення.',post:'Не вдалося опублікувати в канал — спробуй ще раз.',post_old:'Обробник замовлень застарілий: онови його код з worker/orders.js.',no_kv:'Журнал не підключений: додай KV-сховище ORDERS в обробник (інструкція нижче).'}[err&&err.code]||'Не вдалося зберегти — спробуй ще раз.');
 pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())return;
  const n=$('#fN').value.trim(),p=Math.round(+$('#fP').value),c=$('#fC').value.trim();
  if(!n||!c||!(p>0)){msg('Заповни назву, категорію і ціну.');return}
@@ -1654,10 +1726,12 @@ pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())retur
    msg(`Завантажую фото ${imgs.length+1} з ${photos.length}…`);
    if(!ph.id){const r=await S.upload(ph.blob);ph.id=r.id;ph.entry=r.entry}if(ph.entry)add.push(ph.entry);imgs.push(ph.id)}
   const data={n,b:$('#fB').value.trim().slice(0,40),p,op:Math.round(+$('#fOP').value)||0,c,t:$('#fT').value,
-   s:$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),look:prev?prev.look||'':'',
+   s:$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),so:fSold.slice(),look:prev?prev.look||'':'',
    k:$('#fK').value,col:okCol($('#fCol').value),img:imgs[0]||'',imgs,d:$('#fD').value.trim().slice(0,1200),lookPos:prev?prev.lookPos??9:9,created:prev&&prev.created?prev.created:Date.now()};
-  msg('Зберігаю…');await S.saveProduct(editId,data,add,prev?(prev.imgs||[]).filter(x=>!imgs.includes(x)):[]);
+  const firstBlob=photos[0]&&photos[0].blob||null,wantPost=onGH&&$('#fPost').checked;
+  msg('Зберігаю…');const pid=await S.saveProduct(editId,data,add,prev?(prev.imgs||[]).filter(x=>!imgs.includes(x)):[]);
   const was=editId;resetForm(true);msg(done(was?'Збережено.':'Товар додано.'));
+  if(wantPost){msg('Публікую в канал…');try{await postToChannel(data,pid,firstBlob);msg(done((was?'Збережено':'Товар додано')+' і опубліковано в каналі.'))}catch(err){msg((was?'Збережено. ':'Товар додано. ')+errText(err))}}
  }catch(err){msg(errText(err))}finally{busy=false;$('#fSave').disabled=false}
 });
 $('#pList').addEventListener('click',async e=>{
@@ -1682,18 +1756,52 @@ $('#pList').addEventListener('click',async e=>{if(!e.target.closest('#impS')||!S
 /* admin tabs */
 admM.querySelector('.atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;
  admM.querySelectorAll('[data-at]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
- admM.querySelectorAll('[data-ap]').forEach(x=>x.hidden=x.dataset.ap!==b.dataset.at);if(b.dataset.at==='looks')renderLookAdmin();if(b.dataset.at==='look')renderLookTab();if(b.dataset.at==='orders'){$('#oUrl').value=siteSet.orderUrl||'';$('#oMsg').textContent=''}});
+ admM.querySelectorAll('[data-ap]').forEach(x=>x.hidden=x.dataset.ap!==b.dataset.at);if(b.dataset.at==='looks')renderLookAdmin();if(b.dataset.at==='look')renderLookTab();if(b.dataset.at==='orders'){$('#oUrl').value=siteSet.orderUrl||'';$('#oTs').value=siteSet.tsKey||'';$('#oCf').value=siteSet.cfToken||'';$('#oMsg').textContent=''}});
+/* admin: which sizes are sold out */
+let fSold=[];
+function renderSoldPick(){const s=$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),keys=s.length?s:['*'];fSold=fSold.filter(x=>keys.includes(x));
+ $('#fSo').innerHTML=keys.map(k=>`<button type="button" class="${fSold.includes(k)?'x':''}" data-fso="${esc(k)}" aria-pressed="${fSold.includes(k)}">${k==='*'?'Один розмір':esc(k)}</button>`).join('')}
+$('#fS').addEventListener('input',renderSoldPick);renderSoldPick();
+$('#fSo').addEventListener('click',e=>{const b=e.target.closest('[data-fso]');if(!b)return;const k=b.dataset.fso;fSold=fSold.includes(k)?fSold.filter(x=>x!==k):[...fSold,k];renderSoldPick()});
+$('#pList').addEventListener('click',async e=>{const b=e.target.closest('[data-soq]');if(!b||!S.ok()||busy)return;
+ const p=getP(b.dataset.soq),k=b.dataset.k;if(!p)return;const so=p.so.includes(k)?p.so.filter(x=>x!==k):[...p.so,k];
+ busy=true;b.disabled=true;try{await S.patch([[p.id,{so}]],`${so.includes(k)?'Продано':'Знову є'}: ${p.n}, ${k==='*'?'один розмір':k}`);msg(done(`«${p.n}»: розмір ${k==='*'?'':k+' '}${so.includes(k)?'позначено проданим':'знову в наявності'}.`))}
+ catch(err){msg(errText(err))}finally{busy=false;b.disabled=false}});
+/* channel posts and the orders journal go through the order worker, signed with the admin's GitHub key */
+async function postToChannel(p,id,blob){
+ if(!onGH||!ghTok)throw{code:'post_gh'};if(!orderUrl)throw{code:'post_url'};
+ try{if(!blob&&p.imgs&&p.imgs[0]){const r=await fetch(blobUrl(p.imgs[0]));if(r.ok)blob=await r.blob()}}catch(_){}
+ const img=blob?await b64(blob):null,link=new URL(location.pathname,location.origin).href+'#p-'+id;
+ const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({post:{n:p.n,b:p.b||'',p:p.p,op:p.op||0,s:p.s,so:p.so||[],d:p.d||'',link,img,mime:blob?blob.type:''}})});
+ const d=await r.json().catch(()=>({}));
+ if(!d.ok)throw{code:d.error==='channel_rights'?'post_rights':d.error==='auth'?'gh_auth':d.error==='missing_fields'?'post_old':'post'}}
+$('#pList').addEventListener('click',async e=>{const b=e.target.closest('[data-post]');if(!b||busy)return;const p=getP(b.dataset.post);if(!p)return;
+ busy=true;b.disabled=true;msg('Публікую в канал…');try{await postToChannel(p,p.id,null);msg(`«${p.n}» опубліковано в каналі.`)}catch(err){msg(errText(err))}finally{busy=false;b.disabled=false}});
+const ST={new:'🆕 Нове',ok:'✅ Підтверджено',sent:'📦 Відправлено',no:'❌ Скасовано'};
+$('#oLoad').onclick=async()=>{const L=$('#oList'),b=$('#oLoad');
+ if(!onGH||!ghTok){L.innerHTML=`<p class="note">${errText({code:'post_gh'})}</p>`;return}
+ if(!orderUrl){L.innerHTML=`<p class="note">${errText({code:'post_url'})}</p>`;return}
+ b.disabled=true;L.innerHTML='<p class="note">Завантажую…</p>';
+ try{const r=await fetch(new URL('orders',orderUrl).href,{headers:{'X-GH-Token':ghTok}});const d=await r.json().catch(()=>({}));
+  if(!d.ok)throw{code:d.error==='no_kv'?'no_kv':d.error==='auth'?'gh_auth':'post_old'};
+  const os=d.orders||[];
+  L.innerHTML=os.length?`<div class="otw"><table class="otab"><thead><tr><th>Коли</th><th>№</th><th>Покупець</th><th>Місто</th><th>Сума</th><th>Статус</th></tr></thead><tbody>${os.map(o=>`<tr><td>${new Date(o.t).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(o.id)}</td><td>${esc(o.n)}<small>${esc(o.tg||'')}</small></td><td>${esc(o.c||'')}</td><td>${fmt(o.sum||0)}<small>${o.q||1} шт.</small></td><td>${ST[o.st]||esc(o.st)}${o.ttn?`<small><a href="https://novaposhta.ua/tracking/?cargo_number=${esc(o.ttn)}" target="_blank" rel="noopener">ТТН ${esc(o.ttn)}</a></small>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Усього: ${os.length}. Нових: ${os.filter(o=>o.st==='new').length}, підтверджених: ${os.filter(o=>o.st==='ok').length}, відправлених: ${os.filter(o=>o.st==='sent').length}.</p>`:'<p class="note">Замовлень поки немає.</p>'}
+ catch(err){L.innerHTML=`<p class="note">${esc(errText(err))}</p>`}finally{b.disabled=false}};
 /* orders tab: where the site sends orders */
 const oMsg=t=>{$('#oMsg').textContent=t};
-$('#oSave').onclick=async()=>{const u=$('#oUrl').value.trim();if(u&&!/^https:\/\/\S+$/.test(u)){oMsg('Адреса має починатися з https://');return}if(!S.ok()||busy)return;
- busy=true;$('#oSave').disabled=true;oMsg('Зберігаю…');
- try{await S.settings({orderUrl:u},u?'Адреса для замовлень':'Прибрано адресу для замовлень');orderUrl=u;oMsg(done(u?'Збережено. Замовлення з сайту надходитимуть у Telegram.':'Адресу прибрано — покупці надсилатимуть замовлення вручну.'))}
+$('#oSave').onclick=async()=>{const u=$('#oUrl').value.trim(),ts=$('#oTs').value.trim(),cf=$('#oCf').value.trim();
+ if(u&&!/^https:\/\/\S+$/.test(u)){oMsg('Адреса має починатися з https://');return}
+ if(ts&&!/^[\w-]{10,80}$/.test(ts)){oMsg('Site Key виглядає не так — скопіюй його з Turnstile ще раз.');return}
+ if(cf&&!/^[\w-]{10,80}$/.test(cf)){oMsg('Токен статистики виглядає не так — скопіюй тільки значення token.');return}
+ if(!S.ok()||busy)return;busy=true;$('#oSave').disabled=true;oMsg('Зберігаю…');
+ try{await S.settings({orderUrl:u,tsKey:ts,cfToken:cf},'Налаштування замовлень');orderUrl=u;tsKey=ts;oMsg(done(u?'Збережено. Замовлення з сайту надходитимуть у Telegram.':'Адресу прибрано — покупці надсилатимуть замовлення вручну.'))}
  catch(err){oMsg(errText(err))}finally{busy=false;$('#oSave').disabled=false}};
 $('#oTest').onclick=async()=>{const u=$('#oUrl').value.trim();if(!/^https:\/\/\S+$/.test(u)){oMsg('Спершу встав адресу обробника.');return}
  const b=$('#oTest');b.disabled=true;oMsg('Надсилаю тестове…');
- try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test:true,id:'MC-TEST1',name:'Тестовий покупець',phone:'+380000000000',tg:'@masonclubb',city:'Умань',branch:'№ 1',items:[{n:'Тестова річ',b:'Mason Club',s:'M',q:1,p:100}]})});
+ try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json',...(onGH&&ghTok?{'X-GH-Token':ghTok}:{})},body:JSON.stringify({test:true,id:'MC-TEST1',name:'Тестовий покупець',phone:'+380000000000',tg:'@masonclubb',city:'Умань',branch:'№ 1',items:[{n:'Тестова річ',b:'Mason Club',s:'M',q:1,p:100}]})});
   const d=await r.json().catch(()=>({}));
-  oMsg(d.ok?'Готово — перевір Telegram менеджера.':d.error==='not_configured'?'Обробник ще не налаштований: додай BOT_TOKEN і CHAT_ID.':d.error==='telegram'?'Telegram не прийняв повідомлення: перевір CHAT_ID і чи натиснув менеджер Start у боті.':'Обробник відповів помилкою — перевір адресу.')}
+  oMsg(d.ok?'Готово — перевір Telegram менеджера.':d.error==='captcha'?'Обробник вимагає перевірку Turnstile: тестове з адмінки працює тільки на GitHub-сайті після входу.':d.error==='not_configured'?'Обробник ще не налаштований: додай BOT_TOKEN і CHAT_ID.':d.error==='telegram'?'Telegram не прийняв повідомлення: перевір CHAT_ID і чи натиснув менеджер Start у боті.':'Обробник відповів помилкою — перевір адресу.')}
  catch(_){oMsg('Не вдалося з’єднатися з обробником — перевір адресу.')}finally{b.disabled=false}};
 /* weekly looks editor: a look is the products that carry its name */
 let lkEdit=null,lkSel=[];const lkMsg=t=>{$('#lkMsg').textContent=t};
@@ -1749,7 +1857,7 @@ async function saveLook(){if(!S.ok()||busy)return;busy=true;$('#lookSave').disab
 $('#lookSave').onclick=saveLook;$('#pvSave').onclick=saveLook;
 $('#pvCancel').onclick=()=>{applyStyle(savedStyle);applyFont(savedFont);applyBg(savedBg);if(themeMode!==savedTheme){themeMode=savedTheme;if(!manual)setTheme(autoNight());themeLabel()}renderLookTab();updatePv();lookMsg('')};
 function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без назви').slice(0,80),c:String(v.c||'Інше').slice(0,40),b:String(v.b||'').slice(0,40),p:Math.max(0,+v.p||0),op:Math.max(0,+v.op||0),
- s:Array.isArray(v.s)?v.s.map(String).filter(Boolean).slice(0,12):[],t:String(v.t||'').slice(0,20),look:String(v.look||'').slice(0,60),lookPos:Number.isFinite(+v.lookPos)?+v.lookPos:9,
+ s:Array.isArray(v.s)?v.s.map(String).filter(Boolean).slice(0,12):[],so:Array.isArray(v.so)?v.so.map(String).slice(0,13):[],t:String(v.t||'').slice(0,20),look:String(v.look||'').slice(0,60),lookPos:Number.isFinite(+v.lookPos)?+v.lookPos:9,
  k:String(v.k||'hoodie'),col:String(v.col||''),...(()=>{const imgs=(Array.isArray(v.imgs)?v.imgs:[v.img]).filter(okImg).slice(0,8);return{imgs,img:imgs[0]||''}})(),d:String(v.d||'').slice(0,1200),created:+v.created||0}}
 
 renderShop();render();checkHash();
@@ -1763,11 +1871,14 @@ const themeLabel=()=>{$('#themeBtn').textContent=isNight()?'Денна верс�
 $('#themeBtn').onclick=()=>{const n=!isNight();manual=n?'night':'day';try{sessionStorage.setItem('mason_theme',manual)}catch(e){}setTheme(n)};
 setInterval(()=>{if(!manual)setTheme(autoNight())},60000);
 
+/* visitor statistics: Cloudflare Web Analytics, no cookies; only on the live GitHub site */
+let cfOn=false;
+function cfBeacon(tok){if(cfOn||!liveGH||!/^[\w-]{10,80}$/.test(tok||''))return;cfOn=true;const s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',JSON.stringify({token:tok}));document.head.appendChild(s)}
 /* live catalogue: Claude database inside the artifact, the repo's shop.json on GitHub Pages; samples stay until there is something */
 function setProducts(list,cached){
  if(!list.length&&cached&&!realMode)return;
- realMode=list.length>0;P=realMode?list:SAMPLE.slice();renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on')){renderAdminList();if(!admM.querySelector('[data-ap="looks"]').hidden)renderLookAdmin()}}
-function applySettings(v){v=v||{};siteSet=v;orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';const f=FONTS[v.font]?v.font:'rubik';
+ realMode=list.length>0;P=realMode?list:(liveGH?[]:SAMPLE.slice());soon=liveGH&&!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on')){renderAdminList();if(!admM.querySelector('[data-ap="looks"]').hidden)renderLookAdmin()}}
+function applySettings(v){v=v||{};siteSet=v;tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';const f=FONTS[v.font]?v.font:'rubik';
  const wasDirty=dirty();savedStyle=v.style==='sky'?'sky':'archive';savedFont=f;savedBg=BGS[v.bg]?v.bg:'white';savedTheme=TMS.includes(v.theme)?v.theme:(v.night===false?'light':'auto');
  if(!wasDirty){applyStyle(savedStyle);applyFont(f);applyBg(savedBg);themeMode=savedTheme}updatePv();
  try{localStorage.setItem('mason_look',JSON.stringify({s:savedStyle,f,b:savedBg,m:savedTheme,n:savedTheme!=='light'}))}catch(_){}
