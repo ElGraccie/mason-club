@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="__FAV32__">
 <link rel="icon" type="image/png" sizes="64x64" href="__FAV64__">
 <link rel="apple-touch-icon" href="__FAV180__">
-<script>try{var LT=localStorage.getItem('mason_lite');if(LT==='1'||(LT!=='0'&&((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
+<script>try{var LT=localStorage.getItem('mason_lite'),sw=false;if(LT===null){try{var gl=document.createElement('canvas').getContext('webgl');if(!gl)sw=true;else{var di=gl.getExtension('WEBGL_debug_renderer_info');var rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn)}}catch(e){}}if(LT==='1'||(LT!=='0'&&(sw||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
 <script>(function(){var L={};try{L=JSON.parse(localStorage.getItem('mason_look')||'{}')||{}}catch(e){}window.__look=L;var h;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Kyiv'}).format(new Date())}catch(e){h=new Date().getHours()}var f=null;try{f=sessionStorage.getItem('mason_theme')}catch(e){}var D=document.documentElement,s=L.s==='sky'?'sky':'archive';D.dataset.style=s;var m=L.m||(L.n===false?'light':'auto');D.dataset.bg=s==='archive'?'none':(L.b||'white');if(s!=='archive'&&(f?f==='night':(m==='dark'||(m==='auto'&&(h>=21||h<9)))))D.classList.add('night')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1976,6 +1976,7 @@ const isLite=()=>document.documentElement.classList.contains('lite');
 let slowN=0,allN=0,liteAuto=false;try{liteAuto=localStorage.getItem('mason_lite')===null}catch(_){}
 function setLite(on,save){document.documentElement.classList.toggle('lite',on);if(on){smoothing=false;hc.style.filter=''}if(save){try{localStorage.setItem('mason_lite',on?'1':'0')}catch(_){}}liteLabel()}
 function liteLabel(){const b=$('#liteBtn');if(b)b.textContent=isLite()?'Легкий режим: увімкнено':'Сайт гальмує? Легкий режим'}
+if(liteAuto&&!isLite()&&!reduce){let n=0,slow=0,lt=0;const probe=ts=>{if(lt){const d=ts-lt;if(d<200){n++;if(d>28)slow++}}lt=ts;if(document.hidden||!liteAuto){return}if(n<150)requestAnimationFrame(probe);else if(slow/n>.25){liteAuto=false;setLite(true,true)}};setTimeout(()=>requestAnimationFrame(probe),1500)}
 $('#liteBtn').addEventListener('click',()=>{const on=!isLite();liteAuto=false;setLite(on,true);toast(on?'Легкий режим увімкнено — менше ефектів, плавніше гортання':'Легкий режим вимкнено')});liteLabel();
 if(useSmooth){
  addEventListener('wheel',e=>{if(isLite()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
