@@ -32,7 +32,7 @@
 1. Бот: @BotFather → `/newbot` → ключ. З акаунта менеджера відкрий бота й натисни Start.
 2. Cloudflare → Workers & Pages → Create → Start with Hello World!, назва `mason-orders` → Deploy → Edit code → код з `worker/orders.js` → Deploy.
 3. Settings → Variables and Secrets: секрет `BOT_TOKEN`; відкрий адресу обробника — він покаже число для `CHAT_ID`.
-4. Кнопки статусу: відкрий адресу обробника й натисни «підключити».
+4. Кнопки статусу: відкрий адресу обробника й натисни «підключити напряму». Якщо Telegram пише «Failed to resolve host», додай в обробнику Settings → Triggers → Cron Triggers → кожну хвилину (`* * * * *`) — кнопки працюватимуть із затримкою до хвилини.
 5. Автопост: додай бота в адміністратори @themasonclub з правом публікувати.
 6. Журнал: Storage & Databases → KV → Create namespace `mason-orders`; в обробнику Settings → Bindings → Add → KV namespace, назва змінної `ORDERS`.
 7. Захист від спаму: Turnstile → Add widget, домен `elgraccie.github.io`. Site Key — в адмінку (вкладка «Замовлення»), Secret Key — в обробник як секрет `TURNSTILE_SECRET`.

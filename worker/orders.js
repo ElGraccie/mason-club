@@ -61,7 +61,22 @@ export default {
       return json({ ok: false, error: 'server', detail: String(e && e.message || e).slice(0, 200) }, 500);
     }
   },
+  /* Якщо Telegram не може підключити кнопки напряму (вебхук), обробник сам щохвилини забирає натискання.
+     Для цього: Settings → Triggers → Cron Triggers → Add → кожну хвилину (* * * * *). */
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(pollTelegram(env));
+  },
 };
+
+async function pollTelegram(env) {
+  if (!env.BOT_TOKEN || !env.CHAT_ID) return 0;
+  const d = await tg(env, 'getUpdates', { timeout: 0, limit: 100, allowed_updates: ['message', 'callback_query'] });
+  if (!d.ok || !Array.isArray(d.result) || !d.result.length) return 0; // помилка 409 = кнопки вже працюють через вебхук
+  let last = 0;
+  for (const u of d.result) { last = Math.max(last, u.update_id); try { await handleUpdate(u, env); } catch (_) {} }
+  await tg(env, 'getUpdates', { offset: last + 1, limit: 1, timeout: 0 }); // позначити оброблені
+  return d.result.length;
+}
 
 /* ---------- Telegram ---------- */
 async function tg(env, method, body) {
@@ -106,12 +121,17 @@ function readKeyboard(markup) {
 async function telegramUpdate(request, env) {
   if (!env.BOT_TOKEN || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== await hookSecret(env)) return new Response('no', { status: 403 });
   const u = await request.json().catch(() => ({}));
+  await handleUpdate(u, env);
+  return new Response('ok');
+}
+
+async function handleUpdate(u, env) {
   const chatOk = (c) => c && String(c.id) === String(env.CHAT_ID);
 
   const cq = u.callback_query;
   if (cq && cq.message && chatOk(cq.message.chat)) {
     const m = /^s:(ok|no|sent|back)$/.exec(cq.data || '');
-    if (!m) { await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id }); return new Response('ok'); }
+    if (!m) { await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id }); return; }
     const cur = readKeyboard(cq.message.reply_markup), { nick, ttn } = cur;
     const st = m[1] === 'back' ? (cur.st === 'sent' ? 'ok' : 'new') : m[1];
     await tg(env, 'editMessageReplyMarkup', {
@@ -120,7 +140,7 @@ async function telegramUpdate(request, env) {
     });
     await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: STATUS[st] });
     await saveStatus(env, cq.message.message_id, { st, ...(st === 'sent' ? {} : { ttn: '' }) });
-    return new Response('ok');
+    return;
   }
 
   const msg = u.message;
@@ -136,7 +156,6 @@ async function telegramUpdate(request, env) {
       await saveStatus(env, orig.message_id, { st: 'sent', ttn: t[1] });
     }
   }
-  return new Response('ok');
 }
 
 /* ---------- журнал замовлень (KV) ---------- */
@@ -335,7 +354,9 @@ async function connectButtons(url, env) {
   });
   return page(r.ok
     ? '<h2>Кнопки підключено ✓</h2><p>Тепер під кожним замовленням у Telegram будуть кнопки «Підтвердити», «Скасувати», «Відправлено». Щоб додати ТТН, дай відповідь на повідомлення із замовленням номером накладної.</p><p><a href="./">← Назад</a></p>'
-    : `<h2>Не вийшло підключити кнопки</h2><p>${esc(r.description || '')}</p>`);
+    : `<h2>Не вийшло підключити кнопки</h2><p>Telegram відповів: ${esc(r.description || '')}</p>
+<p>Нічого страшного — кнопки працюватимуть і без цього, з затримкою до хвилини. У Cloudflare відкрий цей обробник → <b>Settings → Triggers → Cron Triggers → Add</b> → обери «кожну хвилину» (<code>* * * * *</code>) → <b>Add / Deploy</b>.</p>
+<p>Можна також спробувати підключити напряму пізніше: Telegram іноді не бачить нові адреси перші години. <a href="./">← Назад</a></p>`);
 }
 
 async function setupPage(url, env) {
@@ -359,7 +380,7 @@ async function setupPage(url, env) {
 <p>Встав адресу цієї сторінки в адмінці сайту: вкладка «Замовлення».</p>
 <ul style="padding-left:20px">
 ${row(true, 'Замовлення надходять у Telegram')}
-${row(hooked, hooked ? 'Кнопки статусу підключені' : 'Кнопки статусу: <a href="?hook=1"><b>підключити</b></a>')}
+${row(hooked, hooked ? 'Кнопки статусу підключені напряму' : 'Кнопки статусу: <a href="?hook=1"><b>підключити напряму</b></a> або через Cron Trigger щохвилини (Settings → Triggers)')}
 ${row(!!env.TURNSTILE_SECRET, 'Захист від спаму (TURNSTILE_SECRET)')}
 ${row(!!env.ORDERS, 'Журнал замовлень для адмінки (KV-сховище ORDERS)')}
 ${row(true, `Автопост у канал ${esc(env.CHANNEL_ID || '@themasonclub')} — бот має бути адміністратором каналу`)}
