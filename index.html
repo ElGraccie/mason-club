@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/fav32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/fav64.png">
 <link rel="apple-touch-icon" href="assets/fav180.png">
+<script>try{var LT=localStorage.getItem('mason_lite');if(LT==='1'||(LT!=='0'&&((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
 <script>(function(){var L={};try{L=JSON.parse(localStorage.getItem('mason_look')||'{}')||{}}catch(e){}window.__look=L;var h;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Kyiv'}).format(new Date())}catch(e){h=new Date().getHours()}var f=null;try{f=sessionStorage.getItem('mason_theme')}catch(e){}var D=document.documentElement,s=L.s==='sky'?'sky':'archive';D.dataset.style=s;var m=L.m||(L.n===false?'light':'auto');D.dataset.bg=s==='archive'?'none':(L.b||'white');if(s!=='archive'&&(f?f==='night':(m==='dark'||(m==='auto'&&(h>=21||h<9)))))D.classList.add('night')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -820,6 +821,20 @@ html[data-style=archive] body>.sky2 .wisp{opacity:.08!important}
 html[data-style=archive] body>.sky2{--glass:rgba(14,14,14,.42);--glass-b:rgba(255,255,255,.12);--surf:rgba(14,14,14,.42);--surf-b:rgba(255,255,255,.12);
  --t0:linear-gradient(180deg,rgba(40,40,40,.5),rgba(20,20,20,.55));--t1:linear-gradient(180deg,rgba(36,36,36,.5),rgba(18,18,18,.55));--t2:linear-gradient(180deg,rgba(44,44,44,.5),rgba(22,22,22,.55));--t3:linear-gradient(180deg,rgba(34,34,34,.5),rgba(18,18,18,.55));--t4:linear-gradient(180deg,rgba(42,42,42,.5),rgba(20,20,20,.55))}
 html[data-style=archive] body>.sky2 .ph .pc,html[data-style=archive] body>.sky2 .lv .pc{opacity:.35}
+/* light mode for slower computers: fewer constant effects, native scrolling */
+html.lite body::after{display:none}
+html.lite .cl img,html.lite .wisp img,html.lite .hlogo-big,html.lite .stk .ring,html.lite .stars,html.lite .stars2,html.lite .shoot,html.lite .fab::before{animation:none!important}
+html.lite .hlogo-big{filter:none}
+html.lite .hc{will-change:auto;filter:none!important}
+html.lite .split{filter:none;transition:none}
+html.lite .pvw.on,html.lite .ov.on,html.lite .srch.on,html.lite #sizeM.on,html.lite #ghM.on{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lite .pvw.on{background:rgba(0,0,0,.72)}
+html.lite .pvtop{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lite .pvbox.sky2{background:#141414}html.lite:not([data-style=archive]) .pvbox.sky2{background:var(--pvbg)}
+html.lite .pvbox.anim .pinfo>*,html.lite .pvbox.anim .gthumbs,html.lite .pvbox.anim .pvrel{animation-name:pvInLite}
+@keyframes pvInLite{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.litebtn{margin-left:14px}
+html[data-style=archive] .litebtn{margin-left:0}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -1002,7 +1017,7 @@ html[data-style=archive] body>.sky2 .ph .pc,html[data-style=archive] body>.sky2 
       <div class="brand"><img data-a="LOGO" alt="Mason Club" style="width:170px"><p class="note" style="max-width:30ch">Стрітвір з неба.</p></div>
       <div><h4>Каталог</h4><div id="ftCats"></div></div>
       <div><h4>Інфо</h4><a href="#perks">Доставка й оплата</a><a href="#how">Як замовити</a><a href="#faq">Питання й відповіді</a><a href="#" data-size>Розмірна сітка</a><a href="#contact">Контакти</a></div>
-      <div class="bot"><span>© 2026 Mason Club</span><span><button class="theme" id="themeBtn" type="button">Нічна версія</button></span><span>Instagram і TikTok додам, коли скинеш</span></div>
+      <div class="bot"><span>© 2026 Mason Club</span><span><button class="theme" id="themeBtn" type="button">Нічна версія</button><button class="theme litebtn" id="liteBtn" type="button">Легкий режим</button></span><span>Instagram і TikTok додам, коли скинеш</span></div>
     </div>
   </div>
 </footer>
@@ -1942,8 +1957,13 @@ let cur=scrollY,target=scrollY,smoothing=false,last=performance.now(),lastY=-1,v
 const mq2El=$('#mq2'),resetMq=()=>{mqW=0;mq2W=0};addEventListener('resize',resetMq);if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',resetMq);
 new IntersectionObserver(es=>{mqOn=es[0].isIntersecting;if(mqOn)wake()}).observe(mqEl);
 const useSmooth=fine&&!reduce;
+const isLite=()=>document.documentElement.classList.contains('lite');
+let slowN=0,allN=0,liteAuto=false;try{liteAuto=localStorage.getItem('mason_lite')===null}catch(_){}
+function setLite(on,save){document.documentElement.classList.toggle('lite',on);if(on){smoothing=false;hc.style.filter=''}if(save){try{localStorage.setItem('mason_lite',on?'1':'0')}catch(_){}}liteLabel()}
+function liteLabel(){const b=$('#liteBtn');if(b)b.textContent=isLite()?'Легкий режим: увімкнено':'Сайт гальмує? Легкий режим'}
+$('#liteBtn').addEventListener('click',()=>{const on=!isLite();liteAuto=false;setLite(on,true);toast(on?'Легкий режим увімкнено — менше ефектів, плавніше гортання':'Легкий режим вимкнено')});liteLabel();
 if(useSmooth){
- addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ addEventListener('wheel',e=>{if(isLite()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
   if(pvCur||srOpen()||e.target.closest('.drawer,.modal')||mn.classList.contains('on'))return;
   e.preventDefault();const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*vh:e.deltaY;
   if(!smoothing){cur=target=scrollY}target=Math.max(0,Math.min(maxS,target+d));smoothing=true;wake()},{passive:false});
@@ -1952,18 +1972,19 @@ addEventListener('scroll',()=>{if(!smoothing){cur=target=scrollY}wake()},{passiv
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
  const el=id==='top'?document.body:document.getElementById(id);if(!el)return;e.preventDefault();
  const y=id==='top'?0:el.getBoundingClientRect().top+scrollY-72;
- if(useSmooth){cur=scrollY;target=Math.max(0,Math.min(maxS,y));smoothing=true;wake()}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
+ if(useSmooth&&!isLite()){cur=scrollY;target=Math.max(0,Math.min(maxS,y));smoothing=true;wake()}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
 const ovEl=$('#ov'),veiled=()=>!!pvCur||srOpen()||ovEl.classList.contains('on')||sm.classList.contains('on');
 function wake(){if(!awake){awake=true;last=performance.now();requestAnimationFrame(frame)}}
 function frame(now){
  const dt=Math.min(64,now-last);last=now;
+ if(liteAuto&&!document.hidden&&(smoothing||Math.abs(vel)>1)){allN++;if(dt>28)slowN++;if(allN>=90){if(slowN/allN>.25){liteAuto=false;setLite(true,true)}else{allN=0;slowN=0}}}
  if(smoothing){const k=1-Math.pow(.9,dt/16.67);cur+=(target-cur)*k;if(Math.abs(target-cur)<.5){cur=target;smoothing=false}window.scrollTo(0,cur)}
  const y=smoothing?cur:scrollY,dy=lastY<0?0:y-lastY;
  vel+=(dy-vel)*.2;
  if(y!==lastY){lastY=y;
   hd.classList.toggle('s',y>vh*.5);
   if(!reduce){
-   if(y<heroH){const k=y/heroH;hc.style.transform=`translate3d(0,${(-y*.15).toFixed(1)}px,0)`;hc.style.opacity=Math.max(0,1-k*1.6).toFixed(3);const bl=k>.06?Math.min(12,(k-.06)*18):0;hc.style.filter=bl?`blur(${bl.toFixed(1)}px)`:''}
+   if(y<heroH){const k=y/heroH;hc.style.transform=`translate3d(0,${(-y*.15).toFixed(1)}px,0)`;hc.style.opacity=Math.max(0,1-k*1.6).toFixed(3);const bl=k>.06&&!isLite()?Math.min(12,(k-.06)*18):0;hc.style.filter=bl?`blur(${bl.toFixed(1)}px)`:''}
    for(const b of banks){const off=y+vh-b.top;if(off<0||y>b.top+b.h)continue;const o=y-b.top+vh*.3;for(const l of b.ls)l.el.style.transform=`translate3d(${(o*l.x).toFixed(1)}px,0,0)`}
   }
   const p=maxS>0?Math.min(1,y/maxS):0;alt.classList.toggle('on',y>vh*.6);
