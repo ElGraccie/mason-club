@@ -760,6 +760,14 @@ html[data-style=archive] #admM .pf input,html[data-style=archive] #admM .pf sele
 .cdok svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @keyframes cdPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:420px){.co .two{grid-template-columns:1fr}}
+/* Nova Poshta suggestions */
+.ac{position:relative}
+.acl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;margin:0;padding:6px;list-style:none;max-height:264px;overflow-y:auto;overscroll-behavior:contain;border-radius:14px;border:1px solid var(--line);background:var(--acbg,#fff);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#171717}
+.acl li{padding:10px 12px;border-radius:10px;cursor:pointer;display:grid;gap:2px}
+.acl li b{font-weight:700;font-size:15px}.acl li small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.acl li:hover,.acl li.on{background:rgba(127,127,127,.14)}
+.acl li.none{cursor:default;color:var(--mute);font-size:14px}.acl li.none:hover{background:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -989,10 +997,11 @@ html[data-style=archive] #admM .pf input,html[data-style=archive] #admM .pf sele
     <div class="cob">
       <button class="coback" type="button" id="coBack">← До кошика</button>
       <p class="coi">Заповни, куди відправити, — замовлення одразу піде менеджеру.</p>
-      <label>Ім’я та прізвище<input id="coN" autocomplete="name" maxlength="80" placeholder="Як у паспорті — для Нової Пошти"></label>
+      <label>Ім’я та прізвище<input id="coN" autocomplete="name" maxlength="80" placeholder="Наприклад, Іван Петренко"></label>
       <label>Телефон<input id="coP" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+380 67 123 45 67"></label>
       <label>Telegram<input id="coT" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="@нік або номер телефону"></label>
-      <div class="two"><label>Місто<input id="coC" autocomplete="address-level2" maxlength="60" placeholder="Київ"></label><label>Відділення НП<input id="coB" maxlength="80" placeholder="№ 12 або поштомат"></label></div>
+      <div class="ac"><label>Місто<input id="coC" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acCL" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Почни вводити, наприклад «Ума»"></label><ul class="acl" id="acCL" role="listbox" aria-label="Міста" hidden></ul></div>
+      <div class="ac"><label>Відділення або поштомат Нової Пошти<input id="coB" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acBL" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Номер або вулиця"></label><ul class="acl" id="acBL" role="listbox" aria-label="Відділення" hidden></ul></div>
       <label><span>Коментар <small>необов’язково</small></span><textarea id="coM" rows="2" maxlength="500" placeholder="Наприклад, коли зручно отримати"></textarea></label>
       <input class="hp" id="coHp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cosum" id="coSum"></div>
@@ -1343,7 +1352,7 @@ let orderUrl='',coBusy=false,lastOrder=null,dvNow='cart';
 function dView(v){dvNow=v;$('#dvCart').hidden=v!=='cart';coF.hidden=v!=='form';$('#coDone').hidden=v!=='done';
  $('#dT').textContent=v==='form'?'Оформлення':v==='done'?'Готово':'Кошик';
  if(v==='form'){fillBuyer();coSumm();coMsg('');$('#coFail').hidden=true;coF.querySelector('.cob').scrollTop=0;if(fine)setTimeout(()=>{const f=CO.map(k=>$('#'+k)).find(x=>!x.value);if(f)f.focus({preventScroll:true})},420)}}
-function fillBuyer(){let b={};try{b=JSON.parse(localStorage.getItem('mason_buyer')||'{}')||{}}catch(_){}CO.forEach(k=>{const el=$('#'+k);if(!el.value&&typeof b[k]==='string'&&k!=='coM')el.value=b[k]})}
+function fillBuyer(){let b={};try{b=JSON.parse(localStorage.getItem('mason_buyer')||'{}')||{}}catch(_){}CO.forEach(k=>{const el=$('#'+k);if(!el.value&&typeof b[k]==='string'&&k!=='coM')el.value=b[k]});if(!npCity&&b.coCref&&$('#coC').value===b.coC)npCity={ref:b.coCref,name:b.coC}}
 function coSumm(){const its=items(),n=its.reduce((a,o)=>a+o.x.q,0);
  $('#coSum').innerHTML=`<div class="row"><span>${n} ${n===1?'річ':n>1&&n<5?'речі':'речей'}</span><b class="pr">${fmt(total())}</b></div><small>Передплата 100 ₴, решта — при отриманні. Менеджер напише тобі в Telegram, щоб підтвердити.</small>`}
 const digits=s=>String(s).replace(/\D/g,'');
@@ -1352,6 +1361,47 @@ function normTg(s){s=String(s).trim().replace(/^https?:\/\/(t\.me|telegram\.me)\
 const orderText=o=>`Привіт! Замовлення ${o.id}\nІм’я: ${o.name}\nТелефон: ${o.phone}\nTelegram: ${o.tg}\nНова Пошта: ${o.city}, ${o.branch}`+(o.comment?`\nКоментар: ${o.comment}`:'')+
  '\n\nТовари:\n'+o.items.map((x,k)=>`${k+1}. ${x.n}${x.b?` (${x.b})`:''}, розмір ${x.s} × ${x.q} — ${fmt(x.p*x.q)}`).join('\n')+`\nРазом: ${fmt(o.total)}`;
 const copyOrder=o=>{try{navigator.clipboard.writeText(orderText(o)).catch(()=>{})}catch(_){}};
+/* Nova Poshta: city and branch suggestions (straight from Nova Poshta, or through the order worker if the browser can't reach it) */
+let npCity=null,npDown=false;
+const NPU='https://api.novaposhta.ua/v2.0/json/';
+async function np(method,props){
+ const body=JSON.stringify({apiKey:'',modelName:'Address',calledMethod:method,methodProperties:props});
+ for(const ct of ['application/json','text/plain']){
+  try{const r=await fetch(NPU,{method:'POST',headers:{'Content-Type':ct},body});const d=await r.json();if(d&&d.success&&Array.isArray(d.data)){npDown=false;return d.data}}catch(_){}}
+ if(orderUrl){try{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({np:{method,props}})});const d=await r.json();if(d&&d.success&&Array.isArray(d.data)){npDown=false;return d.data}}catch(_){}}
+ npDown=true;throw new Error('np')}
+function combo(inp,list,fetcher,onPick){
+ let items=[],sel=-1,seq=0,tm=0;
+ const close=()=>{list.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');sel=-1};
+ const show=(arr,empty)=>{items=arr;sel=-1;
+  list.innerHTML=arr.length?arr.map((x,i)=>`<li role="option" id="${list.id}-${i}" data-i="${i}"><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</li>`).join(''):(empty?`<li class="none">${esc(empty)}</li>`:'');
+  list.hidden=!list.innerHTML;inp.setAttribute('aria-expanded',String(!list.hidden))};
+ const mark=()=>{[...list.children].forEach((li,i)=>li.classList.toggle('on',i===sel));if(sel>-1){inp.setAttribute('aria-activedescendant',`${list.id}-${sel}`);list.children[sel].scrollIntoView({block:'nearest'})}};
+ const pick=i=>{const x=items[i];if(!x)return;inp.value=x.v;close();const l=inp.closest('label');if(l)l.classList.remove('bad');onPick(x)};
+ const run=async()=>{const my=++seq;try{const r=await fetcher(inp.value.trim());if(my!==seq)return;if(r)show(r.items,r.empty);else close()}catch(_){if(my===seq)close()}};
+ inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,220)});
+ inp.addEventListener('focus',()=>{clearTimeout(tm);tm=setTimeout(run,0)});
+ inp.addEventListener('blur',()=>{clearTimeout(tm);seq++;setTimeout(close,150)});
+ inp.addEventListener('keydown',e=>{if(list.hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;mark()}
+  else if(e.key==='Enter'){if(sel>-1||items.length===1){e.preventDefault();pick(sel>-1?sel:0)}}
+  else if(e.key==='Escape'){e.stopPropagation();close()}});
+ list.addEventListener('pointerdown',e=>e.preventDefault());
+ list.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(li)pick(+li.dataset.i)});
+ return{close}}
+combo($('#coC'),$('#acCL'),async q=>{
+ if(q.length<2)return null;
+ const d=await np('searchSettlements',{CityName:q,Limit:'20',Page:'1'});
+ const a=((d[0]&&d[0].Addresses)||[]).filter(x=>+x.Warehouses>0&&x.DeliveryCity).slice(0,8);
+ return{items:a.map(x=>({v:x.Present||x.MainDescription,t:(x.SettlementTypeCode?x.SettlementTypeCode+' ':'')+x.MainDescription,s:[x.Region&&x.Region+' р-н',x.Area&&x.Area+' обл.'].filter(Boolean).join(', '),ref:x.DeliveryCity})),empty:'Такого міста не знайшли — перевір назву'}
+},x=>{npCity={ref:x.ref,name:x.v};$('#coB').value='';setTimeout(()=>$('#coB').focus(),0)});
+$('#coC').addEventListener('input',()=>{npCity=null});
+combo($('#coB'),$('#acBL'),async q=>{
+ if(!npCity)return npDown?null:{items:[],empty:'Спершу обери місто зі списку'};
+ const d=await np('getWarehouses',{CityRef:npCity.ref,FindByString:q,Limit:'40',Page:'1',Language:'UA'});
+ const n=/^\d+$/.test(q)?q:'',rank=w=>!n?0:w.Number===n?0:String(w.Number).startsWith(n)?1:2;
+ return{items:d.slice().sort((a,b)=>rank(a)-rank(b)).slice(0,40).map(w=>({v:w.Description,t:`${w.CategoryOfWarehouse==='Postomat'?'Поштомат':'Відділення'} №${w.Number}`,s:w.ShortAddress||w.Description})),empty:q?'Нічого не знайшли — спробуй номер відділення':'У цьому місті немає відділень'}
+},()=>{});
 $('#checkout').addEventListener('click',()=>{if(items().length)dView('form')});
 $('#coBack').onclick=()=>dView('cart');
 $('#cdBack').onclick=()=>{openCart(false);setTimeout(()=>dView('cart'),400);location.hash='#drop'};
@@ -1364,7 +1414,7 @@ coF.addEventListener('submit',async e=>{e.preventDefault();if(coBusy)return;
  const bad=[];if(v.name.length<3)bad.push(['coN','ім’я та прізвище']);if(!v.phone)bad.push(['coP','телефон']);if(!v.tg)bad.push(['coT','Telegram']);if(!v.city)bad.push(['coC','місто']);if(!v.branch)bad.push(['coB','відділення']);
  CO.forEach(k=>$('#'+k).closest('label').classList.toggle('bad',bad.some(b=>b[0]===k)));
  if(bad.length){coMsg('Заповни: '+bad.map(b=>b[1]).join(', ')+'.');$('#'+bad[0][0]).focus();return}
- try{localStorage.setItem('mason_buyer',JSON.stringify({coN:v.name,coP:$('#coP').value.trim(),coT:$('#coT').value.trim(),coC:v.city,coB:v.branch}))}catch(_){}
+ try{localStorage.setItem('mason_buyer',JSON.stringify({coN:v.name,coP:$('#coP').value.trim(),coT:$('#coT').value.trim(),coC:v.city,coB:v.branch,coCref:npCity&&npCity.name===v.city?npCity.ref:''}))}catch(_){}
  const o={id:'MC-'+rid(5).toUpperCase(),...v,hp:$('#coHp').value,items:its.map(({x,p})=>({n:p.n,b:p.b||'',s:x.s,q:x.q,p:p.p})),total:total(),site:location.href};lastOrder=o;
  if(!orderUrl){copyOrder(o);window.open('https://t.me/masonclubb','_blank','noopener');
   $('#cdT').textContent='Майже готово';$('#cdP').textContent=`Замовлення ${o.id} скопійоване. У Telegram відкрився чат з менеджером — встав замовлення і надішли.`;$('#cdTg').hidden=false;dView('done');return}

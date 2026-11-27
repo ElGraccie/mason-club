@@ -22,11 +22,12 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method === 'GET') return setupPage(env, cors);
     if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
-    if (!env.BOT_TOKEN || !env.CHAT_ID) return json({ ok: false, error: 'not_configured' }, 503);
 
     let o;
     try { o = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
     if (!o || typeof o !== 'object') return json({ ok: false, error: 'bad_json' }, 400);
+    if (o.np) return novaPoshta(o.np, env, json); // підказки міст і відділень, якщо браузер не дістає до Нової Пошти напряму
+    if (!env.BOT_TOKEN || !env.CHAT_ID) return json({ ok: false, error: 'not_configured' }, 503);
     if (o.hp) return json({ ok: true, id: 'MC-0000' }); // пастка для ботів: людина це поле не бачить
 
     const str = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -72,6 +73,25 @@ export default {
     return json({ ok: true, id });
   },
 };
+
+/* Нова Пошта: тільки пошук міст і відділень. NP_KEY (ключ API Нової Пошти) — необов'язковий */
+const NP_METHODS = {
+  searchSettlements: ['CityName', 'Limit', 'Page'],
+  getWarehouses: ['CityRef', 'SettlementRef', 'FindByString', 'Limit', 'Page', 'Language', 'TypeOfWarehouseRef'],
+};
+async function novaPoshta(q, env, json) {
+  const keys = NP_METHODS[q && q.method];
+  if (!keys) return json({ success: false, error: 'method' }, 400);
+  const props = {};
+  for (const k of keys) if (q.props && q.props[k] != null) props[k] = String(q.props[k]).slice(0, 100);
+  const r = await fetch('https://api.novaposhta.ua/v2.0/json/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ apiKey: env.NP_KEY || '', modelName: 'Address', calledMethod: q.method, methodProperties: props }),
+  });
+  const d = await r.json().catch(() => ({}));
+  return json({ success: !!d.success, data: Array.isArray(d.data) ? d.data : [] });
+}
 
 /* Сторінка для налаштування: показує, чи все підключено, і підказує CHAT_ID */
 async function setupPage(env, cors) {
