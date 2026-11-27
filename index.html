@@ -855,7 +855,6 @@ html[data-style=archive] .litebtn{margin-left:0}
 .sel select option{color:#111;background:#fff}
 .tools2 .lnk{font-size:14px}
 /* product: condition and measurements */
-.cond{display:inline-block;margin:0 0 6px 10px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;vertical-align:middle}
 .pvm{margin:18px 0 0;padding:14px 16px;border-radius:16px;border:1px solid var(--line)}
 .pvm h3{margin:0 0 10px;font-size:14px}
 .pvm dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
@@ -1072,7 +1071,7 @@ html[data-style=archive] .litebtn{margin-left:0}
     </div>
     <div class="pinfo">
       <span class="tag" id="pvTag" hidden></span>
-      <span class="brd" id="pvB"></span><span class="cond" id="pvCond" hidden></span>
+      <span class="brd" id="pvB"></span>
       <h1 class="disp pvn" id="pvN"></h1>
       <div class="pvpr" id="pvPr"></div>
       <div class="pvsz-h"><span>Розмір</span><button class="lnk" type="button" data-size>Розмірна сітка</button></div>
@@ -1172,7 +1171,6 @@ html[data-style=archive] .litebtn{margin-left:0}
         <div class="two"><label>Ціна, ₴<input id="fP" type="number" min="1" step="1" inputmode="numeric" placeholder="2299"></label><label>Стара ціна, ₴<input id="fOP" type="number" min="0" step="1" inputmode="numeric" placeholder="для знижки"></label></div>
         <div class="two"><label>Категорія<input id="fC" list="catList" maxlength="40" placeholder="Худі" autocomplete="off"></label><label>Позначка<select id="fT"><option value="">Без позначки</option><option>Новинка</option><option>Хіт</option><option>Останні</option><option>Знижка</option></select></label></div>
         <label>Розміри, через кому<input id="fS" value="S, M, L, XL" maxlength="120" autocomplete="off"></label>
-        <label>Стан <small>необов’язково</small><select id="fCond"><option value="">Не вказувати</option><option>Нове з біркою</option><option>Нове без бірки</option><option>Як нове, 9/10</option><option>Добрий стан, 8/10</option><option>Є нюанси (див. опис)</option></select></label>
         <div class="fm"><span>Заміри в см <small>необов’язково — для речі одного розміру</small></span><div class="fmr">
           <label>Довжина<input id="fML" type="number" inputmode="numeric" min="0" max="399" placeholder="72"></label>
           <label>Ширина по грудях<input id="fMW" type="number" inputmode="numeric" min="0" max="399" placeholder="60"></label>
@@ -1662,7 +1660,6 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;const 
  $('#pvN').textContent=p.n;$('#pvB').textContent=p.b||'';$('#pvCrumb').textContent=`Каталог / ${p.c}`;document.title=`${p.n} — Mason Club`;setLd(p);$('#pvPr').innerHTML=(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p);
  renderSizes();
  $('#pvD').textContent=p.d||'';$('#pvD').hidden=!p.d;
- $('#pvCond').textContent=p.cond||'';$('#pvCond').hidden=!p.cond;
  const ML=[['l','Довжина'],['w','Ширина по грудях'],['sl','Рукав'],['ws','Талія']].filter(([k])=>p.m&&p.m[k]);
  $('#pvM').innerHTML=ML.length?`<h3>Заміри${p.s.length===1?` (розмір ${esc(p.s[0])})`:''}, см</h3><dl>${ML.map(([k,l])=>`<div><dt>${l}</dt><dd>${p.m[k]}</dd></div>`).join('')}</dl><p>Порівняй зі своєю річчю, яка добре сидить: виміряй її, поклавши рівно.</p>`:'';$('#pvM').hidden=!ML.length;
  const same=P.filter(x=>x.id!==p.id&&x.c===p.c),other=P.filter(x=>x.id!==p.id&&x.c!==p.c),rel=[...same,...other].slice(0,4);
@@ -1782,7 +1779,7 @@ function resetForm(keepMsg){editId=null;photos=[];renderPhotos();pf.reset();$('#
  $('#pfT').textContent='Новий товар';$('#fSave').textContent='Додати на сайт';$('#fCancel').hidden=true;if(!keepMsg)msg('')}
 function fillForm(p){if(!p)return;editId=p.id;photos=(p.imgs||[]).map(id=>({id,url:blobUrl(id)}));renderPhotos();$('#fD').value=p.d||'';
  $('#fN').value=p.n;$('#fB').value=p.b||'';$('#fP').value=p.p||'';$('#fOP').value=p.op||'';$('#fC').value=p.c;$('#fT').value=['Новинка','Хіт','Останні','Знижка'].includes(p.t)?p.t:'';
- $('#fS').value=p.s.join(', ');fSold=(p.so||[]).slice();renderSoldPick();$('#fCond').value=p.cond||'';$('#fML').value=p.m&&p.m.l||'';$('#fMW').value=p.m&&p.m.w||'';$('#fMS').value=p.m&&p.m.sl||'';$('#fMT').value=p.m&&p.m.ws||'';$('#fPost').checked=false;$('#fPostW').hidden=!onGH;$('#fK').value=G[p.k]?p.k:'hoodie';$('#fCol').value=okCol(p.col);
+ $('#fS').value=p.s.join(', ');fSold=(p.so||[]).slice();renderSoldPick();$('#fML').value=p.m&&p.m.l||'';$('#fMW').value=p.m&&p.m.w||'';$('#fMS').value=p.m&&p.m.sl||'';$('#fMT').value=p.m&&p.m.ws||'';$('#fPost').checked=false;$('#fPostW').hidden=!onGH;$('#fK').value=G[p.k]?p.k:'hoodie';$('#fCol').value=okCol(p.col);
  $('#pfT').textContent='Редагування: '+p.n;$('#fSave').textContent='Зберегти зміни';$('#fCancel').hidden=false;msg('');
  admM.querySelector('.mbox').scrollTo({top:0,behavior:'smooth'});$('#fN').focus({preventScroll:true})}
 $('#fCancel').onclick=()=>resetForm();
@@ -1813,7 +1810,7 @@ pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())retur
    msg(`Завантажую фото ${imgs.length+1} з ${photos.length}…`);
    if(!ph.id){const r=await S.upload(ph.blob);ph.id=r.id;ph.entry=r.entry}if(ph.entry)add.push(ph.entry);imgs.push(ph.id)}
   const data={n,b:$('#fB').value.trim().slice(0,40),p,op:Math.round(+$('#fOP').value)||0,c,t:$('#fT').value,
-   s:$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),so:fSold.slice(),cond:$('#fCond').value,m:Object.fromEntries([['l','#fML'],['w','#fMW'],['sl','#fMS'],['ws','#fMT']].map(([k,s])=>[k,Math.round(+$(s).value)||0]).filter(([,v])=>v>0&&v<400)),look:prev?prev.look||'':'',
+   s:$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),so:fSold.slice(),m:Object.fromEntries([['l','#fML'],['w','#fMW'],['sl','#fMS'],['ws','#fMT']].map(([k,s])=>[k,Math.round(+$(s).value)||0]).filter(([,v])=>v>0&&v<400)),look:prev?prev.look||'':'',
    k:$('#fK').value,col:okCol($('#fCol').value),img:imgs[0]||'',imgs,d:$('#fD').value.trim().slice(0,1200),lookPos:prev?prev.lookPos??9:9,created:prev&&prev.created?prev.created:Date.now()};
   const firstBlob=photos[0]&&photos[0].blob||null,wantPost=onGH&&$('#fPost').checked;
   msg('Зберігаю…');const pid=await S.saveProduct(editId,data,add,prev?(prev.imgs||[]).filter(x=>!imgs.includes(x)):[]);
@@ -1863,7 +1860,7 @@ async function postToChannel(p,id,blob){
  if(!onGH||!ghTok)throw{code:'post_gh'};if(!orderUrl)throw{code:'post_url'};
  try{if(!blob&&p.imgs&&p.imgs[0]){const r=await fetch(blobUrl(p.imgs[0]));if(r.ok)blob=await r.blob()}}catch(_){}
  const img=blob?await b64(blob):null,link=new URL(location.pathname,location.origin).href+'#p-'+id;
- const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({post:{n:p.n,b:p.b||'',p:p.p,op:p.op||0,s:p.s,so:p.so||[],cond:p.cond||'',m:p.m||{},d:p.d||'',link,img,mime:blob?blob.type:''}})});
+ const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({post:{n:p.n,b:p.b||'',p:p.p,op:p.op||0,s:p.s,so:p.so||[],m:p.m||{},d:p.d||'',link,img,mime:blob?blob.type:''}})});
  const d=await r.json().catch(()=>({}));
  if(!d.ok)throw{code:d.error==='channel_rights'?'post_rights':d.error==='auth'?'gh_auth':d.error==='missing_fields'?'post_old':'post'}}
 $('#pList').addEventListener('click',async e=>{const b=e.target.closest('[data-post]');if(!b||busy)return;const p=getP(b.dataset.post);if(!p)return;
@@ -1952,7 +1949,7 @@ $('#lookSave').onclick=saveLook;$('#pvSave').onclick=saveLook;
 $('#pvCancel').onclick=()=>{applyStyle(savedStyle);applyFont(savedFont);applyBg(savedBg);if(themeMode!==savedTheme){themeMode=savedTheme;if(!manual)setTheme(autoNight());themeLabel()}renderLookTab();updatePv();lookMsg('')};
 function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без назви').slice(0,80),c:String(v.c||'Інше').slice(0,40),b:String(v.b||'').slice(0,40),p:Math.max(0,+v.p||0),op:Math.max(0,+v.op||0),
  s:Array.isArray(v.s)?v.s.map(String).filter(Boolean).slice(0,12):[],so:Array.isArray(v.so)?v.so.map(String).slice(0,13):[],t:String(v.t||'').slice(0,20),look:String(v.look||'').slice(0,60),lookPos:Number.isFinite(+v.lookPos)?+v.lookPos:9,
- k:String(v.k||'hoodie'),col:String(v.col||''),...(()=>{const imgs=(Array.isArray(v.imgs)?v.imgs:[v.img]).filter(okImg).slice(0,8);return{imgs,img:imgs[0]||''}})(),d:String(v.d||'').slice(0,1200),cond:String(v.cond||'').slice(0,40),m:(()=>{const m=v.m&&typeof v.m==='object'?v.m:{},o={};for(const k of ['l','w','sl','ws'])if(+m[k]>0&&+m[k]<400)o[k]=Math.round(+m[k]);return o})(),created:+v.created||0}}
+ k:String(v.k||'hoodie'),col:String(v.col||''),...(()=>{const imgs=(Array.isArray(v.imgs)?v.imgs:[v.img]).filter(okImg).slice(0,8);return{imgs,img:imgs[0]||''}})(),d:String(v.d||'').slice(0,1200),m:(()=>{const m=v.m&&typeof v.m==='object'?v.m:{},o={};for(const k of ['l','w','sl','ws'])if(+m[k]>0&&+m[k]<400)o[k]=Math.round(+m[k]);return o})(),created:+v.created||0}}
 
 renderShop();render();checkHash();
 

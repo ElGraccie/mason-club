@@ -356,7 +356,6 @@ async function channelPost(p, request, env) {
     '',
     `${old > price ? `<s>${money(old)}</s>  ` : ''}<b>${money(price)}</b>`,
     sizes.length ? `Розміри: ${sizes.map((s) => (sold.includes(s) ? `<s>${esc(s)}</s>` : esc(s))).join(' · ')}` : '',
-    p.cond ? `Стан: ${esc(str(p.cond, 40))}` : '',
     (() => { const m = p.m && typeof p.m === 'object' ? p.m : {}; const L = [['l', 'довжина'], ['w', 'ширина'], ['sl', 'рукав'], ['ws', 'талія']].filter(([k]) => +m[k] > 0 && +m[k] < 400); return L.length ? `Заміри: ${L.map(([k, l]) => `${l} ${Math.round(+m[k])}`).join(', ')} см` : ''; })(),
     desc ? `\n${esc(desc)}` : '',
   ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').slice(0, 1000);
