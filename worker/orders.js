@@ -15,6 +15,7 @@
  *   TURNSTILE_SECRET  Secret   секретний ключ Turnstile (необов'язково, вмикає захист від спаму)
  *   CHANNEL_ID        Text     канал для автопостів (необов'язково, за замовчуванням @themasonclub)
  *   NP_KEY            Secret   ключ API Нової Пошти (необов'язково)
+ *   GH_TOKEN          Secret   ключ GitHub з доступом Contents: Read and write до mason-club — для автоматичної наявності (необов'язково)
  *   ORDERS            KV-сховище (Bindings → KV namespace) — журнал замовлень і ліміт спаму (необов'язково)
  */
 const REPO = 'ElGraccie/mason-club';
@@ -138,8 +139,8 @@ async function handleUpdate(u, env) {
       chat_id: cq.message.chat.id, message_id: cq.message.message_id,
       reply_markup: keyboard(st, nick, st === 'sent' ? ttn : '', kyivTime()),
     });
-    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: STATUS[st] });
-    await saveStatus(env, cq.message.message_id, { st, ...(st === 'sent' ? {} : { ttn: '' }) });
+    const stock = await saveStatus(env, cq.message.message_id, { st, ...(st === 'sent' ? {} : { ttn: '' }) });
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: STATUS[st] + (stock || '') });
     return;
   }
 
@@ -168,7 +169,63 @@ async function saveStatus(env, messageId, patch) {
   if (!value) return;
   const o = JSON.parse(value);
   Object.assign(o, patch, { changed: Date.now() });
+  // наявність: підтверджене або відправлене замовлення займає свої розміри на сайті, скасоване — звільняє
+  let stock = '';
+  const want = o.st === 'ok' || o.st === 'sent';
+  if (env.GH_TOKEN && want !== !!o.reserved) {
+    try {
+      // знімаємо тільки ті позначки, які поставило саме це замовлення
+      const done = await markSold(env, want ? (o.items || []) : (o.marked || []), want, o.id);
+      o.reserved = want;
+      o.marked = want ? done : [];
+      stock = done.length ? (want ? ' · на сайті позначено «продано»' : ' · розміри знову в наявності') : '';
+    } catch (_) { stock = ' · наявність на сайті не оновилась'; }
+  }
   await env.ORDERS.put(key, JSON.stringify(o), { expirationTtl: KEEP, metadata: { ...(metadata || {}), st: o.st, ttn: o.ttn || '' } });
+  return stock;
+}
+
+/* ---------- наявність на сайті: data/shop.json у репозиторії ---------- */
+const b64dec = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+function b64enc(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+async function markSold(env, items, sold, orderId) {
+  const api = `https://api.github.com/repos/${REPO}/contents/data/shop.json`;
+  const headers = { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'mason-orders', 'X-GitHub-Api-Version': '2022-11-28' };
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const r = await fetch(`${api}?ref=main`, { headers });
+    if (!r.ok) throw new Error('gh ' + r.status);
+    const file = await r.json();
+    const shop = JSON.parse(b64dec(file.content));
+    const products = shop.products || {};
+    const changed = [];
+    for (const x of items) {
+      const p = x && x.id && products[x.id];
+      if (!p) continue;
+      const sizes = Array.isArray(p.s) ? p.s : [];
+      const k = sizes.length ? x.s : '*';
+      if (sizes.length && !sizes.includes(k)) continue;
+      const so = Array.isArray(p.so) ? p.so : [];
+      if (sold && !so.includes(k)) { p.so = [...so, k]; changed.push({ id: x.id, s: x.s, label: `${p.n}${k === '*' ? '' : ' ' + k}` }); }
+      if (!sold && so.includes(k)) { p.so = so.filter((s) => s !== k); changed.push({ id: x.id, s: x.s, label: `${p.n}${k === '*' ? '' : ' ' + k}` }); }
+    }
+    if (!changed.length) return [];
+    shop.updated = Date.now();
+    const put = await fetch(api, {
+      method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `${sold ? 'Продано' : 'Знову є'} (${orderId}): ${changed.map((c) => c.label).join(', ')}`.slice(0, 200),
+        content: b64enc(JSON.stringify(shop, null, 1) + '\n'), sha: file.sha, branch: 'main',
+      }),
+    });
+    if (put.ok) return changed.map(({ id, s }) => ({ id, s }));
+    if (put.status !== 409 && put.status !== 422) throw new Error('gh ' + put.status);
+  }
+  throw new Error('conflict');
 }
 async function listOrders(request, env) {
   if (!await isAdmin(request)) return json({ ok: false, error: 'auth' }, 401);
@@ -383,6 +440,7 @@ ${row(true, 'Замовлення надходять у Telegram')}
 ${row(hooked, hooked ? 'Кнопки статусу підключені напряму' : 'Кнопки статусу: <a href="?hook=1"><b>підключити напряму</b></a> або через Cron Trigger щохвилини (Settings → Triggers)')}
 ${row(!!env.TURNSTILE_SECRET, 'Захист від спаму (TURNSTILE_SECRET)')}
 ${row(!!env.ORDERS, 'Журнал замовлень для адмінки (KV-сховище ORDERS)')}
+${row(!!(env.GH_TOKEN && env.ORDERS), 'Автоматична наявність: «Підтвердити» позначає розміри проданими (GH_TOKEN + журнал)')}
 ${row(true, `Автопост у канал ${esc(env.CHANNEL_ID || '@themasonclub')} — бот має бути адміністратором каналу`)}
 </ul>`);
 }

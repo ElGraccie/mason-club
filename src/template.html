@@ -1009,7 +1009,7 @@ html[data-style=archive] body>.sky2 .ph .pc,html[data-style=archive] body>.sky2 
 
 <div class="pvw" id="pvw" hidden>
  <div class="pvbox sky2" id="pvbox" role="dialog" aria-modal="true" aria-labelledby="pvN">
-  <div class="pvtop"><span class="crumb" id="pvCrumb"></span><div class="pvact"><button class="ib" id="pvCart" aria-label="Кошик"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt2">0</span></button><button class="ib" id="pvBack" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+  <div class="pvtop"><span class="crumb" id="pvCrumb"></span><div class="pvact"><button class="ib" id="pvShare" aria-label="Поділитися товаром" title="Поділитися"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></button><button class="ib" id="pvCart" aria-label="Кошик"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt2">0</span></button><button class="ib" id="pvBack" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
   <div class="pvbody">
     <div class="gal">
       <div class="gmain" id="gMain"></div>
@@ -1613,6 +1613,12 @@ addEventListener('hashchange',checkHash);
 $('#pvBack').onclick=()=>closeProduct();
 pvw.addEventListener('click',e=>{if(e.target===pvw)closeProduct()});
 $('#pvCart').onclick=()=>openCart(true);
+/* share: on GitHub Pages each product has its own page with photo and price in the link preview */
+$('#pvShare').addEventListener('click',async()=>{const p=pvCur;if(!p)return;
+ const url=liveGH?new URL(`p/${encodeURIComponent(p.id)}/`,new URL('./',location.href)).href:location.href.split('#')[0]+'#p-'+p.id;
+ const data={title:`${p.n} — Mason Club`,text:`${p.n} — ${fmt(p.p)}`,url};
+ try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);toast('Посилання на товар скопійовано')}catch(_){prompt('Скопіюй посилання:',url)}});
 $('#pvSz').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;if(isSold(pvCur,b.dataset.ps)){toast(`Розмір ${b.dataset.ps} вже продано`);return}pvSize=b.dataset.ps;renderSizes()});
 $('#pvAdd').onclick=()=>{const p=pvCur;if(!p||soldAll(p))return;
  const free=p.s.filter(s=>!isSold(p,s));
