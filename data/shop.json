@@ -1,5 +1,30 @@
 {
- "products": {},
+ "products": {
+  "h6apsvvd2c4i": {
+   "n": "...",
+   "b": "ERD",
+   "p": 3000,
+   "op": 0,
+   "c": "Худі",
+   "t": "Новинка",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "",
+   "k": "hoodie",
+   "col": "#d9d2e6",
+   "img": "hmz8ptq58crrvw-w",
+   "imgs": [
+    "hmz8ptq58crrvw-w"
+   ],
+   "d": "",
+   "lookPos": 9,
+   "created": 1795779553005
+  }
+ },
  "settings": {
   "orderUrl": "https://mason-orders.eliejahh.workers.dev/",
   "style": "archive",
@@ -9,5 +34,5 @@
   "night": true
  },
  "v": 1,
- "updated": 1795776762763
+ "updated": 1795779554372
 }
