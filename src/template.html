@@ -999,7 +999,7 @@ html{--acbg:#ffffff}html.night{--acbg:#1d2266}html[data-style=archive]{--acbg:#1
       <p class="coi">Заповни, куди відправити, — замовлення одразу піде менеджеру.</p>
       <label>Ім’я та прізвище<input id="coN" autocomplete="name" maxlength="80" placeholder="Наприклад, Іван Петренко"></label>
       <label>Телефон<input id="coP" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+380 67 123 45 67"></label>
-      <label>Telegram<input id="coT" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="@нік або номер телефону"></label>
+      <label>Telegram<input id="coT" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="@твій_нік"></label>
       <div class="ac"><label>Місто<input id="coC" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acCL" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Почни вводити, наприклад «Ума»"></label><ul class="acl" id="acCL" role="listbox" aria-label="Міста" hidden></ul></div>
       <div class="ac"><label>Відділення або поштомат Нової Пошти<input id="coB" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acBL" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Номер або вулиця"></label><ul class="acl" id="acBL" role="listbox" aria-label="Відділення" hidden></ul></div>
       <label><span>Коментар <small>необов’язково</small></span><textarea id="coM" rows="2" maxlength="500" placeholder="Наприклад, коли зручно отримати"></textarea></label>
@@ -1356,7 +1356,7 @@ function coSumm(){const its=items(),n=its.reduce((a,o)=>a+o.x.q,0);
  $('#coSum').innerHTML=`<div class="row"><span>${n} ${n===1?'річ':n>1&&n<5?'речі':'речей'}</span><b class="pr">${fmt(total())}</b></div><small>Передплата 100 ₴, решта — при отриманні. Менеджер напише тобі в Telegram, щоб підтвердити.</small>`}
 const digits=s=>String(s).replace(/\D/g,'');
 function normPhone(s){let d=digits(s);if(d.length===10&&d[0]==='0')d='38'+d;else if(d.length===9)d='380'+d;return d.length>=11&&d.length<=13?'+'+d:''}
-function normTg(s){s=String(s).trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'');if(/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(s))return'@'+s.replace(/^@/,'');return normPhone(s)}
+function normTg(s){s=String(s).trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'');return/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(s)?'@'+s.replace(/^@/,''):''}
 const orderText=o=>`Привіт! Замовлення ${o.id}\nІм’я: ${o.name}\nТелефон: ${o.phone}\nTelegram: ${o.tg}\nНова Пошта: ${o.city}, ${o.branch}`+(o.comment?`\nКоментар: ${o.comment}`:'')+
  '\n\nТовари:\n'+o.items.map((x,k)=>`${k+1}. ${x.n}${x.b?` (${x.b})`:''}, розмір ${x.s} × ${x.q} — ${fmt(x.p*x.q)}`).join('\n')+`\nРазом: ${fmt(o.total)}`;
 const copyOrder=o=>{try{navigator.clipboard.writeText(orderText(o)).catch(()=>{})}catch(_){}};
@@ -1412,7 +1412,7 @@ coF.addEventListener('submit',async e=>{e.preventDefault();if(coBusy)return;
  const v={name:$('#coN').value.trim(),phone:normPhone($('#coP').value),tg:normTg($('#coT').value),city:$('#coC').value.trim(),branch:$('#coB').value.trim(),comment:$('#coM').value.trim()};
  const bad=[];if(v.name.length<3)bad.push(['coN','ім’я та прізвище']);if(!v.phone)bad.push(['coP','телефон']);if(!v.tg)bad.push(['coT','Telegram']);if(!v.city)bad.push(['coC','місто']);if(!v.branch)bad.push(['coB','відділення']);
  CO.forEach(k=>$('#'+k).closest('label').classList.toggle('bad',bad.some(b=>b[0]===k)));
- if(bad.length){coMsg('Заповни: '+bad.map(b=>b[1]).join(', ')+'.');$('#'+bad[0][0]).focus();return}
+ if(bad.length){const tgBad=bad.length===1&&bad[0][0]==='coT'&&$('#coT').value.trim();coMsg(tgBad?'Вкажи нік у Telegram, наприклад @ivan_petr — без номера телефону.':'Заповни: '+bad.map(b=>b[1]).join(', ')+'.');$('#'+bad[0][0]).focus();return}
  try{localStorage.setItem('mason_buyer',JSON.stringify({coN:v.name,coP:$('#coP').value.trim(),coT:$('#coT').value.trim(),coC:v.city,coB:v.branch,coCref:npCity&&npCity.name===v.city?npCity.ref:''}))}catch(_){}
  const o={id:'MC-'+rid(5).toUpperCase(),...v,hp:$('#coHp').value,items:its.map(({x,p})=>({n:p.n,b:p.b||'',s:x.s,q:x.q,p:p.p})),total:total(),site:location.href};lastOrder=o;
  if(!orderUrl){copyOrder(o);window.open('https://t.me/masonclubb','_blank','noopener');
