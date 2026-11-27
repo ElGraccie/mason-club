@@ -3,11 +3,11 @@
  "settings": {
   "orderUrl": "https://mason-orders.eliejahh.workers.dev/",
   "style": "archive",
-  "font": "rubik",
+  "font": "playfair",
   "bg": "white",
   "theme": "dark",
   "night": true
  },
  "v": 1,
- "updated": 1795776747590
+ "updated": 1795776762763
 }
