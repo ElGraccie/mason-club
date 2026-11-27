@@ -1,8 +1,13 @@
 {
  "products": {},
  "settings": {
-  "orderUrl": "https://mason-orders.eliejahh.workers.dev/"
+  "orderUrl": "https://mason-orders.eliejahh.workers.dev/",
+  "style": "archive",
+  "font": "rubik",
+  "bg": "white",
+  "theme": "dark",
+  "night": true
  },
  "v": 1,
- "updated": 1795776359159
+ "updated": 1795776747590
 }
