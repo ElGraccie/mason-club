@@ -835,6 +835,12 @@ html.lite .pvbox.anim .pinfo>*,html.lite .pvbox.anim .gthumbs,html.lite .pvbox.a
 @keyframes pvInLite{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .litebtn{margin-left:14px}
 html[data-style=archive] .litebtn{margin-left:0}
+/* admin: delete asks yes / no */
+.dq{font-size:13px;font-weight:600;opacity:.85;align-self:center}
+.prow .acts:has(.dq){flex-wrap:wrap;justify-content:flex-end}
+.prow.going{opacity:.45;pointer-events:none;transition:opacity .3s}
+.lkask{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lkask[hidden]{display:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -1167,7 +1173,7 @@ html[data-style=archive] .litebtn{margin-left:0}
         <label class="lab">Назва образу<input id="lkName" maxlength="60" placeholder="напр. Вечір над містом" autocomplete="off"></label>
         <p class="hint">Обери 2–3 речі. Перша буде великою на картці.</p>
         <div class="pick" id="lkPick"></div>
-        <div class="pfb"><button class="btn d" id="lkSave" type="button">Зберегти образ</button><button class="btn o" id="lkDel" type="button" hidden>Видалити образ</button></div>
+        <div class="pfb"><button class="btn d" id="lkSave" type="button">Зберегти образ</button><button class="btn o" id="lkDel" type="button" hidden>Видалити образ</button><span class="lkask" id="lkAsk" hidden><span class="dq">Видалити цей образ?</span><button class="btn o" id="lkYes" type="button">Так, видалити</button><button class="btn o" id="lkNo" type="button">Ні</button></span></div>
         <p class="note fmsg" id="lkMsg" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -1764,11 +1770,15 @@ pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())retur
 $('#pList').addEventListener('click',async e=>{
  const ed=e.target.closest('[data-ed]'),del=e.target.closest('[data-del]');
  if(ed){fillForm(getP(ed.dataset.ed));return}
- if(!del||!S.ok())return;
- if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='Точно?';setTimeout(()=>{if(del.isConnected){del.dataset.sure='';del.textContent='Видалити'}},3500);return}
- const p=getP(del.dataset.del);if(!p)return;del.disabled=true;
- try{await S.delProduct(p);
-  if(editId===p.id)resetForm(true);msg(done('Товар видалено.'))}catch(err){msg(errText(err));del.disabled=false}
+ const no=e.target.closest('[data-dn]');if(no){const a=no.closest('.acts');a.innerHTML=a.dataset.was;return}
+ const yes=e.target.closest('[data-dy]');
+ if(del&&S.ok()){const a=del.closest('.acts'),p=getP(del.dataset.del);if(!p)return;a.dataset.was=a.innerHTML;
+  a.innerHTML=`<span class="dq">Видалити «${esc(p.n)}»?</span><button class="mb del" data-dy="${esc(p.id)}">Так, видалити</button><button class="mb" data-dn>Ні</button>`;return}
+ if(!yes||!S.ok()||busy)return;
+ const p=getP(yes.dataset.dy);if(!p)return;const row=yes.closest('.prow');
+ busy=true;row.classList.add('going');yes.closest('.acts').innerHTML='<span class="dq">Видаляю…</span>';msg(`Видаляю «${p.n}»…`);
+ try{await S.delProduct(p);if(editId===p.id)resetForm(true);msg(done('Товар видалено.'))}
+ catch(err){msg(errText(err));row.classList.remove('going');renderAdminList()}finally{busy=false}
 });
 /* quick price edit */
 $('#pList').addEventListener('change',async e=>{const q=e.target.closest('[data-qp]');if(!q||!S.ok())return;
@@ -1840,7 +1850,7 @@ function renderLookAdmin(){
  $('#lkSave').disabled=false;
  $('#lkPick').innerHTML=P.map(p=>{const k=lkSel.indexOf(p.id);return `<label><input type="checkbox" data-pk="${esc(p.id)}"${k>-1?' checked':''}>${k>-1?`<span class="num">${k+1}</span>`:''}<span class="th">${vis(p,'')}</span><span>${esc(p.n)}</span></label>`}).join('');
 }
-function openLook(name){lkEdit=name;lkSel=name?P.filter(p=>p.look===name).map(p=>p.id).slice(0,3):[];
+function openLook(name){lkEdit=name;$('#lkAsk').hidden=true;$('#lkDel').dataset.sure='';lkSel=name?P.filter(p=>p.look===name).map(p=>p.id).slice(0,3):[];
  $('#lkName').value=name||'';$('#lkT').textContent=name?'Образ: '+name:'Новий образ';$('#lkDel').hidden=!name;lkMsg('');renderLookAdmin()}
 $('#lkList').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(b)openLook(b.dataset.lk)});
 $('#lkNew').onclick=()=>{openLook(null);$('#lkName').focus()};
@@ -1856,8 +1866,11 @@ $('#lkSave').onclick=async()=>{if(busy||!S.ok())return;const name=$('#lkName').v
   await S.patch([...m],'Образ: '+name);
   lkEdit=name;$('#lkT').textContent='Образ: '+name;$('#lkDel').hidden=false;lkMsg(done('Образ збережено.'))}catch(err){lkMsg(errText(err))}finally{busy=false;$('#lkSave').disabled=false}};
 $('#lkDel').onclick=async()=>{if(busy||!S.ok()||!lkEdit)return;const b=$('#lkDel');
- if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Точно видалити?';setTimeout(()=>{b.dataset.sure='';b.textContent='Видалити образ'},3500);return}
- busy=true;try{await S.patch(P.filter(p=>p.look===lkEdit).map(p=>[p.id,{look:''}]),'Образ прибрано: '+lkEdit);lkMsg(done('Образ прибрано, речі лишились у каталозі.'));openLook(null)}catch(err){lkMsg(errText(err))}finally{busy=false}};
+ if(b.dataset.sure!=='1'){b.dataset.sure='1';b.hidden=true;$('#lkAsk').hidden=false;return}
+ $('#lkAsk').hidden=true;b.hidden=false;b.dataset.sure='';b.disabled=true;lkMsg('Видаляю образ…');
+ busy=true;try{await S.patch(P.filter(p=>p.look===lkEdit).map(p=>[p.id,{look:''}]),'Образ прибрано: '+lkEdit);lkMsg(done('Образ прибрано, речі лишились у каталозі.'));openLook(null)}catch(err){lkMsg(errText(err))}finally{busy=false;b.disabled=false}};
+$('#lkYes').onclick=()=>$('#lkDel').onclick();
+$('#lkNo').onclick=()=>{$('#lkAsk').hidden=true;const b=$('#lkDel');b.hidden=false;b.dataset.sure=''};
 /* look tab: preview fonts live, save font + night setting for everyone */
 const lookMsg=t=>{$('#lookMsg').textContent=t};
 function renderLookTab(){loadFonts(Object.keys(FONTS));
