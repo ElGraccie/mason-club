@@ -1,34 +1,5 @@
 {
- "products": {
-  "6hqapz226ste": {
-   "n": "Logo",
-   "b": "ERD",
-   "p": 2220,
-   "op": 0,
-   "c": "Худі",
-   "t": "",
-   "s": [
-    "S",
-    "M",
-    "L",
-    "XL"
-   ],
-   "so": [
-    "S",
-    "XL"
-   ],
-   "look": "",
-   "k": "hoodie",
-   "col": "#d9d2e6",
-   "img": "f9ipi9ytqz3yf4-w",
-   "imgs": [
-    "f9ipi9ytqz3yf4-w"
-   ],
-   "d": "",
-   "lookPos": 9,
-   "created": 1795790115501
-  }
- },
+ "products": {},
  "settings": {
   "orderUrl": "https://mason-orders.eliejahh.workers.dev/",
   "style": "archive",
@@ -40,5 +11,5 @@
   "cfToken": ""
  },
  "v": 1,
- "updated": 1795790283316
+ "updated": 1795792070426
 }
