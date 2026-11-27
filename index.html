@@ -844,6 +844,29 @@ html[data-style=archive] .litebtn{margin-left:0}
 .lkask{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
 .lkask[hidden]{display:none}
 .hc.blr .hlogo-big{animation-play-state:paused}
+/* catalogue: brand / size / sort */
+.tools2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 22px}
+.tools2[hidden]{display:none}
+.sel{position:relative;display:inline-flex}
+.sel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sel select{appearance:none;-webkit-appearance:none;height:40px;padding:0 36px 0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass,transparent);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;max-width:52vw}
+.sel::after{content:"";position:absolute;right:15px;top:50%;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.6}
+.sel select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sel select option{color:#111;background:#fff}
+.tools2 .lnk{font-size:14px}
+/* product: condition and measurements */
+.cond{display:inline-block;margin:0 0 6px 10px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:700;vertical-align:middle}
+.pvm{margin:18px 0 0;padding:14px 16px;border-radius:16px;border:1px solid var(--line)}
+.pvm h3{margin:0 0 10px;font-size:14px}
+.pvm dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.pvm dl div{display:grid;gap:2px}.pvm dt{font-size:12px;color:var(--mute)}.pvm dd{margin:0;font-size:20px;font-weight:800}
+.pvm p{margin:10px 0 0;font-size:12.5px;color:var(--mute);line-height:1.45}
+/* admin: measurements */
+.fm{display:grid;gap:8px;margin:0 0 14px;font-size:13px;font-weight:600}
+.fm small{font-weight:500;opacity:.7}
+.fmr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fmr label{font-size:12px;margin:0}
+@media(max-width:560px){.fmr{grid-template-columns:repeat(2,1fr)}}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -925,6 +948,12 @@ html[data-style=archive] .litebtn{margin-left:0}
     <div class="shead">
       <div class="ttl"><h2 class="disp split">Каталог</h2><span class="hand">щойно приїхало<svg class="arr" viewBox="0 0 60 44" aria-hidden="true"><path d="M5 6c16 1 32 9 39 28M44 34l-11-2M44 34l3-11"/></svg></span></div>
       <div class="tools rv"><label class="csr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="cSr" type="search" placeholder="Пошук у каталозі" autocomplete="off" spellcheck="false" aria-label="Пошук у каталозі"></label><div class="chips" id="filters"></div><button class="chip sg" data-size><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/></svg>Розмірна сітка</button></div>
+      <div class="tools2 rv" id="tools2">
+        <label class="sel"><span class="sr">Бренд</span><select id="fBr" aria-label="Бренд"></select></label>
+        <label class="sel"><span class="sr">Розмір</span><select id="fSz" aria-label="Розмір"></select></label>
+        <label class="sel"><span class="sr">Сортування</span><select id="fSort" aria-label="Сортування"><option value="new">Спочатку нові</option><option value="cheap">Спочатку дешевші</option><option value="dear">Спочатку дорожчі</option></select></label>
+        <button class="lnk" id="fClr" type="button" hidden>Скинути фільтри</button>
+      </div>
     </div>
     <div class="grid" id="grid"></div>
     <div class="gempty" id="gEmpty" hidden>Нічого не знайшли за цим запитом. <button class="lnk" id="gReset" type="button">Показати весь каталог</button></div>
@@ -1043,12 +1072,13 @@ html[data-style=archive] .litebtn{margin-left:0}
     </div>
     <div class="pinfo">
       <span class="tag" id="pvTag" hidden></span>
-      <span class="brd" id="pvB"></span>
+      <span class="brd" id="pvB"></span><span class="cond" id="pvCond" hidden></span>
       <h1 class="disp pvn" id="pvN"></h1>
       <div class="pvpr" id="pvPr"></div>
       <div class="pvsz-h"><span>Розмір</span><button class="lnk" type="button" data-size>Розмірна сітка</button></div>
       <div class="pvsz" id="pvSz" role="radiogroup" aria-label="Розмір"></div>
       <button class="btn d pvadd" id="pvAdd" type="button">У кошик</button><p class="pvsold" id="pvSold" hidden>Усі розміри розібрали. Напиши менеджеру — можливо, привеземо ще.</p>
+      <div class="pvm" id="pvM" hidden></div>
       <p class="pvd" id="pvD"></p>
       <ul class="pvperks"><li>Доставка Новою Поштою за 1–2 дні</li><li>Передплата 100 ₴, решта при отриманні</li><li>Примірка у відділенні перед оплатою</li></ul>
     </div>
@@ -1142,6 +1172,12 @@ html[data-style=archive] .litebtn{margin-left:0}
         <div class="two"><label>Ціна, ₴<input id="fP" type="number" min="1" step="1" inputmode="numeric" placeholder="2299"></label><label>Стара ціна, ₴<input id="fOP" type="number" min="0" step="1" inputmode="numeric" placeholder="для знижки"></label></div>
         <div class="two"><label>Категорія<input id="fC" list="catList" maxlength="40" placeholder="Худі" autocomplete="off"></label><label>Позначка<select id="fT"><option value="">Без позначки</option><option>Новинка</option><option>Хіт</option><option>Останні</option><option>Знижка</option></select></label></div>
         <label>Розміри, через кому<input id="fS" value="S, M, L, XL" maxlength="120" autocomplete="off"></label>
+        <label>Стан <small>необов’язково</small><select id="fCond"><option value="">Не вказувати</option><option>Нове з біркою</option><option>Нове без бірки</option><option>Як нове, 9/10</option><option>Добрий стан, 8/10</option><option>Є нюанси (див. опис)</option></select></label>
+        <div class="fm"><span>Заміри в см <small>необов’язково — для речі одного розміру</small></span><div class="fmr">
+          <label>Довжина<input id="fML" type="number" inputmode="numeric" min="0" max="399" placeholder="72"></label>
+          <label>Ширина по грудях<input id="fMW" type="number" inputmode="numeric" min="0" max="399" placeholder="60"></label>
+          <label>Рукав<input id="fMS" type="number" inputmode="numeric" min="0" max="399" placeholder="62"></label>
+          <label>Талія<input id="fMT" type="number" inputmode="numeric" min="0" max="399" placeholder="—"></label></div></div>
         <div class="fso"><span>Продані розміри — натисни, щоб позначити:</span><div id="fSo" class="soq"></div></div>
         <label>Опис (необов’язково)<textarea id="fD" rows="3" maxlength="1200" placeholder="Тканина, посадка, на кого розмір на фото"></textarea></label>
         <details><summary>Немає фото? Обери намальований силует</summary><div class="two"><label>Тип<select id="fK"></select></label><label>Колір<input id="fCol" type="color" value="#d9d2e6"></label></div></details>
@@ -1379,6 +1415,7 @@ function renderShop(){
  const cats=['Все',...new Set(P.map(p=>p.c).filter(Boolean))];
  if(!cats.includes(curCat))curCat='Все';
  $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ fillSelects();
  $('#ftCats').innerHTML=cats.slice(1,6).map(c=>`<a href="#drop" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
  $('#grid').innerHTML=P.map((p,i)=>`<article class="card${soldAll(p)?' sold':''}" data-c="${esc(p.c)}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})">
  <button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${okImg(p.img)?'':`<img class="pc" src="${IMG('D4')}" alt="">`}${vis(p,'g')}${soldAll(p)?'<span class="tag sold">Продано</span>':p.t?`<span class="tag${isHot(p)?' hot':''}">${esc(p.t)}</span>`:''}${p.imgs&&p.imgs.length>1?`<span class="nph">${p.imgs.length} фото</span>`:''}</button>
@@ -1397,11 +1434,21 @@ function renderBrands(){const bs=brandList(),cnt=b=>P.filter(p=>p.b===b).length;
  const h=bs.map(b=>`<span>${esc(b)}</span>`).join('');$('#mq2').innerHTML=h+h+h;window.__mqReset=true}
 $('#brandG').addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;$('#cSr').value=b.dataset.brand;setCat('Все');applyFilter();
  scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})});
-function applyFilter(){const qs=norm($('#cSr').value).split(' ').filter(Boolean);let shown=0;
- document.querySelectorAll('#grid .card').forEach(c=>{const p=getP(c.dataset.id),ok=(curCat==='Все'||c.dataset.c===curCat)&&(!qs.length||(p&&score(p,qs)>0));c.classList.toggle('hide',!ok);if(ok)shown++});
+/* brand, size and sort for the catalogue */
+const SZO=['XXS','XS','S','M','L','XL','XXL','XXXL','2XL','3XL','ONE','ONE SIZE'];
+const szRank=s=>{const u=String(s).toUpperCase().trim(),i=SZO.indexOf(u);return i>-1?i:(+u.replace(',','.')>0?100+ +u.replace(',','.'):500)};
+function fillSelects(){const br=[...new Set(P.map(p=>p.b).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'uk')),sz=[...new Set(P.flatMap(p=>p.s.filter(s=>!isSold(p,s))))].sort((a,b)=>szRank(a)-szRank(b)||String(a).localeCompare(b));
+ const keep=(id,opts,first)=>{const el=$('#'+id),v=el.value;el.innerHTML=`<option value="">${first}</option>`+opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');el.value=opts.includes(v)?v:''};
+ keep('fBr',br,'Усі бренди');keep('fSz',sz,'Усі розміри');$('#tools2').hidden=P.length<2}
+function applyFilter(){const qs=norm($('#cSr').value).split(' ').filter(Boolean),fb=$('#fBr').value,fs=$('#fSz').value,so=$('#fSort').value;let shown=0;
+ document.querySelectorAll('#grid .card').forEach(c=>{const p=getP(c.dataset.id),ok=!!p&&(curCat==='Все'||c.dataset.c===curCat)&&(!qs.length||score(p,qs)>0)&&(!fb||p.b===fb)&&(!fs||(p.s.includes(fs)&&!isSold(p,fs)));c.classList.toggle('hide',!ok);if(ok)shown++;
+  c.style.order=!p||so==='new'?'':String((so==='cheap'?p.p:1e7-p.p)+(soldAll(p)?2e7:0))});
+ $('#fClr').hidden=!(fb||fs||so!=='new');
  $('#gEmpty').hidden=shown>0||!P.length}
 $('#cSr').addEventListener('input',applyFilter);
-$('#gReset').onclick=()=>{$('#cSr').value='';setCat('Все');$('#cSr').focus()};
+['fBr','fSz','fSort'].forEach(id=>$('#'+id).addEventListener('change',applyFilter));
+$('#fClr').onclick=()=>{$('#fBr').value='';$('#fSz').value='';$('#fSort').value='new';applyFilter()};
+$('#gReset').onclick=()=>{$('#cSr').value='';$('#fBr').value='';$('#fSz').value='';setCat('Все');$('#cSr').focus()};
 const setCat=c=>{curCat=c;document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));applyFilter()};
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.c)});
 $('#ftCats').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a)setCat(a.dataset.cat)});
@@ -1615,6 +1662,9 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;const 
  $('#pvN').textContent=p.n;$('#pvB').textContent=p.b||'';$('#pvCrumb').textContent=`Каталог / ${p.c}`;document.title=`${p.n} — Mason Club`;setLd(p);$('#pvPr').innerHTML=(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p);
  renderSizes();
  $('#pvD').textContent=p.d||'';$('#pvD').hidden=!p.d;
+ $('#pvCond').textContent=p.cond||'';$('#pvCond').hidden=!p.cond;
+ const ML=[['l','Довжина'],['w','Ширина по грудях'],['sl','Рукав'],['ws','Талія']].filter(([k])=>p.m&&p.m[k]);
+ $('#pvM').innerHTML=ML.length?`<h3>Заміри${p.s.length===1?` (розмір ${esc(p.s[0])})`:''}, см</h3><dl>${ML.map(([k,l])=>`<div><dt>${l}</dt><dd>${p.m[k]}</dd></div>`).join('')}</dl><p>Порівняй зі своєю річчю, яка добре сидить: виміряй її, поклавши рівно.</p>`:'';$('#pvM').hidden=!ML.length;
  const same=P.filter(x=>x.id!==p.id&&x.c===p.c),other=P.filter(x=>x.id!==p.id&&x.c!==p.c),rel=[...same,...other].slice(0,4);
  $('#pvRelW').hidden=!rel.length;
  $('#pvRel').innerHTML=rel.map(x=>`<button class="rc" type="button" data-open="${esc(x.id)}"><span class="ph${okImg(x.img)?' has-photo':''}" style="--tint:var(--t${Math.max(0,P.indexOf(x))%5})">${vis(x,'g')}</span><b>${esc(x.n)}</b><span class="pr">${fmt(x.p)}</span></button>`).join('');
@@ -1732,7 +1782,7 @@ function resetForm(keepMsg){editId=null;photos=[];renderPhotos();pf.reset();$('#
  $('#pfT').textContent='Новий товар';$('#fSave').textContent='Додати на сайт';$('#fCancel').hidden=true;if(!keepMsg)msg('')}
 function fillForm(p){if(!p)return;editId=p.id;photos=(p.imgs||[]).map(id=>({id,url:blobUrl(id)}));renderPhotos();$('#fD').value=p.d||'';
  $('#fN').value=p.n;$('#fB').value=p.b||'';$('#fP').value=p.p||'';$('#fOP').value=p.op||'';$('#fC').value=p.c;$('#fT').value=['Новинка','Хіт','Останні','Знижка'].includes(p.t)?p.t:'';
- $('#fS').value=p.s.join(', ');fSold=(p.so||[]).slice();renderSoldPick();$('#fPost').checked=false;$('#fPostW').hidden=!onGH;$('#fK').value=G[p.k]?p.k:'hoodie';$('#fCol').value=okCol(p.col);
+ $('#fS').value=p.s.join(', ');fSold=(p.so||[]).slice();renderSoldPick();$('#fCond').value=p.cond||'';$('#fML').value=p.m&&p.m.l||'';$('#fMW').value=p.m&&p.m.w||'';$('#fMS').value=p.m&&p.m.sl||'';$('#fMT').value=p.m&&p.m.ws||'';$('#fPost').checked=false;$('#fPostW').hidden=!onGH;$('#fK').value=G[p.k]?p.k:'hoodie';$('#fCol').value=okCol(p.col);
  $('#pfT').textContent='Редагування: '+p.n;$('#fSave').textContent='Зберегти зміни';$('#fCancel').hidden=false;msg('');
  admM.querySelector('.mbox').scrollTo({top:0,behavior:'smooth'});$('#fN').focus({preventScroll:true})}
 $('#fCancel').onclick=()=>resetForm();
@@ -1763,7 +1813,7 @@ pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())retur
    msg(`Завантажую фото ${imgs.length+1} з ${photos.length}…`);
    if(!ph.id){const r=await S.upload(ph.blob);ph.id=r.id;ph.entry=r.entry}if(ph.entry)add.push(ph.entry);imgs.push(ph.id)}
   const data={n,b:$('#fB').value.trim().slice(0,40),p,op:Math.round(+$('#fOP').value)||0,c,t:$('#fT').value,
-   s:$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),so:fSold.slice(),look:prev?prev.look||'':'',
+   s:$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),so:fSold.slice(),cond:$('#fCond').value,m:Object.fromEntries([['l','#fML'],['w','#fMW'],['sl','#fMS'],['ws','#fMT']].map(([k,s])=>[k,Math.round(+$(s).value)||0]).filter(([,v])=>v>0&&v<400)),look:prev?prev.look||'':'',
    k:$('#fK').value,col:okCol($('#fCol').value),img:imgs[0]||'',imgs,d:$('#fD').value.trim().slice(0,1200),lookPos:prev?prev.lookPos??9:9,created:prev&&prev.created?prev.created:Date.now()};
   const firstBlob=photos[0]&&photos[0].blob||null,wantPost=onGH&&$('#fPost').checked;
   msg('Зберігаю…');const pid=await S.saveProduct(editId,data,add,prev?(prev.imgs||[]).filter(x=>!imgs.includes(x)):[]);
@@ -1813,7 +1863,7 @@ async function postToChannel(p,id,blob){
  if(!onGH||!ghTok)throw{code:'post_gh'};if(!orderUrl)throw{code:'post_url'};
  try{if(!blob&&p.imgs&&p.imgs[0]){const r=await fetch(blobUrl(p.imgs[0]));if(r.ok)blob=await r.blob()}}catch(_){}
  const img=blob?await b64(blob):null,link=new URL(location.pathname,location.origin).href+'#p-'+id;
- const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({post:{n:p.n,b:p.b||'',p:p.p,op:p.op||0,s:p.s,so:p.so||[],d:p.d||'',link,img,mime:blob?blob.type:''}})});
+ const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({post:{n:p.n,b:p.b||'',p:p.p,op:p.op||0,s:p.s,so:p.so||[],cond:p.cond||'',m:p.m||{},d:p.d||'',link,img,mime:blob?blob.type:''}})});
  const d=await r.json().catch(()=>({}));
  if(!d.ok)throw{code:d.error==='channel_rights'?'post_rights':d.error==='auth'?'gh_auth':d.error==='missing_fields'?'post_old':'post'}}
 $('#pList').addEventListener('click',async e=>{const b=e.target.closest('[data-post]');if(!b||busy)return;const p=getP(b.dataset.post);if(!p)return;
@@ -1902,7 +1952,7 @@ $('#lookSave').onclick=saveLook;$('#pvSave').onclick=saveLook;
 $('#pvCancel').onclick=()=>{applyStyle(savedStyle);applyFont(savedFont);applyBg(savedBg);if(themeMode!==savedTheme){themeMode=savedTheme;if(!manual)setTheme(autoNight());themeLabel()}renderLookTab();updatePv();lookMsg('')};
 function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без назви').slice(0,80),c:String(v.c||'Інше').slice(0,40),b:String(v.b||'').slice(0,40),p:Math.max(0,+v.p||0),op:Math.max(0,+v.op||0),
  s:Array.isArray(v.s)?v.s.map(String).filter(Boolean).slice(0,12):[],so:Array.isArray(v.so)?v.so.map(String).slice(0,13):[],t:String(v.t||'').slice(0,20),look:String(v.look||'').slice(0,60),lookPos:Number.isFinite(+v.lookPos)?+v.lookPos:9,
- k:String(v.k||'hoodie'),col:String(v.col||''),...(()=>{const imgs=(Array.isArray(v.imgs)?v.imgs:[v.img]).filter(okImg).slice(0,8);return{imgs,img:imgs[0]||''}})(),d:String(v.d||'').slice(0,1200),created:+v.created||0}}
+ k:String(v.k||'hoodie'),col:String(v.col||''),...(()=>{const imgs=(Array.isArray(v.imgs)?v.imgs:[v.img]).filter(okImg).slice(0,8);return{imgs,img:imgs[0]||''}})(),d:String(v.d||'').slice(0,1200),cond:String(v.cond||'').slice(0,40),m:(()=>{const m=v.m&&typeof v.m==='object'?v.m:{},o={};for(const k of ['l','w','sl','ws'])if(+m[k]>0&&+m[k]<400)o[k]=Math.round(+m[k]);return o})(),created:+v.created||0}}
 
 renderShop();render();checkHash();
 

@@ -92,6 +92,8 @@ h1{{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 12px;letter-spaci
 .d{{margin:24px 0 0;opacity:.8;white-space:pre-line}}
 ul.i{{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.1)}}
 ul.i li{{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;opacity:.75}}
+.m{{margin:0 0 22px;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:16px}}.m h2{{margin:0 0 8px;font-size:14px}}.m dl{{margin:0;display:flex;flex-wrap:wrap;gap:18px}}.m dt{{font-size:12px;opacity:.6}}.m dd{{margin:0;font-size:20px;font-weight:800}}
+.cond{{display:inline-block;margin:0 0 10px;padding:3px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:12px;font-weight:700}}
 .sold{{display:inline-block;margin:0 0 16px;padding:4px 12px;border-radius:999px;background:#f2f2f2;color:#0b0b0b;font-weight:800;font-size:13px}}
 @media(max-width:760px){{main{{grid-template-columns:1fr;gap:22px;padding-top:18px}}}}
 </style>
@@ -101,9 +103,10 @@ ul.i li{{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:1
 <main>
 <div class="ph">{photos}</div>
 <div>
-{sold}{brand}<h1>{name}</h1>
+{sold}{brand}{cond}<h1>{name}</h1>
 <p class="pr">{price_html}</p>
 {sizes}
+{meas}
 <a class="btn" href="../../#p-{pid}">{cta}</a>
 <a class="btn o" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати менеджеру</a>
 {descr}
@@ -128,6 +131,9 @@ def product_page(pid, p, updated):
     imgs = [i for i in imgs if os.path.exists(os.path.join(ROOT, img_path(i)))]
     all_sold = bool(sold) and (all(s in sold for s in sizes) if sizes else '*' in sold)
     desc_txt = str(p.get('d') or '').strip()[:1200]
+    cond = str(p.get('cond') or '')[:40]
+    mm = p.get('m') if isinstance(p.get('m'), dict) else {}
+    ML = [(k, l) for k, l in (('l', 'Довжина'), ('w', 'Ширина по грудях'), ('sl', 'Рукав'), ('ws', 'Талія')) if str(mm.get(k, '')).isdigit() and 0 < int(mm[k]) < 400]
     url = f'{SITE}p/{pid}/'
 
     free = [s for s in sizes if s not in sold]
@@ -136,6 +142,8 @@ def product_page(pid, p, updated):
         parts.append('Продано.')
     elif free:
         parts.append('Розміри: ' + ', '.join(free) + '.')
+    if cond:
+        parts.append(cond + '.')
     parts.append('Доставка Новою Поштою, передплата 100 ₴.')
     desc = ' '.join(parts)
 
@@ -174,6 +182,8 @@ def product_page(pid, p, updated):
         brand=f'<p class="b">{e(brand)}</p>' if brand else '', name=e(name),
         price_html=(f'<s>{money(old)}</s>' if old > price else '') + money(price),
         sizes=sizes_html, pid=e(pid),
+        cond=f'<span class="cond">{e(cond)}</span>' if cond else '',
+        meas=('<div class="m"><h2>Заміри, см</h2><dl>' + ''.join(f'<div><dt>{l}</dt><dd>{int(mm[k])}</dd></div>' for k, l in ML) + '</dl></div>') if ML else '',
         cta='Подивитись у каталозі' if all_sold else 'Обрати розмір і замовити',
         descr=f'<p class="d">{e(desc_txt)}</p>' if desc_txt else '',
     )
