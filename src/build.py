@@ -9,6 +9,9 @@ A={'GR':'grain.webp','G1':'grey1.webp','G2':'grey2.webp','G3':'grey3.webp','G4':
 ICONS={'FAV32':'fav32.png','FAV64':'fav64.png','FAV180':'fav180.png'}
 t=re.sub(r'href="__(FAV\w+)__"',lambda m:'href="'+('assets/'+ICONS[m.group(1)] if LINKED else 'data:image/png;base64,'+base64.b64encode(open('assets/'+ICONS[m.group(1)],'rb').read()).decode())+'"',t)
 t=re.sub(r'src="__(\w+)__"',r'data-a="\1"',t)
+if LINKED:
+    pre=''.join(f'<link rel="preload" as="image" href="assets/{A[k]}">' for k in ('LOGOH','G1','G2'))+'<link rel="preload" as="image" href="assets/brandbg.webp" media="(min-aspect-ratio:4/5)"><link rel="preload" as="image" href="assets/brandbg_m.webp" media="(max-aspect-ratio:4/5)">'
+    t=t.replace('<title>',pre+'\n<title>',1)
 left=re.findall(r'__[A-Z0-9]+__',t); assert not left,left
 js='const A={'+','.join(f'{k}:"{uri(v)}"' for k,v in A.items())+'};\n'
 assert t.count('<script>\n{\n')==1
