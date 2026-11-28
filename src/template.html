@@ -21,7 +21,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="__FAV32__">
 <link rel="icon" type="image/png" sizes="64x64" href="__FAV64__">
 <link rel="apple-touch-icon" href="__FAV180__">
-<script>try{var LT=localStorage.getItem('mason_lite'),sw=false;if(LT===null){try{var gl=document.createElement('canvas').getContext('webgl');if(!gl)sw=true;else{var di=gl.getExtension('WEBGL_debug_renderer_info');var rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn)}}catch(e){}}if(LT==='1'||(LT!=='0'&&(sw||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
+<script>try{if(localStorage.getItem('mason_nobd')==='1')document.documentElement.classList.add('nobd')}catch(e){}
+try{var LT=localStorage.getItem('mason_lite'),sw=false;if(LT===null){try{var gl=document.createElement('canvas').getContext('webgl');if(!gl)sw=true;else{var di=gl.getExtension('WEBGL_debug_renderer_info');var rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn)}}catch(e){}}if(LT==='1'||(LT!=='0'&&(sw||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
 <script>(function(){var L={};try{L=JSON.parse(localStorage.getItem('mason_look')||'{}')||{}}catch(e){}window.__look=L;var h;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Kyiv'}).format(new Date())}catch(e){h=new Date().getHours()}var f=null;try{f=sessionStorage.getItem('mason_theme')}catch(e){}var D=document.documentElement,s=L.s==='sky'?'sky':'archive';D.dataset.style=s;var m=L.m||(L.n===false?'light':'auto');D.dataset.bg=s==='archive'?'none':(L.b||'white');if(s!=='archive'&&(f?f==='night':(m==='dark'||(m==='auto'&&(h>=21||h<9)))))D.classList.add('night')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -690,7 +691,7 @@ html[data-style=archive]{--pvbg:rgba(14,14,14,.56);--pvtop:rgba(14,14,14,.44);--
 .pvw.on .pvbox{opacity:1;transform:none}
 .pvtop,html.night .pvtop,html[data-style=archive] .pvtop{background:var(--pvtop);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 @media(max-width:860px){.pvbox.sky2{transform:translateY(90px)}}
-@keyframes pvIn{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .pvbox.anim .pinfo>*,.pvbox.anim .gthumbs,.pvbox.anim .pvrel{animation:pvIn .7s cubic-bezier(.2,.8,.2,1) both}
 .pvbox.anim .pinfo>:nth-child(1){animation-delay:.14s}.pvbox.anim .pinfo>:nth-child(2){animation-delay:.19s}.pvbox.anim .pinfo>:nth-child(3){animation-delay:.24s}
 .pvbox.anim .pinfo>:nth-child(4){animation-delay:.29s}.pvbox.anim .pinfo>:nth-child(5){animation-delay:.34s}.pvbox.anim .pinfo>:nth-child(6){animation-delay:.39s}
@@ -895,6 +896,15 @@ html.lite .ph .ph-alt{transition:none}
 .pvlast{margin:-4px 0 14px;font-size:14px;font-weight:700;color:var(--ink)}
 .pvlast::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:8px;vertical-align:1px}
 @media(max-width:600px){.fav{top:16px;right:16px;width:34px;height:34px}.lastsz{font-size:11px}}
+/* weaker graphics: the blurred page behind windows is a ready-made picture, not a live blur */
+html.nobd .pvw.on,html.nobd .ov.on,html.nobd .srch.on,html.nobd #sizeM.on,html.nobd #ghM.on,html.lite .pvw.on{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.nobd .pvtop,html.lite .pvtop{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.nobd .pvw::before,html.lite .pvw::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bbimg,none) center/cover no-repeat,#0b0b0b;opacity:0;transition:opacity .4s var(--ease)}
+html.nobd .pvw.on::before,html.lite .pvw.on::before{opacity:.92}
+html.nobd:not([data-style=archive]) .pvw::before,html.lite:not([data-style=archive]) .pvw::before{background:rgba(10,12,40,.55)}
+html.nobd .pvw.on,html.lite .pvw.on{background:rgba(8,8,14,.35)}
+html.nobd .pvbox.sky2{background:#141414}html.nobd:not([data-style=archive]) .pvbox.sky2{background:var(--pvbg)}
+html.nobd .ov.on{background:rgba(8,9,20,.7)}html.nobd .srch.on{background:rgba(10,10,28,.75)}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -1311,7 +1321,7 @@ const isArch=()=>document.documentElement.dataset.style==='archive';
 const mqBB=matchMedia('(max-aspect-ratio:4/5)');
 const IMG=k=>k==='BB'?(isArch()?(mqBB.matches?A.BBM:A.BB):''):(/^D[1-4]$/.test(k)&&(isArch()?A['G'+k[1]]:(isNight()&&A['N'+k[1]])))||A[k];
 try{mqBB.addEventListener('change',()=>paintImgs())}catch(_){}
-function paintImgs(){document.querySelectorAll('[data-a]').forEach(i=>{const s=IMG(i.dataset.a);if(s&&i.src!==s)i.src=s});document.documentElement.style.setProperty('--cl4',`url(${IMG('D4')})`)}
+function paintImgs(){document.querySelectorAll('[data-a]').forEach(i=>{const s=IMG(i.dataset.a);if(s&&i.src!==s)i.src=s});document.documentElement.style.setProperty('--cl4',`url(${IMG('D4')})`);const bb=isArch()?IMG('BB'):'';document.documentElement.style.setProperty('--bbimg',bb?`url("${bb}")`:'none')}
 paintImgs();
 /* heading fonts the owner can pick in the admin panel (all with Ukrainian letters) */
 const FONTS={
@@ -1442,7 +1452,7 @@ const watch=root=>root.querySelectorAll('.rv:not(.in),.split:not(.in)').forEach(
 function renderShop(){
  const cats=['Все',...new Set(P.map(p=>p.c).filter(Boolean))];
  if(!cats.includes(curCat))curCat='Все';
- $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')+`<button class="chip favchip${favOnly?' on':''}" data-favonly aria-pressed="${favOnly}" ${favs.length||favOnly?'':'hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>Обране <b id="favN">${favs.length}</b></button>`;
+ $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')+`<button class="chip favchip${favOnly?' on':''}" data-favonly aria-pressed="${favOnly}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>Обране <b id="favN">${favs.length}</b></button>`;
  fillSelects();
  $('#ftCats').innerHTML=cats.slice(1,6).map(c=>`<a href="#drop" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
  $('#grid').innerHTML=P.map((p,i)=>`<article class="card${soldAll(p)?' sold':''}" data-c="${esc(p.c)}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})">
@@ -1468,7 +1478,7 @@ const isFav=id=>favs.includes(id);
 /* one size left of several (or of the only one) */
 function lastSize(p){if(!p||!p.s.length)return'';const free=p.s.filter(s=>!isSold(p,s));return free.length===1&&p.s.length>1?free[0]:''}
 function favUI(){const n=favs.filter(id=>getP(id)).length,c=$('#fcnt');c.textContent=n;c.classList.toggle('on',n>0);
- const ch=document.querySelector('[data-favonly]');if(ch){ch.hidden=!(n||favOnly);ch.querySelector('b').textContent=n}
+ const ch=document.querySelector('[data-favonly]');if(ch)ch.querySelector('b').textContent=n;
  document.querySelectorAll('[data-fav]').forEach(b=>{const on=isFav(b.dataset.fav);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Прибрати з обраного':'Додати в обране')});
  if(pvCur){const on=isFav(pvCur.id),b=$('#pvFav');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Прибрати з обраного':'Додати в обране')}}
 function toggleFav(id){if(!id)return;const on=!isFav(id);favs=on?[id,...favs]:favs.filter(x=>x!==id);try{localStorage.setItem('mason_fav',JSON.stringify(favs))}catch(_){}
@@ -1682,6 +1692,7 @@ document.querySelectorAll('.faq details').forEach(d=>{const s=d.querySelector('s
   else{d.classList.remove('closing');d.open=true;const to=d.offsetHeight;
    d._a=d.animate({height:[from+'px',to+'px']},{duration:520,easing:ease});d._a.onfinish=()=>{d._a=null};
    b._a=b.animate([{opacity:0,transform:'translateY(-8px)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:520,delay:70,easing:ease,fill:'backwards'});b._a.onfinish=()=>{b._a=null}}})});
+let probedBd=false;
 /* the card picture flies into the gallery */
 let flyW=null;
 function killFly(){if(flyW){flyW.remove();flyW=null}gm.classList.remove('landing')}
@@ -1713,6 +1724,7 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;const 
  const same=P.filter(x=>x.id!==p.id&&x.c===p.c),other=P.filter(x=>x.id!==p.id&&x.c!==p.c),rel=[...same,...other].slice(0,4);
  $('#pvRelW').hidden=!rel.length;
  $('#pvRel').innerHTML=rel.map(x=>`<button class="rc" type="button" data-open="${esc(x.id)}"><span class="ph${okImg(x.img)?' has-photo':''}" style="--tint:var(--t${Math.max(0,P.indexOf(x))%5})">${vis(x,'g')}</span><b>${esc(x.n)}</b><span class="pr">${fmt(x.p)}</span></button>`).join('');
+ if(!probedBd&&!reduce&&!document.documentElement.classList.contains('nobd')&&!document.documentElement.classList.contains('lite')){probedBd=true;let n=0,sum=0,lt=0,t0=0;const f=ts=>{if(!t0)t0=ts;if(lt){sum+=ts-lt;n++}lt=ts;if(ts-t0<800)requestAnimationFrame(f);else if(n&&sum/n>30){document.documentElement.classList.add('nobd');try{localStorage.setItem('mason_nobd','1')}catch(_){}}};requestAnimationFrame(f)}
  pvw.hidden=false;const box=$('#pvbox');box.scrollTop=0;document.documentElement.classList.add('pv-open');
  box.classList.remove('anim');void box.offsetWidth;box.classList.add('anim');clearTimeout(box._at);box._at=setTimeout(()=>box.classList.remove('anim'),1400);
  if(fl){box.style.transition='none';box.style.transform='none';const to=gm.getBoundingClientRect();box.style.transform='';void box.offsetWidth;box.style.transition='';fly(fl,to)}else killFly();
