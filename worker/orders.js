@@ -16,6 +16,7 @@
  *   CHANNEL_ID        Text     канал для автопостів (необов'язково, за замовчуванням @themasonclub)
  *   NP_KEY            Secret   ключ API Нової Пошти (необов'язково)
  *   GH_TOKEN          Secret   ключ GitHub з доступом Contents: Read and write до mason-club — для автоматичної наявності (необов'язково)
+ *   ALLOWED_ORIGINS   Text     додаткові сайти, з яких можна слати запити, через кому (необов'язково; elgraccie.github.io дозволено завжди)
  *   ORDERS            KV-сховище (Bindings → KV namespace) — журнал замовлень і ліміт спаму (необов'язково)
  */
 const REPO = 'ElGraccie/mason-club';
@@ -26,8 +27,10 @@ const RATE_MAX = 5;             // замовлень з однієї адрес
 const RATE_WINDOW = 10 * 60;    // за 10 хвилин
 const KEEP = 180 * 24 * 3600;   // журнал зберігається 180 днів
 
+/* запити з браузера приймаються тільки з сайту магазину */
+const SITE_ORIGINS = ['https://elgraccie.github.io'];
+const originOk = (origin, env) => !!origin && [...SITE_ORIGINS, ...String(env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)].includes(origin);
 const CORS = {
-  'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, X-GH-Token',
   'Access-Control-Max-Age': '86400',
@@ -40,27 +43,41 @@ const money = (n) => Math.round(n).toLocaleString('uk-UA').replace(/ /g, ' ') +
 const kyivTime = (ts = Date.now()) =>
   new Date(ts).toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
+/* ліміти в пам'яті обробника: без витрат на сховище, приблизні, але відсікають масові запити */
+const hits = new Map();
+function tooMany(key, max, windowMs) {
+  const now = Date.now(), h = hits.get(key);
+  if (!h || h.reset < now) { hits.set(key, { n: 1, reset: now + windowMs }); if (hits.size > 5000) hits.clear(); return false; }
+  h.n++;
+  return h.n > max;
+}
+const maskIp = (ip) => String(ip || '?').replace(/(\d+\.\d+)\.\d+\.\d+$/, '$1.x.x').replace(/^([0-9a-f]+:[0-9a-f]+:).*$/i, '$1…');
+
+/* сповіщення менеджеру про підозрілу активність: не частіше одного разу на 30 хвилин для кожного виду */
+async function alert(env, kind, text, ip) {
+  console.log(JSON.stringify({ alert: kind, ip: maskIp(ip), text }));
+  if (!env.BOT_TOKEN || !env.CHAT_ID) return;
+  if (env.ORDERS) {
+    const k = `a:${kind}`;
+    if (await env.ORDERS.get(k)) return;
+    await env.ORDERS.put(k, '1', { expirationTtl: 1800 });
+  } else if (tooMany(`alert:${kind}`, 1, 30 * 60 * 1000)) return;
+  await tg(env, 'sendMessage', { chat_id: env.CHAT_ID, text: `⚠️ <b>Обробник замовлень</b>\n${esc(text)}\nАдреса: ${esc(maskIp(ip))}\n\nПодібні сповіщення приходять не частіше разу на 30 хв.`, parse_mode: 'HTML' }).catch(() => {});
+}
+
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    const origin = request.headers.get('Origin') || '';
+    const allowed = originOk(origin, env);
+    const res = await route(request, env, ctx, origin, allowed);
     try {
-      if (url.pathname === '/tg') return await telegramUpdate(request, env);
-      if (request.method === 'GET') {
-        if (url.pathname === '/orders') return await listOrders(request, env);
-        if (url.searchParams.has('hook')) return await connectButtons(url, env);
-        return await setupPage(url, env);
-      }
-      if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
-      let o;
-      try { o = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
-      if (!o || typeof o !== 'object') return json({ ok: false, error: 'bad_json' }, 400);
-      if (o.np) return await novaPoshta(o.np, env);
-      if (o.post) return await channelPost(o.post, request, env);
-      return await newOrder(o, request, env, ctx);
-    } catch (e) {
-      return json({ ok: false, error: 'server', detail: String(e && e.message || e).slice(0, 200) }, 500);
-    }
+      res.headers.delete('Access-Control-Allow-Origin');
+      if (allowed) res.headers.set('Access-Control-Allow-Origin', origin);
+      res.headers.set('Vary', 'Origin');
+      res.headers.set('X-Content-Type-Options', 'nosniff');
+      res.headers.set('Referrer-Policy', 'no-referrer');
+    } catch (_) {}
+    return res;
   },
   /* Якщо Telegram не може підключити кнопки напряму (вебхук), обробник сам щохвилини забирає натискання.
      Для цього: Settings → Triggers → Cron Triggers → Add → кожну хвилину (* * * * *). */
@@ -68,6 +85,42 @@ export default {
     ctx.waitUntil(pollTelegram(env));
   },
 };
+
+async function route(request, env, ctx, origin, allowed) {
+    const url = new URL(request.url);
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    try {
+      if (url.pathname === '/tg') return await telegramUpdate(request, env);
+      if (request.method === 'GET') {
+        if (url.pathname === '/orders') return await listOrders(request, env, ctx);
+        if (url.searchParams.has('hook')) return await connectButtons(url, env);
+        return await setupPage(url, env);
+      }
+      if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
+      let o;
+      try { o = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
+      if (!o || typeof o !== 'object') return json({ ok: false, error: 'bad_json' }, 400);
+      if (o.np) {
+        // підказки Нової Пошти — тільки для сайту магазину і з лімітом
+        if (!allowed) return json({ success: false, error: 'origin' }, 403);
+        if (tooMany(`np:${ip}`, 120, 10 * 60 * 1000)) {
+          ctx.waitUntil(alert(env, 'np', 'Дуже багато запитів підказок Нової Пошти з однієї адреси — схоже на автоматичні запити.', ip));
+          return json({ success: false, error: 'rate' }, 429);
+        }
+        return await novaPoshta(o.np, env);
+      }
+      if (o.post) return await channelPost(o.post, request, env, ctx, ip);
+      if (origin && !allowed) {
+        ctx.waitUntil(alert(env, 'origin', `Спроба надіслати замовлення з чужого сайту: ${str(origin, 80)}`, ip));
+        return json({ ok: false, error: 'origin' }, 403);
+      }
+      return await newOrder(o, request, env, ctx);
+    } catch (e) {
+      console.log(JSON.stringify({ error: String(e && e.message || e).slice(0, 300) }));
+      return json({ ok: false, error: 'server' }, 500);
+    }
+}
 
 async function pollTelegram(env) {
   if (!env.BOT_TOKEN || !env.CHAT_ID) return 0;
@@ -227,8 +280,12 @@ async function markSold(env, items, sold, orderId) {
   }
   throw new Error('conflict');
 }
-async function listOrders(request, env) {
-  if (!await isAdmin(request)) return json({ ok: false, error: 'auth' }, 401);
+async function listOrders(request, env, ctx) {
+  if (!await isAdmin(request)) {
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    if (tooMany(`auth:${ip}`, 3, 10 * 60 * 1000) && ctx) ctx.waitUntil(alert(env, 'auth', 'Кілька спроб відкрити журнал замовлень з неправильним ключем.', ip));
+    return json({ ok: false, error: 'auth' }, 401);
+  }
   if (!env.ORDERS) return json({ ok: false, error: 'no_kv' });
   const r = await env.ORDERS.list({ prefix: 'o:', limit: 200 });
   return json({ ok: true, orders: r.keys.map((k) => k.metadata).filter(Boolean) });
@@ -265,11 +322,17 @@ async function newOrder(o, request, env, ctx) {
     form.append('response', str(o.ts, 2048));
     if (ip) form.append('remoteip', ip);
     const v = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).then((r) => r.json()).catch(() => ({}));
-    if (!v.success) return json({ ok: false, error: 'captcha' }, 403);
+    if (!v.success) {
+      if (tooMany(`cap:${ip}`, 3, 10 * 60 * 1000)) ctx.waitUntil(alert(env, 'captcha', 'Кілька замовлень підряд не пройшли перевірку «не бот» — можлива спроба спаму.', ip));
+      return json({ ok: false, error: 'captcha' }, 403);
+    }
   }
   if (env.ORDERS && ip && !admin) {
     const rk = `r:${ip}`, n = +(await env.ORDERS.get(rk)) || 0;
-    if (n >= RATE_MAX) return json({ ok: false, error: 'rate' }, 429);
+    if (n >= RATE_MAX) {
+      ctx.waitUntil(alert(env, 'rate', `Більше ${RATE_MAX} замовлень за 10 хвилин з однієї адреси — нові відхиляються.`, ip));
+      return json({ ok: false, error: 'rate' }, 429);
+    }
     await env.ORDERS.put(rk, String(n + 1), { expirationTtl: RATE_WINDOW });
   }
 
@@ -342,9 +405,12 @@ async function newOrder(o, request, env, ctx) {
 }
 
 /* ---------- автопост у канал ---------- */
-async function channelPost(p, request, env) {
+async function channelPost(p, request, env, ctx, ip) {
   if (!env.BOT_TOKEN) return json({ ok: false, error: 'not_configured' }, 503);
-  if (!await isAdmin(request)) return json({ ok: false, error: 'auth' }, 401);
+  if (!await isAdmin(request)) {
+    if (tooMany(`auth:${ip}`, 3, 10 * 60 * 1000)) ctx.waitUntil(alert(env, 'auth', 'Кілька спроб опублікувати в канал з неправильним ключем.', ip));
+    return json({ ok: false, error: 'auth' }, 401);
+  }
   const chat = env.CHANNEL_ID || '@themasonclub';
   const n = str(p.n, 80), b = str(p.b, 40), price = Math.round(+p.p) || 0, old = Math.round(+p.op) || 0;
   const sizes = (Array.isArray(p.s) ? p.s : []).map((s) => str(s, 12)).filter(Boolean).slice(0, 12);
@@ -391,13 +457,19 @@ async function novaPoshta(q, env) {
   if (!keys) return json({ success: false, error: 'method' }, 400);
   const props = {};
   for (const k of keys) if (q.props && q.props[k] != null) props[k] = String(q.props[k]).slice(0, 100);
+  // однакові запити беремо з кешу Cloudflare: менше навантаження і швидше
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request('https://np-cache.mason/' + q.method + '?q=' + encodeURIComponent(JSON.stringify(props)));
+  if (cache) { const hit = await cache.match(key); if (hit) return json(await hit.json()); }
   const r = await fetch('https://api.novaposhta.ua/v2.0/json/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ apiKey: env.NP_KEY || '', modelName: 'Address', calledMethod: q.method, methodProperties: props }),
   });
   const d = await r.json().catch(() => ({}));
-  return json({ success: !!d.success, data: Array.isArray(d.data) ? d.data : [] });
+  const out = { success: !!d.success, data: Array.isArray(d.data) ? d.data : [] };
+  if (cache && out.success) await cache.put(key, new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${q.method === 'searchSettlements' ? 86400 : 3600}` } })).catch(() => {});
+  return json(out);
 }
 
 /* ---------- сторінка налаштування ---------- */
@@ -407,8 +479,14 @@ const page = (body) =>
 
 async function connectButtons(url, env) {
   if (!env.BOT_TOKEN || !env.CHAT_ID) return page('<h2>Спершу додай BOT_TOKEN і CHAT_ID</h2>');
+  // відкрити цю адресу може будь-хто, тому вона нічого не ламає: перепідключає кнопки тільки якщо вони не працюють
+  const info = await tg(env, 'getWebhookInfo', {});
+  const cur = (info.ok && info.result) || {};
+  const broken = /40[13]|forbidden|unauthorized|wrong response/i.test(cur.last_error_message || '') && (Date.now() / 1000 - (cur.last_error_date || 0)) < 7 * 24 * 3600;
+  if (cur.url === `${url.origin}/tg` && !broken)
+    return page('<h2>Кнопки вже підключені ✓</h2><p>Нічого робити не треба.</p><p><a href="./">← Назад</a></p>');
   const r = await tg(env, 'setWebhook', {
-    url: `${url.origin}/tg`, secret_token: await hookSecret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: true,
+    url: `${url.origin}/tg`, secret_token: await hookSecret(env), allowed_updates: ['message', 'callback_query'], drop_pending_updates: false,
   });
   return page(r.ok
     ? '<h2>Кнопки підключено ✓</h2><p>Тепер під кожним замовленням у Telegram будуть кнопки «Підтвердити», «Скасувати», «Відправлено». Щоб додати ТТН, дай відповідь на повідомлення із замовленням номером накладної.</p><p><a href="./">← Назад</a></p>'
@@ -442,6 +520,7 @@ ${row(hooked, hooked ? 'Кнопки статусу підключені нап�
 ${row(!!env.TURNSTILE_SECRET, 'Захист від спаму (TURNSTILE_SECRET)')}
 ${row(!!env.ORDERS, 'Журнал замовлень для адмінки (KV-сховище ORDERS)')}
 ${row(!!(env.GH_TOKEN && env.ORDERS), 'Автоматична наявність: «Підтвердити» позначає розміри проданими (GH_TOKEN + журнал)')}
+${row(true, 'Запити приймаються тільки з сайту магазину, ліміти й сповіщення про підозрілу активність увімкнені')}
 ${row(true, `Автопост у канал ${esc(env.CHANNEL_ID || '@themasonclub')} — бот має бути адміністратором каналу`)}
 </ul>`);
 }

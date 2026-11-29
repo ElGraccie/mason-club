@@ -11,6 +11,12 @@ t=re.sub(r'href="__(FAV\w+)__"',lambda m:'href="'+('assets/'+ICONS[m.group(1)] i
 t=re.sub(r'src="__(\w+)__"',r'data-a="\1"',t)
 if LINKED:
     pre=''.join(f'<link rel="preload" as="image" href="assets/{A[k]}">' for k in ('LOGOH','G1','G2'))+'<link rel="preload" as="image" href="assets/brandbg.webp" media="(min-aspect-ratio:4/5)"><link rel="preload" as="image" href="assets/brandbg_m.webp" media="(max-aspect-ratio:4/5)">'
+    # what the page may load and where it may send data (GitHub Pages cannot set headers, so it is a meta tag)
+    CSP=("default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; "
+         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; "
+         "connect-src 'self' https://api.github.com https://api.novaposhta.ua https://mason-orders.eliejahh.workers.dev https://cloudflareinsights.com https://challenges.cloudflare.com; "
+         "frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
+    pre=f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n'+pre
     t=t.replace('<title>',pre+'\n<title>',1)
 left=re.findall(r'__[A-Z0-9]+__',t); assert not left,left
 js='const A={'+','.join(f'{k}:"{uri(v)}"' for k,v in A.items())+'};\n'
