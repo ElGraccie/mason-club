@@ -1696,7 +1696,9 @@ let probedBd=false;
 /* the card picture flies into the gallery */
 let flyW=null;
 function killFly(){if(flyW){flyW.remove();flyW=null}gm.classList.remove('landing')}
-function grabFly(src){if(reduce||!src||!src.isConnected)return null;const r=src.getBoundingClientRect();if(r.width<40||r.bottom<0||r.top>innerHeight)return null;
+/* the flying copy of the card picture is switched off: it showed up as a dark block and cost frames on open */
+const FLY=false;
+function grabFly(src){if(!FLY||reduce||!src||!src.isConnected)return null;const r=src.getBoundingClientRect();if(r.width<40||r.bottom<0||r.top>innerHeight)return null;
  const cs=getComputedStyle(src),c=src.cloneNode(true);c.removeAttribute('data-open');c.removeAttribute('aria-label');c.removeAttribute('id');c.setAttribute('aria-hidden','true');c.tabIndex=-1;
  c.querySelectorAll('.tag,.nph,.pc,.ph-alt,.lastsz').forEach(x=>x.remove());c.classList.remove('tilt');c.classList.add('flyph');
  const tint=cs.getPropertyValue('--tint').trim();if(tint)c.style.setProperty('--tint',tint);
