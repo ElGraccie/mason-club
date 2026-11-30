@@ -95,7 +95,6 @@ h1{{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 12px;letter-spaci
 ul.i{{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.1)}}
 ul.i li{{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px;opacity:.75}}
 .m{{margin:0 0 22px;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:16px}}.m h2{{margin:0 0 8px;font-size:14px}}.m dl{{margin:0;display:flex;flex-wrap:wrap;gap:18px}}.m dt{{font-size:12px;opacity:.6}}.m dd{{margin:0;font-size:20px;font-weight:800}}
-.rp{{text-transform:none;letter-spacing:.02em}}
 .sold{{display:inline-block;margin:0 0 16px;padding:4px 12px;border-radius:999px;background:#f2f2f2;color:#0b0b0b;font-weight:800;font-size:13px}}
 @media(max-width:760px){{main{{grid-template-columns:1fr;gap:22px;padding-top:18px}}}}
 </style>
@@ -138,7 +137,7 @@ def product_page(pid, p, updated):
     url = f'{SITE}p/{pid}/'
 
     free = [s for s in sizes if s not in sold]
-    parts = ['Люкс-репліка.', f'{brand} {name}'.strip() + f' — {money(price)}.']
+    parts = [f'{brand} {name}'.strip() + f' — {money(price)}.']
     if all_sold:
         parts.append('Продано.')
     elif free:
@@ -172,12 +171,12 @@ def product_page(pid, p, updated):
         f'<li class="x" title="Продано">{e(s)}</li>' if s in sold else f'<li>{e(s)}</li>' for s in sizes) + '</ul>') if sizes else ''
 
     page = PAGE.format(
-        title=e(f'{name}{" — " + brand if brand else ""} (люкс-репліка) — Mason Club'),
+        title=e(f'{name}{" — " + brand if brand else ""} — Mason Club'),
         og_title=e(f'{name} — {money(price)}'),
         desc=e(desc), url=e(url), og_img=og_img, price=price,
         ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'),
         photos=photos, sold='<span class="sold">Продано</span>' if all_sold else '',
-        brand=f'<p class="b">{e(brand) + " · " if brand else ""}<span class="rp">Люкс-репліка</span></p>', name=e(name),
+        brand=f'<p class="b">{e(brand)}</p>' if brand else '', name=e(name),
         price_html=(f'<s>{money(old)}</s>' if old > price else '') + money(price),
         sizes=sizes_html, pid=e(pid),
         meas=('<div class="m"><h2>Заміри, см</h2><dl>' + ''.join(f'<div><dt>{l}</dt><dd>{int(mm[k])}</dd></div>' for k, l in ML) + '</dl></div>') if ML else '',
