@@ -1536,6 +1536,7 @@ html[data-tone=glow] .sph{min-height:calc(100svh - 96px - 34px - 46px)}
 html[data-tone=glow] .sphc{padding-bottom:clamp(36px,7vh,72px)}
 html[data-tone=glow] .sph1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 html[data-tone=glow] .sphc .btn{border-radius:999px;min-height:48px;padding:0 30px;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -2172,6 +2173,20 @@ function fitImg(img){const b=photoBox(img);img.classList.toggle('dkbg',!!(b&&b.d
  img.style.setProperty('--fl',((.5-cx)*100).toFixed(2)+'%');img.style.setProperty('--ft',((.5*T-cy)/T*100).toFixed(2)+'%');img.classList.add('fit')}
 document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest){if(t.closest('.ph'))fitImg(t);else if(t.closest('.gslide')){const b=photoBox(t);t.classList.toggle('dkbg',!!(b&&b.dk))}}},true);
 
+
+/* home page: when scrolling stops near the start of a block, glide to it (like the rails settle on an item) */
+(function(){const IDS=['top','best','newin','seen','spl','spi','faq','about','contact'];let y0=scrollY,tm=0,auto=false,busy=0;
+ const off=()=>(innerWidth<=900?72:96)+(document.documentElement.classList.contains('has-ann')?34:0);
+ const blocked=()=>reduce||document.documentElement.dataset.tone!=='glow'||document.documentElement.classList.contains('catv')||document.documentElement.classList.contains('fs-open')||document.querySelector('.pvw.on,.drawer.on,.mnav.on,#admM.on,.srch.on,.modal.on');
+ function settle(){if(auto){auto=false;y0=scrollY;return}if(blocked()){y0=scrollY;return}
+  const y=scrollY,dir=Math.sign(y-y0),lim=innerHeight*.32,o=off();let best=null,bd=1e9;
+  IDS.forEach(id=>{const e=document.getElementById(id);if(!e||e.hidden||!e.offsetParent)return;const t=Math.max(0,Math.round(e.getBoundingClientRect().top+y-o)),d=t-y;
+   const back=dir&&Math.sign(d)&&Math.sign(d)!==dir;if(Math.abs(d)>(back?lim*.25:lim))return;const score=Math.abs(d)+(back?lim:0);if(score<bd){bd=score;best=t}});
+  if(id0())return;
+  if(best!==null&&Math.abs(best-y)>6){auto=true;scrollTo({top:best,behavior:'smooth'});clearTimeout(busy);busy=setTimeout(()=>{auto=false;y0=scrollY},900)}else y0=y}
+ const id0=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+ addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(settle,170)},{passive:true});
+ addEventListener('pointerdown',()=>{auto=false},{passive:true})})();
 /* smooth motion helpers */
 let gridSig='';
 function animIn(els){if(reduce||!els.length)return;els.forEach(c=>c.classList.remove('cin'));void els[0].offsetWidth;els.forEach((c,i)=>{c.style.setProperty('--i',Math.min(i,14));c.classList.add('cin')})}
