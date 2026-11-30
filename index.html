@@ -1453,12 +1453,43 @@ html[data-tone=glow] .fbtn b[hidden]{display:none}
  html[data-tone=glow] .ctop .sel{flex:1 1 100%}html[data-tone=glow] .ctop .sel select{width:100%}
  html[data-tone=glow] .fside,html[data-tone=glow] .fside.open{display:block;position:fixed;top:0;right:0;bottom:0;left:auto;z-index:92;width:min(380px,90vw);max-height:none;margin:0;padding:18px 18px 0;overflow-y:auto;overscroll-behavior:contain;background:#0d0d0d;border-left:1px solid rgba(255,255,255,.08);transform:translateX(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
  html[data-tone=glow] .fside.open{transform:none;visibility:visible}
- html[data-tone=glow] .fsov:not([hidden]){display:block;position:fixed;inset:0;z-index:91;background:rgba(0,0,0,.6)}
+ html[data-tone=glow] .fsov{display:block;position:fixed;inset:0;z-index:91;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .4s ease}
+ html[data-tone=glow] .fsov.on{opacity:1;pointer-events:auto}
  html[data-tone=glow] .fsx{display:grid}
  html[data-tone=glow] .fsfoot{display:block;position:sticky;bottom:0;margin:14px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#0d0d0d;border-top:1px solid rgba(255,255,255,.08)}
  html[data-tone=glow] .fsfoot .btn{width:100%;min-height:48px}
  html.fs-open{overflow:hidden}
  html.fs-open #drop{z-index:95}}
+
+/* ===== smooth motion everywhere ===== */
+:root{--ease2:cubic-bezier(.22,.9,.24,1)}
+.card.cin{animation:cardIn .55s var(--ease2) both;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.pagein{animation:pageIn .6s var(--ease2) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* mobile menu: fade + links rise one after another */
+.mnav{transition:opacity .45s var(--ease2),visibility .45s;visibility:hidden}
+.mnav.on{visibility:visible}
+.mnav a{opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease2),transform .55s var(--ease2)}
+.mnav.on a{opacity:1;transform:none}
+.mnav.on a:nth-of-type(1){transition-delay:.05s}.mnav.on a:nth-of-type(2){transition-delay:.09s}.mnav.on a:nth-of-type(3){transition-delay:.13s}.mnav.on a:nth-of-type(4){transition-delay:.17s}.mnav.on a:nth-of-type(5){transition-delay:.21s}.mnav.on a:nth-of-type(6){transition-delay:.25s}.mnav.on a:nth-of-type(7){transition-delay:.29s}.mnav.on a:nth-of-type(8){transition-delay:.33s}
+/* header dropdown */
+html[data-tone=glow] .navdd{transition:opacity .3s var(--ease2),transform .35s var(--ease2),visibility .3s;transform:translateY(10px)}
+html[data-tone=glow] .navdd a{opacity:0;transform:translateY(6px);transition:opacity .3s var(--ease2),transform .35s var(--ease2),background .2s}
+html[data-tone=glow] .ndw:hover .navdd a,html[data-tone=glow] .ndw:focus-within .navdd a{opacity:1;transform:none}
+html[data-tone=glow] .ndw:hover .navdd a:nth-child(2){transition-delay:.03s}html[data-tone=glow] .ndw:hover .navdd a:nth-child(3){transition-delay:.06s}html[data-tone=glow] .ndw:hover .navdd a:nth-child(4){transition-delay:.09s}html[data-tone=glow] .ndw:hover .navdd a:nth-child(n+5){transition-delay:.12s}
+/* drawers and panels: softer curves */
+.drawer{transition:transform .55s var(--ease2)}
+.ov{transition:opacity .45s var(--ease2)}
+html[data-tone=glow] .fside{transition:transform .45s var(--ease2),visibility .45s}
+/* small things */
+.nav a,.navdd a,.chip,.btn,.fc,.fsz button,.pvsz button,.sball,.nwnav,.ft a{transition:opacity .25s ease,color .25s ease,background-color .25s ease,border-color .25s ease,transform .3s var(--ease2)}
+.btn:active,.chip:active{transform:scale(.97)}
+.fav.pop svg,#pvFav.pop svg{animation:heartPop .45s var(--ease2)}
+@keyframes heartPop{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+html[data-tone=glow] .card .ph img.g,html[data-tone=glow] .card .ph svg.g{transition:transform .7s var(--ease2)}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -1581,7 +1612,7 @@ requestAnimationFrame(f)})();</script>
       </div>
     </div>
     <div class="cbody">
-      <div class="fsov" id="fsOv" hidden></div>
+      <div class="fsov" id="fsOv"></div>
       <aside class="fside" id="fside" aria-label="Фільтри">
         <div class="fshr"><h3 class="disp fsh">Фільтри</h3><button class="ib fsx" id="fX" type="button" aria-label="Закрити фільтри"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <details open><summary>Категорія</summary><div class="fgrp fcats" id="fCats"></div></details>
@@ -2095,6 +2126,12 @@ function fitImg(img){const b=photoBox(img);img.classList.toggle('dkbg',!!(b&&b.d
  img.style.setProperty('--fw',(Wd*100).toFixed(2)+'%');img.style.setProperty('--fh',(Ht/T*100).toFixed(2)+'%');
  img.style.setProperty('--fl',((.5-cx)*100).toFixed(2)+'%');img.style.setProperty('--ft',((.5*T-cy)/T*100).toFixed(2)+'%');img.classList.add('fit')}
 document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest){if(t.closest('.ph'))fitImg(t);else if(t.closest('.gslide')){const b=photoBox(t);t.classList.toggle('dkbg',!!(b&&b.dk))}}},true);
+
+/* smooth motion helpers */
+let gridSig='';
+function animIn(els){if(reduce||!els.length)return;els.forEach(c=>c.classList.remove('cin'));void els[0].offsetWidth;els.forEach((c,i)=>{c.style.setProperty('--i',Math.min(i,14));c.classList.add('cin')})}
+function gridIn(){const vis=[...document.querySelectorAll('#grid .card:not(.hide)')],sig=vis.map(c=>c.dataset.id).join(',');if(sig===gridSig)return;const first=!gridSig;gridSig=sig;if(first||$('#drop').classList.contains('shut'))return;animIn(vis.slice(0,16))}
+function pageIn(el){if(reduce||!el)return;el.classList.remove('pagein');void el.offsetWidth;el.classList.add('pagein');setTimeout(()=>el.classList.remove('pagein'),700)}
 /* shop */
 
 /* Spirit-like home: «Новинки» row, «Категорії» rail with chips + arrows, two big category tiles */
@@ -2131,7 +2168,7 @@ RAILS.forEach(r=>{r.p.onclick=()=>railStep(r,-1);r.n.onclick=()=>railStep(r,1);r
  r.t.addEventListener('dragstart',e=>e.preventDefault())});
 function nwStep_old(d){const c=nwG.querySelector('.card'),g=parseFloat(getComputedStyle(nwG).columnGap)||0,w=c?c.getBoundingClientRect().width+g:300,n=Math.max(1,Math.floor((nwG.clientWidth+g)/w)-1);nwG.scrollBy({left:d*w*n,behavior:reduce?'auto':'smooth'})}
 addEventListener('resize',nwNav);
-$('#nwChips').addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(!b)return;nwCat=b.dataset.nc;renderNew()});
+$('#nwChips').addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(!b)return;nwCat=b.dataset.nc;renderNew();animIn([...nwG.children].slice(0,6))});
 const showCat=c=>{$('#cSr').value='';if(favOnly)setFavOnly(false);if(saleOnly)setSaleOnly(false);setCat(c);goCatalog()};
 $('#nwAll').onclick=()=>showCat(nwCat||'Все');
 $('#bestAll').addEventListener('click',e=>{e.preventDefault();showCat('Все')});
@@ -2144,11 +2181,11 @@ function setHero(v){v=v||{};const im=$('#sphImg'),ok=okImg(v.heroImg||'');$('#sp
 /* the full catalogue: in «Вечір» it is its own page (header, filters, grid, footer); elsewhere it opens in place */
 const isGlowT=()=>document.documentElement.dataset.tone==='glow',catvOn=()=>document.documentElement.classList.contains('catv');
 function openCatalog(){const d=$('#drop');if(d&&d.classList.contains('shut')){d.classList.remove('shut');watch(d)}
- if(isGlowT()&&!catvOn()){document.documentElement.classList.add('catv');if(location.hash!=='#drop')history.pushState(null,'','#drop');scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}}
-function closeCatv(){if(!catvOn())return;document.documentElement.classList.remove('catv')}
-function goCatalog(){openCatalog();requestAnimationFrame(()=>{if(catvOn())scrollTo({top:0,behavior:'auto'});else scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})})}
+ if(isGlowT()&&!catvOn()){document.documentElement.classList.add('catv');pageIn($('#drop'));gridSig='';requestAnimationFrame(()=>animIn([...document.querySelectorAll('#grid .card:not(.hide)')].slice(0,16)));if(location.hash!=='#drop')history.pushState(null,'','#drop');scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}))}}
+function closeCatv(){if(!catvOn())return;document.documentElement.classList.remove('catv');pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}
+function goCatalog(){openCatalog();requestAnimationFrame(()=>{if(catvOn())scrollTo({top:0,behavior:'instant'});else scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})})}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
- if(h==='#drop'){openCatalog();if(catvOn())requestAnimationFrame(()=>scrollTo({top:0}))}
+ if(h==='#drop'){openCatalog();if(catvOn())requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}))}
  else if(h==='#sale'){e.preventDefault();if(typeof closeMenu==='function')closeMenu();$('#cSr').value='';setCat('Все');setSaleOnly(true);goCatalog()}
  else if(h!=='#'&&!h.startsWith('#p-'))closeCatv()},true);
 function syncCatv(){const h=location.hash;if(/^#(drop|sale)$/.test(h))openCatalog();else if(!h.startsWith('#p-'))closeCatv()}
@@ -2191,7 +2228,7 @@ function favUI(){const n=favs.filter(id=>getP(id)).length,c=$('#fcnt');c.textCon
  const ch=document.querySelector('[data-favonly]');if(ch)ch.querySelector('b').textContent=n;
  document.querySelectorAll('[data-fav]').forEach(b=>{const on=isFav(b.dataset.fav);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Прибрати з обраного':'Додати в обране')});
  if(pvCur){const on=isFav(pvCur.id),b=$('#pvFav');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Прибрати з обраного':'Додати в обране')}}
-function toggleFav(id){if(!id)return;const on=!isFav(id);favs=on?[id,...favs]:favs.filter(x=>x!==id);try{localStorage.setItem('mason_fav',JSON.stringify(favs))}catch(_){}
+function toggleFav(id){if(!id)return;const on=!isFav(id);if(on)document.querySelectorAll(`[data-fav="${CSS.escape(id)}"],#pvFav`).forEach(b=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});favs=on?[id,...favs]:favs.filter(x=>x!==id);try{localStorage.setItem('mason_fav',JSON.stringify(favs))}catch(_){}
  favUI();if(favOnly)applyFilter();toast(on?'Додано в обране ♡':'Прибрано з обраного');
  const c=$('#fcnt');if(on){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
 function setFavOnly(on){favOnly=on;const ch=document.querySelector('[data-favonly]');if(ch){ch.classList.toggle('on',on);ch.setAttribute('aria-pressed',on)}applyFilter();favUI()}
@@ -2220,7 +2257,7 @@ $('#fside').addEventListener('click',e=>{const fc=e.target.closest('[data-fcat]'
 $('#fMore').onclick=()=>{fMoreOn=true;fillSelects()};
 function resetSide(){sBr.clear();sSz.clear();sStk.clear();$('#pMin').value='';$('#pMax').value='';document.querySelectorAll('#fside input[type=checkbox]').forEach(c=>c.checked=false);document.querySelectorAll('#fSizes .on').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')})}
 $('#fReset').onclick=()=>{resetSide();applyFilter()};
-function fsOpen(o){$('#fside').classList.toggle('open',o);$('#fsOv').hidden=!o;$('#fOpen').setAttribute('aria-expanded',o);document.documentElement.classList.toggle('fs-open',o)}
+function fsOpen(o){$('#fside').classList.toggle('open',o);$('#fsOv').classList.toggle('on',o);$('#fOpen').setAttribute('aria-expanded',o);document.documentElement.classList.toggle('fs-open',o)}
 $('#fOpen').onclick=()=>fsOpen(!$('#fside').classList.contains('open'));$('#fX').onclick=()=>fsOpen(false);$('#fsOv').onclick=()=>fsOpen(false);$('#fDone').onclick=()=>fsOpen(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fside').classList.contains('open'))fsOpen(false)});
 function applyFilter(){const qs=norm($('#cSr').value).split(' ').filter(Boolean),fb=$('#fBr').value,fs=$('#fSz').value,so=$('#fSort').value;let shown=0;const pMin=+$('#pMin').value.replace(/\D/g,'')||0,pMax=+$('#pMax').value.replace(/\D/g,'')||0;
@@ -2228,6 +2265,7 @@ function applyFilter(){const qs=norm($('#cSr').value).split(' ').filter(Boolean)
   c.style.order=!p||so==='new'?'':String((so==='cheap'?p.p:1e7-p.p)+(soldAll(p)?2e7:0))});
  $('#fClr').hidden=!(fb||fs||so!=='new');if(saleOnly&&!P.some(isSale))saleOnly=false;
  $('#cCount').textContent=P.length?`${shown} ${shown%10===1&&shown%100!==11?'товар':shown%10>=2&&shown%10<=4&&(shown%100<12||shown%100>14)?'товари':'товарів'}`:'';$('#fReset').hidden=!(sBr.size||sSz.size||sStk.size||pMin||pMax);$('#fSale').checked=saleOnly;$('#fFav').checked=favOnly;{const q=$('#cQ');if(document.activeElement!==q&&q.value!==$('#cSr').value)q.value=$('#cSr').value;const na=sBr.size+sSz.size+sStk.size+(pMin?1:0)+(pMax?1:0)+(saleOnly?1:0)+(favOnly?1:0)+(curCat!=='Все'?1:0);$('#fOn').hidden=!na;$('#fOn').textContent=na;$('#fDone').textContent=`Показати ${$('#cCount').textContent||''}`.trim()}document.querySelectorAll('#fCats .fc').forEach(x=>x.classList.toggle('on',x.dataset.fcat===curCat));
+ gridIn();
  $('#gEmpty').hidden=shown>0||!P.length||favOnly;$('#favEmpty').hidden=!(favOnly&&!shown)}
 $('#cSr').addEventListener('input',applyFilter);
 $('#cQ').addEventListener('input',()=>{$('#cSr').value=$('#cQ').value;applyFilter()});
