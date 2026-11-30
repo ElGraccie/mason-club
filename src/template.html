@@ -1507,6 +1507,35 @@ html[data-tone=glow] .gmain{background:radial-gradient(closest-side at 50% 54%,r
 /* the piece lies on the page: soft shadow under it */
 html[data-tone=glow] .card .ph img.g,html[data-tone=glow] .rc .ph img.g,html[data-tone=glow] .gslide img{filter:drop-shadow(0 12px 14px rgba(0,0,0,.6))}
 html[data-tone=glow] .card .ph img.g.dkbg,html[data-tone=glow] .gslide img.dkbg{filter:none}
+
+/* ===== hero placeholder until the owner uploads a photo: a blurred night street (bokeh), Spirit-like layout ===== */
+html[data-tone=glow] .sph.nophoto .sphlogo{display:none}
+html[data-tone=glow] .sph.nophoto{background:
+ linear-gradient(180deg,rgba(13,12,16,.15) 0%,rgba(13,12,16,0) 30%,rgba(13,12,16,.35) 70%,rgba(13,12,16,.85) 100%),
+ radial-gradient(60% 40% at 50% 100%,rgba(255,120,60,.16),rgba(255,120,60,0) 70%),
+ radial-gradient(80% 60% at 50% 30%,#1d1724 0%,#120f17 55%,#0d0c10 100%)}
+html[data-tone=glow] .sph.nophoto::before{content:"";position:absolute;inset:-6%;pointer-events:none;filter:blur(7px);opacity:.95;background:
+ radial-gradient(circle at 8% 22%,rgba(255,196,120,.85) 0 .9%,rgba(255,196,120,0) 2.6%),
+ radial-gradient(circle at 17% 34%,rgba(255,170,90,.7) 0 .6%,rgba(255,170,90,0) 2%),
+ radial-gradient(circle at 27% 18%,rgba(255,214,150,.75) 0 1.1%,rgba(255,214,150,0) 3%),
+ radial-gradient(circle at 36% 41%,rgba(255,140,70,.55) 0 .7%,rgba(255,140,70,0) 2.2%),
+ radial-gradient(circle at 63% 25%,rgba(255,200,130,.8) 0 1%,rgba(255,200,130,0) 2.8%),
+ radial-gradient(circle at 74% 39%,rgba(190,150,255,.65) 0 .8%,rgba(190,150,255,0) 2.4%),
+ radial-gradient(circle at 84% 20%,rgba(255,185,110,.85) 0 1.2%,rgba(255,185,110,0) 3.2%),
+ radial-gradient(circle at 92% 33%,rgba(255,160,90,.6) 0 .7%,rgba(255,160,90,0) 2.2%),
+ radial-gradient(circle at 46% 30%,rgba(160,130,255,.45) 0 .6%,rgba(160,130,255,0) 2%),
+ radial-gradient(circle at 55% 47%,rgba(255,190,120,.4) 0 .5%,rgba(255,190,120,0) 1.8%),
+ radial-gradient(ellipse 9% 3% at 30% 62%,rgba(255,40,40,.75),rgba(255,40,40,0)),
+ radial-gradient(ellipse 9% 3% at 44% 62%,rgba(255,40,40,.75),rgba(255,40,40,0)),
+ radial-gradient(ellipse 14% 6% at 37% 64%,rgba(255,60,50,.25),rgba(255,60,50,0)),
+ radial-gradient(ellipse 30% 9% at 37% 80%,rgba(255,80,60,.14),rgba(255,80,60,0)),
+ radial-gradient(ellipse 22% 7% at 76% 82%,rgba(255,190,120,.12),rgba(255,190,120,0)),
+ radial-gradient(ellipse 70% 30% at 50% 100%,rgba(30,26,40,.9),rgba(30,26,40,0))}
+html.lite[data-tone=glow] .sph.nophoto::before{filter:none;opacity:.7}
+html[data-tone=glow] .sph{min-height:calc(100svh - 96px - 34px - 46px)}
+html[data-tone=glow] .sphc{padding-bottom:clamp(36px,7vh,72px)}
+html[data-tone=glow] .sph1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+html[data-tone=glow] .sphc .btn{border-radius:999px;min-height:48px;padding:0 30px;font-size:14px}
 </style>
 </head>
 <body>
