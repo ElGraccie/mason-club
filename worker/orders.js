@@ -418,7 +418,7 @@ async function channelPost(p, request, env, ctx, ip) {
   const link = /^https:\/\/[^\s"<>]+$/.test(p.link || '') ? p.link : SITE_URL;
   const desc = str(p.d, 400);
   const caption = [
-    `<b>${esc(n)}</b>${b ? `\n${esc(b)}` : ''}`,
+    `<b>${esc(n)}</b>\n${b ? `${esc(b)} · ` : ''}люкс-репліка`,
     '',
     `${old > price ? `<s>${money(old)}</s>  ` : ''}<b>${money(price)}</b>`,
     sizes.length ? `Розміри: ${sizes.map((s) => (sold.includes(s) ? `<s>${esc(s)}</s>` : esc(s))).join(' · ')}` : '',
