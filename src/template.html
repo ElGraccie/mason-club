@@ -953,11 +953,11 @@ html[data-tone=glow] .brandbg::after{background:radial-gradient(55% 50% at 16% 1
 html[data-tone=glow] body>.sky2{background:linear-gradient(180deg,#12110f 0,rgba(18,17,15,.86) 220px,rgba(18,17,15,.06) 620px,rgba(18,17,15,.06) calc(100% - 520px),rgba(18,17,15,.92) 100%);
  --glass:rgba(22,19,16,.5);--glass-b:rgba(255,224,190,.1);--surf:rgba(22,19,16,.5);--surf-b:rgba(255,224,190,.1)}
 html[data-tone=glow] .sky2,html[data-tone=glow] body>.sky2{--photobg:#1a1714;--mute:#a9a197;--line:rgba(255,232,205,.1);
- --t0:radial-gradient(closest-side,rgba(70,110,255,.5),rgba(70,110,255,.16) 58%,rgba(70,110,255,0));
- --t1:radial-gradient(closest-side,rgba(224,64,128,.5),rgba(224,64,128,.16) 58%,rgba(224,64,128,0));
- --t2:radial-gradient(closest-side,rgba(232,180,64,.5),rgba(232,180,64,.16) 58%,rgba(232,180,64,0));
- --t3:radial-gradient(closest-side,rgba(60,184,232,.5),rgba(60,184,232,.16) 58%,rgba(60,184,232,0));
- --t4:radial-gradient(closest-side,rgba(168,82,255,.5),rgba(168,82,255,.16) 58%,rgba(168,82,255,0))}
+ --t0:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0));
+ --t1:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0));
+ --t2:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0));
+ --t3:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0));
+ --t4:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0))}
 html[data-tone=glow] .sky2 .ph svg.g,html[data-tone=glow] .sky2 .lv svg,html[data-tone=glow] .gslide>svg{filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
 html[data-tone=glow] .gtin>svg,html[data-tone=glow] .mini svg,html[data-tone=glow] .th svg{filter:none}
 html[data-tone=glow] body>.sky2 .ph .pc{display:none}
@@ -984,7 +984,7 @@ html[data-tone=glow] .pvbox.sky2{width:100%;max-height:none;height:100%;border-r
 html[data-tone=glow] .pvw.on .pvbox{transform:none}
 html[data-tone=glow] .pvtop{height:64px;border-bottom:0;background:#100f0d}
 html[data-tone=glow] .pvbox .pvbody{max-width:1760px;margin:0 auto;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:clamp(24px,3.5vw,64px);padding-top:8px}
-html[data-tone=glow] .gmain{aspect-ratio:auto;height:min(76vh,860px);border-radius:0;background:radial-gradient(46% 50% at 50% 50%,rgba(70,110,255,.34),rgba(70,110,255,0) 74%)}
+html[data-tone=glow] .gmain{aspect-ratio:auto;height:min(76vh,860px);border-radius:0;background:radial-gradient(44% 48% at 50% 50%,rgba(168,120,255,.42),rgba(140,96,240,.14) 55%,rgba(120,80,230,0) 76%)}
 html[data-tone=glow] .gslide.ph-real img{object-fit:contain}
 html[data-tone=glow] .gslide>svg{left:22%;top:16%;width:56%;height:68%}
 html[data-tone=glow] .gnav{background:transparent;box-shadow:none;color:#f1ece2;width:48px;height:48px}
@@ -1065,7 +1065,7 @@ html.lite .nwsec .card.hit:not(.still){animation-name:nwHitLite}
 html[data-tone=glow] .sky2 .card{background:none;border-color:transparent;box-shadow:none;padding:0;border-radius:0}
 html[data-tone=glow] .sky2 .card>.nm,html[data-tone=glow] .sky2 .card>.pr,html[data-tone=glow] .sky2 .card>.szs,html[data-tone=glow] .sky2 .card>.brd{margin-left:0;margin-right:0}
 html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{border-radius:0}
-html[data-tone=glow] .sky2 .ph.has-photo,html[data-tone=glow] .rc .ph.has-photo{background:transparent}
+html[data-tone=glow] .sky2 .ph.has-photo,html[data-tone=glow] .rc .ph.has-photo{background:var(--tint)}
 html[data-tone=glow] .sky2 .ph.has-photo img,html[data-tone=glow] .rc .ph.has-photo img,html[data-tone=glow] .sky2 .ph .ph-alt{object-fit:contain}
 html[data-tone=glow] .card:hover .ph img.g{transform:scale(1.02)}
 html[data-tone=glow] .sky2 .ph::after{display:none}
@@ -1073,6 +1073,14 @@ html[data-tone=glow] .sky2 .perk{background:rgba(22,19,16,.55)!important;border:
 html[data-tone=glow] .sky2 .lv{background:var(--tint),rgba(22,19,16,.5)}
 
 html[data-tone=glow] .sky2 .ph.has-photo img.fit,html[data-tone=glow] .rc .ph.has-photo img.fit,html[data-tone=glow] .sky2 .ph img.ph-alt.fit{inset:auto;left:var(--fl);top:var(--ft);width:var(--fw);height:var(--fh);max-width:none;object-fit:fill}
+html[data-tone=glow] .ph img.dkbg,html[data-tone=glow] .gslide img.dkbg{mix-blend-mode:lighten}
+
+/* «Вечір»: a soft violet halo around every piece, bigger than the photo so it glows around it (Spirit-like) */
+html[data-tone=glow] .sky2 .card,html[data-tone=glow] .rc{position:relative;isolation:isolate}
+html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .sky2 .card .ph.has-photo,html[data-tone=glow] .rc .ph,html[data-tone=glow] .rc .ph.has-photo{background:transparent}
+html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{content:"";position:absolute;z-index:-1;left:-16%;width:132%;top:0;aspect-ratio:132/160;transform:translateY(-11%);pointer-events:none;
+ background:radial-gradient(closest-side,rgba(176,128,255,.62),rgba(150,104,245,.3) 48%,rgba(124,84,230,.1) 72%,rgba(120,80,230,0))}
+html[data-tone=glow] .sky2 .card.sold::before{opacity:.45}
 </style>
 </head>
 <body>
@@ -1652,13 +1660,13 @@ function photoBox(img){const k=img.currentSrc||img.src;if(FIT.has(k))return FIT.
   const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data,at=(i,j)=>(j*W+i)*4;
   const cs=[[0,0],[W-1,0],[0,H-1],[W-1,H-1],[W>>1,0],[W>>1,H-1],[0,H>>1],[W-1,H>>1]];let R=0,G=0,B=0;cs.forEach(([i,j])=>{const q=at(i,j);R+=d[q];G+=d[q+1];B+=d[q+2]});R/=8;G/=8;B/=8;
   let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=at(i,j);if(d[q+3]<24)continue;if(Math.abs(d[q]-R)+Math.abs(d[q+1]-G)+Math.abs(d[q+2]-B)>54){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
-  if(x1>x0&&y1>y0)r={x:x0/W,y:y0/H,w:(x1-x0+1)/W,h:(y1-y0+1)/H,a:nw/nh}}}catch(_){r=null}
+  if(x1>x0&&y1>y0)r={x:x0/W,y:y0/H,w:(x1-x0+1)/W,h:(y1-y0+1)/H,a:nw/nh,dk:R+G+B<75&&d[3]>200}}}catch(_){r=null}
  FIT.set(k,r);return r}
-function fitImg(img){const b=photoBox(img);if(!b||(b.w>.95&&b.h>.95)){img.classList.remove('fit');return}
+function fitImg(img){const b=photoBox(img);img.classList.toggle('dkbg',!!(b&&b.dk));if(!b||(b.w>.95&&b.h>.95)){img.classList.remove('fit');return}
  const T=1.25,ih=1/b.a,s=Math.min(.88/b.w,.88*T/(b.h*ih),4),Wd=s,Ht=ih*s,cx=(b.x+b.w/2)*Wd,cy=(b.y+b.h/2)*Ht;
  img.style.setProperty('--fw',(Wd*100).toFixed(2)+'%');img.style.setProperty('--fh',(Ht/T*100).toFixed(2)+'%');
  img.style.setProperty('--fl',((.5-cx)*100).toFixed(2)+'%');img.style.setProperty('--ft',((.5*T-cy)/T*100).toFixed(2)+'%');img.classList.add('fit')}
-document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest&&t.closest('.ph'))fitImg(t)},true);
+document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.closest){if(t.closest('.ph'))fitImg(t);else if(t.closest('.gslide')){const b=photoBox(t);t.classList.toggle('dkbg',!!(b&&b.dk))}}},true);
 /* shop */
 
 /* «Новинки»: the newest pieces; when the block scrolls in, lightning strikes each card and it appears */
