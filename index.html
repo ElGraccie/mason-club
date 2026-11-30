@@ -1263,6 +1263,14 @@ html[data-tone=glow] .ftmenu{display:block}html[data-tone=glow] .ft a[href="#how
 html[data-tone=glow] .ft .wrap{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}
 html[data-tone=glow] .ft h4{font-family:var(--fd);font-weight:var(--fdw);text-transform:uppercase;font-size:14px}
 @media(max-width:820px){html[data-tone=glow] .ft .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* «Вечір»: one wide typeface for everything, like Spirit */
+html[data-tone=glow] body{font-family:var(--fd);font-weight:400;font-size:15px;letter-spacing:0}
+html[data-tone=glow] .btn,html[data-tone=glow] .chip,html[data-tone=glow] input,html[data-tone=glow] select,html[data-tone=glow] textarea,html[data-tone=glow] button{font-family:var(--fd)}
+html[data-tone=glow] .nm,html[data-tone=glow] button.nm{font-weight:600}
+html[data-tone=glow] .pr{font-family:var(--fd);font-weight:500}
+html[data-tone=glow] .faq summary,html[data-tone=glow] .fside summary{font-weight:600}
+html[data-tone=glow] .hand{display:none}
 </style>
 </head>
 <body>
@@ -1759,7 +1767,7 @@ paintImgs();
 /* heading fonts the owner can pick in the admin panel (all with Ukrainian letters) */
 const FONTS={
  rubik:{n:'Rubik',q:'Rubik:wght@500..900',w:800,pr:600,ls:'-.01em',t:'Rubik',d:"М'який, з округлими кутами"},
- unbounded:{n:'Unbounded',q:'Unbounded:wght@500..900',w:800,pr:600,ls:'-.02em',t:'Unbounded',d:'Широкий, як букви в лого'},
+ unbounded:{n:'Unbounded',q:'Unbounded:wght@300..900',w:800,pr:600,ls:'-.02em',t:'Unbounded',d:'Широкий, як букви в лого'},
  dela:{n:'Dela Gothic One',q:'Dela+Gothic+One',w:400,pr:400,ls:'0',t:'Dela Gothic',d:'Важкий, плакатний'},
  russo:{n:'Russo One',q:'Russo+One',w:400,pr:400,ls:'0',t:'Russo One',d:'Спортивний, як на джерсі'},
  tektur:{n:'Tektur',q:'Tektur:wght@500..900',w:800,pr:600,ls:'0',t:'Tektur',d:'Гострий, технічний'},
@@ -1901,6 +1909,7 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t
 
 /* Spirit-like home: «Новинки» row, «Категорії» rail with chips + arrows, two big category tiles */
 var nwSec=$('#newin'),nwG=$('#newg'),nwCat='';
+const homeP=()=>{const ph=P.filter(p=>okImg(p.img));return document.documentElement.dataset.tone==='glow'&&ph.length?ph:P};
 function nwBadge(p){return soldAll(p)?'<span class="tag sold">Розпродано</span>':isSale(p)?'<span class="tag salet">Акція</span>':isLast(p)?'<span class="tag lastt">Останній</span>':''}
 const isLast=p=>!!p&&!soldAll(p)&&p.s.length>0&&p.s.filter(z=>!isSold(p,z)).length===1;
 let seenIds=[];try{seenIds=JSON.parse(localStorage.getItem('mason_seen')||'[]').filter(x=>typeof x==='string').slice(0,16)}catch(_){}
@@ -1908,14 +1917,14 @@ function markSeen(id){seenIds=[id,...seenIds.filter(x=>x!==id)].slice(0,16);try{
 function renderSeen(){const g=$('#seenG');if(!g)return;const ps=seenIds.map(getP).filter(Boolean).slice(0,12);$('#seen').hidden=ps.length<2;g.innerHTML=ps.map(nwCard).join('');requestAnimationFrame(nwNav)}
 const nwCard=(p,i)=>`<article class="card nw${soldAll(p)?' sold':''}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})"><button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${vis(p,'g')}${nwBadge(p)}</button><button class="nm" data-open="${esc(p.id)}">${esc(p.n)}</button><div class="pr cp">${fmt(p.p)}${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}</div></article>`;
 const byNew=(a,b)=>(soldAll(a)-soldAll(b))||(b.created||0)-(a.created||0);
-const catsByCount=()=>{const m=new Map();P.forEach(p=>{if(p.c)m.set(p.c,(m.get(p.c)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
-function renderNew(){if(!nwG)return;const cats=[...new Set(P.map(p=>p.c).filter(Boolean))];if(!cats.includes(nwCat))nwCat=cats[0]||'';
- nwSec.hidden=!P.length;$('#best').hidden=!P.length;
+const catsByCount=(L=P)=>{const m=new Map();L.forEach(p=>{if(p.c)m.set(p.c,(m.get(p.c)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+function renderNew(){if(!nwG)return;const H=homeP();const cats=[...new Set(H.map(p=>p.c).filter(Boolean))];if(!cats.includes(nwCat))nwCat=catsByCount(H)[0]||'';
+ nwSec.hidden=!H.length;$('#best').hidden=!H.length;
  $('#nwChips').innerHTML=cats.map(c=>`<button class="chip${c===nwCat?' on':''}" type="button" data-nc="${esc(c)}">${esc(c)}</button>`).join('');
- nwG.innerHTML=P.filter(p=>!nwCat||p.c===nwCat).sort(byNew).slice(0,12).map(nwCard).join('');nwG.scrollLeft=0;nwNav();
- $('#bestG').innerHTML=P.slice().sort(byNew).slice(0,12).map(nwCard).join('');$('#bestG').scrollLeft=0;requestAnimationFrame(nwNav);
- const top=catsByCount().slice(0,2);$('#spl').hidden=top.length<2;
- $('#splG').innerHTML=top.map(c=>{const ps=P.filter(p=>p.c===c).sort(byNew),p=ps.find(x=>okImg(x.img))||ps[0];return `<button class="splt" type="button" data-cat="${esc(c)}" style="--tint:var(--t1)"><span class="ph${okImg(p.img)?' has-photo':''}">${vis(p,'g')}</span><b class="disp">${esc(c)}</b><span class="btn d">Дивитися ${esc(c.toLowerCase())}</span></button>`}).join('');
+ nwG.innerHTML=H.filter(p=>!nwCat||p.c===nwCat).sort(byNew).slice(0,12).map(nwCard).join('');nwG.scrollLeft=0;nwNav();
+ $('#bestG').innerHTML=H.slice().sort(byNew).slice(0,12).map(nwCard).join('');$('#bestG').scrollLeft=0;requestAnimationFrame(nwNav);
+ const top=catsByCount(H).slice(0,2);$('#spl').hidden=top.length<2;
+ $('#splG').innerHTML=top.map(c=>{const ps=H.filter(p=>p.c===c).sort(byNew),p=ps.find(x=>okImg(x.img))||ps[0];return `<button class="splt" type="button" data-cat="${esc(c)}" style="--tint:var(--t1)"><span class="ph${okImg(p.img)?' has-photo':''}">${vis(p,'g')}</span><b class="disp">${esc(c)}</b><span class="btn d">Дивитися ${esc(c.toLowerCase())}</span></button>`}).join('');
  renderSeen();$('#navDD').innerHTML=catsByCount().map(c=>`<a href="#drop" data-ddc="${esc(c)}">${esc(c)}</a>`).join('');
  const items=['Відправка Новою поштою по Україні','Відправка протягом 24 годин','Примірка на пошті перед оплатою','Підтримка в Telegram: @masonclubb'].map(t=>`<span>${t}</span>`).join('');$('#spMq').innerHTML=items+items}
 const RAILS=[['#newg','#nwPrev','#nwNext'],['#bestG','#bestPrev','#bestNext'],['#seenG','#seenPrev','#seenNext']].map(([t,p,n])=>({t:$(t),p:$(p),n:$(n)}));
