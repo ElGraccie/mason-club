@@ -955,11 +955,11 @@ html[data-tone=glow] .brandbg::after{background:radial-gradient(55% 50% at 16% 1
 html[data-tone=glow] body>.sky2{background:linear-gradient(180deg,#12110f 0,rgba(18,17,15,.86) 220px,rgba(18,17,15,.06) 620px,rgba(18,17,15,.06) calc(100% - 520px),rgba(18,17,15,.92) 100%);
  --glass:rgba(22,19,16,.5);--glass-b:rgba(255,224,190,.1);--surf:rgba(22,19,16,.5);--surf-b:rgba(255,224,190,.1)}
 html[data-tone=glow] .sky2,html[data-tone=glow] body>.sky2{--photobg:#1a1714;--mute:#a9a197;--line:rgba(255,232,205,.1);
- --t0:radial-gradient(70% 56% at 50% 50%,rgba(70,110,255,.5),rgba(70,110,255,0) 74%),linear-gradient(180deg,rgba(20,20,26,.78),rgba(16,14,12,.84));
- --t1:radial-gradient(70% 56% at 50% 50%,rgba(224,64,128,.46),rgba(224,64,128,0) 74%),linear-gradient(180deg,rgba(24,18,24,.78),rgba(16,13,13,.84));
- --t2:radial-gradient(70% 56% at 50% 50%,rgba(232,180,64,.44),rgba(232,180,64,0) 74%),linear-gradient(180deg,rgba(26,22,16,.78),rgba(13,16,12,.84));
- --t3:radial-gradient(70% 56% at 50% 50%,rgba(60,184,232,.42),rgba(60,184,232,0) 74%),linear-gradient(180deg,rgba(16,22,28,.78),rgba(12,16,16,.84));
- --t4:radial-gradient(70% 56% at 50% 50%,rgba(168,82,255,.46),rgba(168,82,255,0) 74%),linear-gradient(180deg,rgba(22,18,30,.78),rgba(14,13,18,.84))}
+ --t0:radial-gradient(closest-side,rgba(70,110,255,.5),rgba(70,110,255,.16) 58%,rgba(70,110,255,0));
+ --t1:radial-gradient(closest-side,rgba(224,64,128,.5),rgba(224,64,128,.16) 58%,rgba(224,64,128,0));
+ --t2:radial-gradient(closest-side,rgba(232,180,64,.5),rgba(232,180,64,.16) 58%,rgba(232,180,64,0));
+ --t3:radial-gradient(closest-side,rgba(60,184,232,.5),rgba(60,184,232,.16) 58%,rgba(60,184,232,0));
+ --t4:radial-gradient(closest-side,rgba(168,82,255,.5),rgba(168,82,255,.16) 58%,rgba(168,82,255,0))}
 html[data-tone=glow] .sky2 .ph svg.g,html[data-tone=glow] .sky2 .lv svg,html[data-tone=glow] .gslide>svg{filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
 html[data-tone=glow] .gtin>svg,html[data-tone=glow] .mini svg,html[data-tone=glow] .th svg{filter:none}
 html[data-tone=glow] body>.sky2 .ph .pc{display:none}
@@ -1062,6 +1062,16 @@ html.lite .nwsec .card.hit:not(.still){animation-name:nwHitLite}
 @keyframes boltFlick{0%,12%{opacity:1}20%{opacity:.25}30%{opacity:1}55%{opacity:.85}100%{opacity:0}}
 .nwflash{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(260px circle at var(--fx) var(--fy),rgba(200,220,255,.55),rgba(120,160,255,.12) 45%,transparent 70%);opacity:0;animation:nwFlash .5s .1s ease-out}
 @keyframes nwFlash{0%{opacity:0}15%{opacity:1}35%{opacity:.35}50%{opacity:.8}100%{opacity:0}}
+
+/* «Вечір»: product cards without edges, like Spirit — the piece floats on its glow */
+html[data-tone=glow] .sky2 .card{background:none;border-color:transparent;box-shadow:none;padding:0;border-radius:0}
+html[data-tone=glow] .sky2 .card>.nm,html[data-tone=glow] .sky2 .card>.pr,html[data-tone=glow] .sky2 .card>.szs,html[data-tone=glow] .sky2 .card>.brd{margin-left:0;margin-right:0}
+html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{border-radius:0}
+html[data-tone=glow] .sky2 .ph.has-photo,html[data-tone=glow] .rc .ph.has-photo{background:transparent}
+html[data-tone=glow] .sky2 .ph.has-photo img,html[data-tone=glow] .rc .ph.has-photo img,html[data-tone=glow] .sky2 .ph .ph-alt{-webkit-mask:radial-gradient(closest-side,#000 64%,rgba(0,0,0,.55) 84%,transparent 100%);mask:radial-gradient(closest-side,#000 64%,rgba(0,0,0,.55) 84%,transparent 100%)}
+html[data-tone=glow] .sky2 .ph::after{display:none}
+html[data-tone=glow] .sky2 .perk{background:rgba(22,19,16,.55)!important;border:1px solid rgba(255,224,190,.1)!important}
+html[data-tone=glow] .sky2 .lv{background:var(--tint),rgba(22,19,16,.5)}
 </style>
 </head>
 <body>
