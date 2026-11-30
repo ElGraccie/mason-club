@@ -1139,7 +1139,7 @@ html[data-tone=glow] .card.sold .ph{filter:none;opacity:.85}
 .nwtrack.flat .card:nth-child(even){margin-top:0}
 .nwtrack.flat .card .nm{text-align:left}
 .pr.cp s{margin-left:8px;margin-right:0}
-html[data-tone=glow] .hd{background:#12110f;border-color:transparent}
+html[data-tone=glow] .hd,html[data-tone=glow] .hd.s{background:#12110f;border-color:transparent}
 html[data-tone=glow] .hd .wrap{max-width:none;padding:0 clamp(16px,2.6vw,40px);height:96px}
 html[data-tone=glow] .nav{gap:clamp(14px,1.4vw,24px);font-family:var(--fd);font-weight:var(--fdw);text-transform:uppercase;font-size:clamp(12px,.9vw,15px);letter-spacing:.01em}
 html[data-tone=glow] .nav a{opacity:1}html[data-tone=glow] .nav a:hover{opacity:.7}
@@ -1217,6 +1217,15 @@ html[data-tone=glow] .fc.on{color:#fff;font-weight:700}
  html.catv[data-tone=glow] #drop{padding-top:96px}html.catv.has-ann[data-tone=glow] #drop{padding-top:130px}}
 .nwtrack{cursor:grab;user-select:none;-webkit-user-select:none}.nwtrack.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.nwtrack.drag *{pointer-events:none}
 .spbest .nwrail{max-width:1760px;margin:0 auto}
+
+/* rails: room for the glow above/below, full width, soft edges instead of a hard cut */
+.nwrail,.spbest .nwrail{max-width:none}
+.spbest .nwtrack{max-width:none}
+.nwtrack{--pad:calc(max((100vw - 1760px) / 2, 0px) + max(5vw,16px));padding:76px var(--pad) 44px;margin:-60px 0 -28px;scroll-padding-inline:var(--pad);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
+#newin .nwtrack{--pad:calc(max((100vw - 1500px) / 2, 0px) + max(5vw,16px))}
+@media(max-width:760px){.nwtrack{-webkit-mask-image:none;mask-image:none}}
+.nwsec .wrap,.sbwrap{position:relative;z-index:6}.nwmore{position:relative;z-index:6}
 </style>
 </head>
 <body>
