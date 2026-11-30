@@ -1020,6 +1020,27 @@ html[data-tone=glow] .rc .ph{border-radius:4px}
  html[data-tone=glow] .gmain{height:auto;aspect-ratio:1/1}
  html[data-tone=glow] .pvsz{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
  html[data-tone=glow] .pvadd{box-shadow:0 10px 30px rgba(0,0,0,.45)}}
+
+/* intro 3D cloud */
+.i3d{position:absolute;left:50%;top:50%;width:0;height:0}
+.i3d i{position:absolute;left:0;top:0;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(circle at 40% 30%,#fff 0,#f5f7fb 28%,#cfd5e0 60%,#8c94a6 100%);-webkit-mask:radial-gradient(closest-side,#000 64%,rgba(0,0,0,.7) 82%,transparent 100%);mask:radial-gradient(closest-side,#000 64%,rgba(0,0,0,.7) 82%,transparent 100%)}
+.intro.x3{animation-delay:2.3s}
+.intro.x3 .il{transform:scale(.62);filter:blur(12px);animation:introLogo3 .85s cubic-bezier(.2,.8,.2,1) 1.1s forwards}
+@keyframes introLogo3{to{opacity:1;transform:none;filter:blur(0)}}
+html.lite .intro.x3 .il{filter:none}
+/* no altitude meter, no item counter by the logo */
+.alt{display:none!important}
+.hero .stk,.hc .badge{display:none!important}
+/* «Вечір»: delivery lines and measurements as separate rows, like Spirit */
+html[data-tone=glow] .pvperks{padding:0;background:none;display:grid;gap:12px}
+html[data-tone=glow] .pvperks li{display:flex;gap:12px;align-items:baseline;padding:0;font-size:15px;line-height:1.4}
+html[data-tone=glow] .pvperks li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:#f1ece2;opacity:.55;transform:translateY(-2px)}
+html[data-tone=glow] .pvm{margin-top:22px;padding:0;border:0;border-radius:0}
+html[data-tone=glow] .pvm h3{font-size:15px;margin-bottom:12px}
+html[data-tone=glow] .pvm dl{display:grid;gap:10px;grid-template-columns:1fr}
+html[data-tone=glow] .pvm dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(241,236,226,.1)}
+html[data-tone=glow] .pvm dt{font-size:15px;color:#e6dfd2}html[data-tone=glow] .pvm dd{font-size:16px;font-weight:700}
+html[data-tone=glow] .pvd{line-height:2.15}
 </style>
 </head>
 <body>
@@ -1030,10 +1051,34 @@ html[data-tone=glow] .rc .ph{border-radius:4px}
 </svg>
 
 <div class="intro" aria-hidden="true">
+  <div class="i3d" id="i3d"></div>
   <img class="il" src="__LOGO__" alt="">
   <img class="ic a" src="__D1__" alt="">
   <img class="ic b" src="__D2__" alt="">
 </div>
+<script>/* intro: a 3D cloud of puffs spins, then melts into the logo (first visit per tab session) */
+(function(){var I=document.querySelector('.intro'),B=document.getElementById('i3d');if(!I||!B)return;
+var seen=null;try{seen=sessionStorage.getItem('mason_i3d')}catch(e){}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||seen){B.remove();return}
+try{sessionStorage.setItem('mason_i3d','1')}catch(e){}
+I.classList.add('x3');
+var lite=document.documentElement.classList.contains('lite'),N=lite?14:26,W=Math.min(440,innerWidth*.74),P=[],F=1000;
+for(var k=0;k<N;k++){var y=1-2*(k+.5)/N,r=Math.sqrt(1-y*y),t=k*2.39996,a=k/N*Math.PI*2,s=W*(.3+(k*37%10)/10*.18),el=document.createElement('i');
+ el.style.width=el.style.height=s.toFixed(0)+'px';B.appendChild(el);
+ P.push({x:Math.cos(t)*r*W*.36,y:y*W*.16,z:Math.sin(t)*r*W*.28,s:s,tx:Math.cos(a)*W*.36,ty:Math.sin(a)*W*.16+W*.02,el:el})}
+var t0=0,D=1700,ct=Math.cos(.38),st=Math.sin(.38);
+function f(now){if(!t0)t0=now;var t=(now-t0)/D;if(t>1.12){B.remove();return}
+ var e=Math.min(1,t),ang=(1-Math.pow(1-e,2.4))*Math.PI*2.4,ca=Math.cos(ang),sa=Math.sin(ang);
+ var pop=Math.min(1,t/.22);pop=1-Math.pow(1-pop,3);
+ var m=Math.max(0,Math.min(1,(t-.6)/.4));m=m*m*(3-2*m);
+ for(var i=0;i<N;i++){var p=P[i],x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,y=p.y*ct-z*st,z2=p.y*st+z*ct,k=F/(F-z2),
+  X=x*k*pop,Y=y*k*pop,sc=k*pop*(1+m*.7),dep=(z2/(W*.4)+1)/2,op=(.5+.5*dep)*(1-m)*pop;
+  X+=(p.tx-X)*m;Y+=(p.ty-Y)*m;
+  p.el.style.transform='translate3d('+(X-p.s/2).toFixed(1)+'px,'+(Y-p.s/2).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+  p.el.style.opacity=op.toFixed(3);p.el.style.zIndex=Math.round(z2+500)}
+ requestAnimationFrame(f)}
+requestAnimationFrame(f)})();</script>
+
 
 <div class="ann" id="ann" hidden><a id="annT" href="#drop"></a></div>
 <header class="hd" id="hd">
