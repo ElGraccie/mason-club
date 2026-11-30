@@ -1269,6 +1269,16 @@ html[data-tone=glow] .nm,html[data-tone=glow] button.nm{font-weight:600}
 html[data-tone=glow] .pr{font-family:var(--fd);font-weight:500}
 html[data-tone=glow] .faq summary,html[data-tone=glow] .fside summary{font-weight:600}
 html[data-tone=glow] .hand{display:none}
+
+/* minimal arrows: a thin chevron, no circle */
+.nwnav{width:44px;height:64px;border:0;border-radius:0;background:none;color:#f1ece2;opacity:.75;transition:opacity .25s,transform .25s}
+.nwnav:hover{background:none;opacity:1}
+.nwnav.prev:hover{transform:translateX(-3px)}.nwnav.next:hover{transform:translateX(3px)}
+.nwnav svg{width:30px;height:30px;stroke-width:1.2}
+html[data-tone=glow] .gnav{width:44px;height:64px;border-radius:0;background:none!important;opacity:.75}
+html[data-tone=glow] .gnav:hover{opacity:1}
+html[data-tone=glow] .gnav svg{width:28px;height:28px;stroke-width:1.2}
+html[data-tone=glow] .annb svg{stroke-width:1.4}
 </style>
 </head>
 <body>
@@ -1361,7 +1371,7 @@ requestAnimationFrame(f)})();</script>
 <div class="spinfo" aria-hidden="true"><div class="spmq" id="spMq"></div></div>
 <section class="sec spbest" id="best" hidden>
   <div class="wrap sbwrap"><div class="sbh"><h2 class="disp">Новинки</h2><a class="sball" href="#drop" id="bestAll">Дивитися всі</a></div></div>
-  <div class="nwrail"><button class="nwnav prev" id="bestPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="nwtrack flat" id="bestG"></div><button class="nwnav next" id="bestNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="nwrail"><button class="nwnav prev" id="bestPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div class="nwtrack flat" id="bestG"></div><button class="nwnav next" id="bestNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
 </section>
 <div class="tapes" aria-hidden="true"><div class="tape a"><div class="t" id="mq"></div></div><div class="tape b"><div class="t" id="mq2"></div></div></div>
 
@@ -1371,9 +1381,9 @@ requestAnimationFrame(f)})();</script>
     <div class="chips nwchips" id="nwChips"></div>
   </div>
   <div class="nwrail">
-    <button class="nwnav prev" id="nwPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="nwnav prev" id="nwPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
     <div class="nwtrack" id="newg"></div>
-    <button class="nwnav next" id="nwNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="nwnav next" id="nwNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>
   </div>
   <div class="nwmore"><button class="btn d" id="nwAll" type="button">Дивитися всі</button></div>
 </section>
@@ -1414,7 +1424,7 @@ requestAnimationFrame(f)})();</script>
 
 <section class="sec spbest spseen" id="seen" hidden>
   <div class="wrap sbwrap"><div class="sbh"><h2 class="disp">Ви нещодавно дивились</h2></div></div>
-  <div class="nwrail"><button class="nwnav prev" id="seenPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="nwtrack flat" id="seenG"></div><button class="nwnav next" id="seenNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="nwrail"><button class="nwnav prev" id="seenPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button><div class="nwtrack flat" id="seenG"></div><button class="nwnav next" id="seenNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
 </section>
 <section class="spl" id="spl" hidden><div class="splg" id="splG"></div></section>
 <section class="spi" id="spi">
