@@ -974,8 +974,52 @@ html[data-tone=glow] .ft .in{background:#12110f}
 html[data-tone=glow] .alt{background:rgba(22,19,16,.88)}
 html[data-tone=glow] .alt .dot{background:#f08a3c;box-shadow:0 0 0 4px rgba(240,138,60,.2)}
 html[data-tone=glow] .srbox{background:#17140f}
-html[data-tone=glow] .pvtop{background:var(--pvtop)}
+
 html[data-tone=glow].nobd .pvw::before,html[data-tone=glow].lite .pvw::before{background:radial-gradient(50% 45% at 22% 26%,rgba(232,122,48,.3),rgba(232,122,48,0) 72%),radial-gradient(50% 50% at 84% 80%,rgba(78,128,58,.3),rgba(78,128,58,0) 72%),var(--bbimg,none) center/cover no-repeat,#12110f}
+
+/* «Вечір»: product window as a full page, like Spirit — big photo on a glow, sizes as plain rectangles */
+.pvq a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+html[data-tone=glow] .pvw{padding:0;place-items:stretch}
+html[data-tone=glow] .pvbox.sky2{width:100%;max-height:none;height:100%;border-radius:0;border:0;box-shadow:none;background:rgba(16,15,13,.97);transform:translateY(24px)}
+html[data-tone=glow] .pvw.on .pvbox{transform:none}
+html[data-tone=glow] .pvtop{height:64px;border-bottom:0;background:#100f0d}
+html[data-tone=glow] .pvbox .pvbody{max-width:1760px;margin:0 auto;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:clamp(24px,3.5vw,64px);padding-top:8px}
+html[data-tone=glow] .gmain{aspect-ratio:auto;height:min(76vh,860px);border-radius:0;background:radial-gradient(46% 50% at 50% 50%,rgba(150,96,46,.34),rgba(150,96,46,0) 74%)}
+html[data-tone=glow] .gslide.ph-real img{object-fit:contain}
+html[data-tone=glow] .gslide>svg{left:22%;top:16%;width:56%;height:68%}
+html[data-tone=glow] .gnav{background:transparent;box-shadow:none;color:#f1ece2;width:48px;height:48px}
+html[data-tone=glow] .gnav:hover{background:rgba(255,255,255,.06)}
+html[data-tone=glow] .gnav.prev{left:-6px}html[data-tone=glow] .gnav.next{right:-6px}
+html[data-tone=glow] .gthumbs{justify-content:center;gap:8px;margin-top:16px}
+html[data-tone=glow] .gth{flex:0 0 52px;height:62px;border-radius:2px;border:2px solid transparent;opacity:.7}
+html[data-tone=glow] .gth.on{border-color:#f1ece2;opacity:1}
+html[data-tone=glow] .pinfo{display:flex;flex-direction:column;top:80px}
+html[data-tone=glow] .pinfo .tag{align-self:flex-start}
+html[data-tone=glow] .pinfo .brd{order:-1;margin:0 0 6px}
+html[data-tone=glow] .pvn{font-size:clamp(28px,2.9vw,46px);line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;margin:2px 0 12px}
+html[data-tone=glow] .pvpr{font-size:22px;margin-bottom:28px}
+html[data-tone=glow] .pvsz-h{font-weight:600;font-size:15px}
+html[data-tone=glow] .pvsz{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:12px;margin-bottom:28px}
+html[data-tone=glow] .pvsz button{height:46px;border-radius:0;border:1px solid rgba(241,236,226,.42);background:transparent;font-weight:600;font-size:15px}
+html[data-tone=glow] .pvsz button:hover{border-color:#f1ece2}
+html[data-tone=glow] .pvsz button.on{background:#f1ece2;color:#14110d;border-color:#f1ece2}
+html[data-tone=glow] .pvsz button.x{text-decoration:none;opacity:.5;background:linear-gradient(to top right,transparent calc(50% - .6px),rgba(241,236,226,.55) 50%,transparent calc(50% + .6px))}
+html[data-tone=glow] .pvadd{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:4px;background:#f1ece2;color:#14110d;border-color:#f1ece2;font-size:16px;font-weight:700}
+html[data-tone=glow] .pvadd::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 12H6.2z'/%3E%3Cpath d='M9 8V6.5a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1.2 12H6.2z'/%3E%3Cpath d='M9 8V6.5a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-tone=glow] .pvadd:hover{background:#fff}
+html[data-tone=glow] .pvperks{order:1;margin:22px 0 0;padding:16px 18px;border:0;background:rgba(241,236,226,.05)}
+html[data-tone=glow] .pvperks li{padding:3px 0;border:0;color:#eee7da;font-size:15px}
+html[data-tone=glow] .pinfo::after{content:"";order:1;border-top:1px solid rgba(241,236,226,.14);margin-top:24px}
+html[data-tone=glow] .pvm,html[data-tone=glow] .pvd{order:2}
+html[data-tone=glow] .pvd{color:#e6dfd2;margin-top:22px}
+html[data-tone=glow] .pvbox .pvrel{max-width:1760px;margin:0 auto}
+html[data-tone=glow] .rc .ph{border-radius:4px}
+@media(max-width:860px){
+ html[data-tone=glow] .pvbox.sky2{border-radius:0;transform:translateY(40px)}
+ html[data-tone=glow] .pvbox .pvbody{grid-template-columns:1fr;padding-top:0}
+ html[data-tone=glow] .gmain{height:auto;aspect-ratio:1/1}
+ html[data-tone=glow] .pvsz{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+ html[data-tone=glow] .pvadd{box-shadow:0 10px 30px rgba(0,0,0,.45)}}
 </style>
 </head>
 <body>
@@ -1180,7 +1224,7 @@ html[data-tone=glow].nobd .pvw::before,html[data-tone=glow].lite .pvw::before{ba
       <button class="btn d pvadd" id="pvAdd" type="button">У кошик</button><p class="pvsold" id="pvSold" hidden>Усі розміри розібрали. Напиши менеджеру — можливо, привеземо ще.</p>
       <div class="pvm" id="pvM" hidden></div>
       <p class="pvd" id="pvD"></p>
-      <ul class="pvperks"><li>Доставка Новою Поштою за 1–2 дні</li><li>Передплата 100 ₴, решта при отриманні</li><li>Примірка у відділенні перед оплатою</li></ul>
+      <ul class="pvperks"><li>Доставка Новою Поштою за 1–2 дні</li><li>Передплата 100 ₴, решта при отриманні</li><li>Примірка у відділенні перед оплатою</li><li class="pvq">Питання щодо розміру — <a href="https://t.me/masonclubb" target="_blank" rel="noopener">напиши в Telegram</a></li></ul>
     </div>
   </div>
   <div class="pvrel" id="pvRelW"><h2 class="disp">Може сподобатись</h2><div class="relg" id="pvRel"></div></div>
