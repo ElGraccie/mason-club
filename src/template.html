@@ -1409,6 +1409,25 @@ html[data-tone=glow] .sky2 .wisp,html[data-tone=glow] .sky2 .far,html[data-tone=
  #admM .prow{grid-template-columns:54px minmax(0,1fr);}#admM .prow .th{width:54px;height:66px}
  #admM .prow .acts{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap}
  #admM .lkadm{grid-template-columns:1fr}}
+
+/* «Вечір»: soft coloured lights drifting on the black behind the page */
+.glowbg{display:none}
+html[data-tone=glow]{background:#0a0a0a}
+html[data-tone=glow] .glowbg{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0a0a0a}
+.glowbg i{position:absolute;width:38vmax;height:38vmax;border-radius:50%;will-change:transform;animation:gbDrift 38s ease-in-out infinite alternate}
+.glowbg i:nth-child(1){left:-14vmax;top:-12vmax;background:radial-gradient(closest-side,rgba(255,64,160,.16),rgba(255,64,160,0))}
+.glowbg i:nth-child(2){right:-14vmax;top:8vh;background:radial-gradient(closest-side,rgba(60,100,255,.15),rgba(60,100,255,0));animation-duration:46s;animation-delay:-12s}
+.glowbg i:nth-child(3){left:12vw;bottom:-20vmax;background:radial-gradient(closest-side,rgba(140,80,255,.16),rgba(140,80,255,0));animation-duration:42s;animation-delay:-20s}
+.glowbg i:nth-child(4){right:-8vmax;bottom:-18vmax;width:30vmax;height:30vmax;background:radial-gradient(closest-side,rgba(255,50,60,.12),rgba(255,50,60,0));animation-duration:50s;animation-delay:-6s}
+.glowbg i:nth-child(5){left:44vw;top:30vh;width:24vmax;height:24vmax;background:radial-gradient(closest-side,rgba(40,190,255,.08),rgba(40,190,255,0));animation-duration:54s;animation-delay:-30s}
+.glowbg i:nth-child(6){display:none}
+@keyframes gbDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,4vh,0) scale(1.08)}100%{transform:translate3d(-4vw,8vh,0) scale(.96)}}
+html.lite .glowbg i{animation:none;will-change:auto}
+/* let the lights show through: page layers become see-through */
+html[data-tone=glow] body,html[data-tone=glow] body>.sky2,html[data-tone=glow] #newin,html[data-tone=glow] .tg,html[data-tone=glow] .hero,html[data-tone=glow] .ft,html[data-tone=glow] .ft .in{background:transparent}
+html[data-tone=glow] .sph.nophoto{background:radial-gradient(42% 46% at 50% 40%,rgba(160,112,255,.3),rgba(120,80,230,.05) 60%,rgba(0,0,0,0) 80%)}
+html[data-tone=glow] .splt{background:radial-gradient(46% 46% at 50% 48%,rgba(168,120,255,.36),rgba(130,90,235,.08) 60%,rgba(0,0,0,0) 80%)}
+html[data-tone=glow] .splt:nth-child(2){background:radial-gradient(46% 46% at 50% 48%,rgba(90,120,255,.34),rgba(80,100,230,.06) 60%,rgba(0,0,0,0) 80%)}
 </style>
 </head>
 <body>
@@ -1492,6 +1511,7 @@ requestAnimationFrame(f)})();</script>
   </div>
 </section>
 
+<div class="glowbg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="brandbg" aria-hidden="true"><img src="__BB__" alt=""></div>
 <div class="sky2">
 <div class="far" id="st3"></div>
