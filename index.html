@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/fav180.png">
 <script>document.documentElement.classList.add('nobd');
 try{var LT=localStorage.getItem('mason_lite'),GP=localStorage.getItem('mason_gpu'),sw=GP==='sw';if(LT===null&&!GP){try{var gl=document.createElement('canvas').getContext('webgl');if(!gl)sw=true;else{var di=gl.getExtension('WEBGL_debug_renderer_info');var rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn);var lc=gl.getExtension('WEBGL_lose_context');if(lc)lc.loseContext()}}catch(e){}try{localStorage.setItem('mason_gpu',sw?'sw':'hw')}catch(e){}}if(LT==='1'||(LT!=='0'&&(sw||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
-<script>(function(){var L={};try{L=JSON.parse(localStorage.getItem('mason_look')||'{}')||{}}catch(e){}window.__look=L;var h;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Kyiv'}).format(new Date())}catch(e){h=new Date().getHours()}var f=null;try{f=sessionStorage.getItem('mason_theme')}catch(e){}var D=document.documentElement,s=L.s==='sky'?'sky':'archive';D.dataset.style=s;var m=L.m||(L.n===false?'light':'auto');D.dataset.bg=s==='archive'?'none':(L.b||'white');if(s!=='archive'&&(f?f==='night':(m==='dark'||(m==='auto'&&(h>=21||h<9)))))D.classList.add('night')})()</script>
+<script>(function(){var L={};try{L=JSON.parse(localStorage.getItem('mason_look')||'{}')||{}}catch(e){}window.__look=L;var h;try{h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Kyiv'}).format(new Date())}catch(e){h=new Date().getHours()}var f=null;try{f=sessionStorage.getItem('mason_theme')}catch(e){}var D=document.documentElement,s=L.s==='sky'?'sky':'archive';D.dataset.style=s;if(L.s==='glow')D.dataset.tone='glow';var m=L.m||(L.n===false?'light':'auto');D.dataset.bg=s==='archive'?'none':(L.b||'white');if(s!=='archive'&&(f?f==='night':(m==='dark'||(m==='auto'&&(h>=21||h<9)))))D.classList.add('night')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400..800&family=Rubik:wght@500..900&display=swap" rel="stylesheet">
@@ -934,6 +934,50 @@ html:not([data-style=archive]) .ann{background:var(--ink,#1b1f4a);color:#fff}
   .ph{border-radius:16px}.nm{font-size:15px}.card .row{flex-direction:column;gap:2px}.hlw{width:86vw}
   .lv{height:290px}.perks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .ch{opacity:1;transform:none}.split{filter:none}.intro{display:none}}
+
+/* ---------- style «Вечір»: the dark archive base lit with warm colour, like a night street (Spirit) ---------- */
+html[data-tone=glow]{--acc:#f08a3c;--hand:#f3a25e;--sky0:#12110f;--pvbg:rgba(24,20,16,.6);--pvtop:rgba(24,20,16,.5);--pvedge:rgba(255,214,170,.14);--pvdim:rgba(10,8,6,.45)}
+html[data-tone=glow] body{background:#12110f}
+html[data-tone=glow] .ann{background:#1f2719;color:#e9eedb}
+html[data-tone=glow] .hd.s,html[data-tone=glow] .mnav{background:rgba(18,17,15,.97)}
+html[data-tone=glow] .drawer,html[data-tone=glow] #admM .mbox{background:#16130f}
+html[data-tone=glow] .intro{background:radial-gradient(circle at 50% 45%,#3b2414,#12110f 70%)}
+html[data-tone=glow] .hero{background:radial-gradient(52% 46% at 50% 36%,rgba(232,122,48,.36) 0%,rgba(232,122,48,0) 72%),radial-gradient(42% 52% at 6% 92%,rgba(92,140,64,.34),rgba(92,140,64,0) 72%),radial-gradient(40% 50% at 96% 88%,rgba(205,52,56,.26),rgba(205,52,56,0) 72%),#12110f}
+html[data-tone=glow] .glow{background:radial-gradient(closest-side,rgba(240,138,60,.24),rgba(240,138,60,0))}
+html[data-tone=glow] .hsub{color:#ddd3c4}
+html[data-tone=glow] .stk{background:#f08a3c;box-shadow:0 14px 44px rgba(240,138,60,.38)}
+html[data-tone=glow] .cnt{background:#f08a3c;color:#12110f}
+html[data-tone=glow] .badge{background:rgba(240,138,60,.14);color:#ffc89a;border-color:rgba(240,138,60,.3)}
+html[data-tone=glow] .tape.a{background:#f08a3c;color:#16110c}
+html[data-tone=glow] .tape.b{background:#22311d;color:#eef2e2;box-shadow:none}
+html[data-tone=glow] .tape.b span::after{background:#f08a3c}
+html[data-tone=glow] .brandbg::after{background:radial-gradient(55% 50% at 16% 18%,rgba(232,122,48,.26),rgba(232,122,48,0) 72%),radial-gradient(55% 55% at 86% 78%,rgba(78,128,58,.28),rgba(78,128,58,0) 72%),radial-gradient(40% 40% at 70% 30%,rgba(205,52,56,.14),rgba(205,52,56,0) 72%),radial-gradient(120% 90% at 50% 45%,rgba(18,17,15,.12) 0%,rgba(18,17,15,.42) 70%,rgba(18,17,15,.7) 100%)}
+html[data-tone=glow] body>.sky2{background:linear-gradient(180deg,#12110f 0,rgba(18,17,15,.86) 220px,rgba(18,17,15,.06) 620px,rgba(18,17,15,.06) calc(100% - 520px),rgba(18,17,15,.92) 100%);
+ --glass:rgba(22,19,16,.5);--glass-b:rgba(255,224,190,.1);--surf:rgba(22,19,16,.5);--surf-b:rgba(255,224,190,.1)}
+html[data-tone=glow] .sky2,html[data-tone=glow] body>.sky2{--photobg:#1a1714;--mute:#a9a197;--line:rgba(255,232,205,.1);
+ --t0:radial-gradient(70% 56% at 50% 50%,rgba(236,124,50,.5),rgba(236,124,50,0) 74%),linear-gradient(180deg,rgba(28,23,18,.78),rgba(16,14,12,.84));
+ --t1:radial-gradient(70% 56% at 50% 50%,rgba(214,58,58,.46),rgba(214,58,58,0) 74%),linear-gradient(180deg,rgba(28,20,20,.78),rgba(16,13,13,.84));
+ --t2:radial-gradient(70% 56% at 50% 50%,rgba(108,168,76,.44),rgba(108,168,76,0) 74%),linear-gradient(180deg,rgba(20,26,18,.78),rgba(13,16,12,.84));
+ --t3:radial-gradient(70% 56% at 50% 50%,rgba(52,170,166,.42),rgba(52,170,166,0) 74%),linear-gradient(180deg,rgba(17,25,25,.78),rgba(12,16,16,.84));
+ --t4:radial-gradient(70% 56% at 50% 50%,rgba(136,104,230,.46),rgba(136,104,230,0) 74%),linear-gradient(180deg,rgba(23,20,30,.78),rgba(14,13,18,.84))}
+html[data-tone=glow] .sky2 .ph svg.g,html[data-tone=glow] .sky2 .lv svg,html[data-tone=glow] .gslide>svg{filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
+html[data-tone=glow] .gtin>svg,html[data-tone=glow] .mini svg,html[data-tone=glow] .th svg{filter:none}
+html[data-tone=glow] body>.sky2 .ph .pc{display:none}
+html[data-tone=glow] body>.sky2 .lv .pc{opacity:.2}
+html[data-tone=glow] .sky2 .perk::before{background:var(--pc,#f08a3c);height:3px}
+html[data-tone=glow] .perk:nth-child(2){--pc:#e5484d}html[data-tone=glow] .perk:nth-child(3){--pc:#7fbf5e}
+html[data-tone=glow] .step b{background:var(--sc,#f08a3c);color:#14110d}
+html[data-tone=glow] .step:nth-child(2){--sc:#ef5d60}html[data-tone=glow] .step:nth-child(3){--sc:#86c463}html[data-tone=glow] .step:nth-child(4){--sc:#4fbcb4}
+html[data-tone=glow] .chip.salechip:not(.on){border-color:rgba(229,72,77,.55);color:#ff8d90}
+html[data-tone=glow] .about .art{background:radial-gradient(circle at 50% 45%,rgba(232,122,48,.32),rgba(18,17,15,0) 70%),#12110f}
+html[data-tone=glow] .tg{background:radial-gradient(60% 80% at 50% 0%,rgba(78,128,58,.22),rgba(78,128,58,0) 70%),linear-gradient(180deg,#12110f,#17130e)}
+html[data-tone=glow] .ft{background:#17140f}
+html[data-tone=glow] .ft .in{background:#12110f}
+html[data-tone=glow] .alt{background:rgba(22,19,16,.88)}
+html[data-tone=glow] .alt .dot{background:#f08a3c;box-shadow:0 0 0 4px rgba(240,138,60,.2)}
+html[data-tone=glow] .srbox{background:#17140f}
+html[data-tone=glow] .pvtop{background:var(--pvtop)}
+html[data-tone=glow].nobd .pvw::before,html[data-tone=glow].lite .pvw::before{background:radial-gradient(50% 45% at 22% 26%,rgba(232,122,48,.3),rgba(232,122,48,0) 72%),radial-gradient(50% 50% at 84% 80%,rgba(78,128,58,.3),rgba(78,128,58,0) 72%),var(--bbimg,none) center/cover no-repeat,#12110f}
 </style>
 </head>
 <body>
@@ -1369,11 +1413,11 @@ let curFont='rubik',savedFont='rubik';
 const BGS={white:{t:'Білий',sw:'linear-gradient(135deg,#ffffff,#f1edff)'},sky:{t:'Блакитне небо',sw:'linear-gradient(135deg,#c9dcf6,#eef4fb)'},lavender:{t:'Лаванда',sw:'linear-gradient(135deg,#d9cdfb,#f3eefc)'},peach:{t:'Захід сонця',sw:'linear-gradient(135deg,#fccfbe,#fbe0e6)'},mint:{t:'М’ята',sw:'linear-gradient(135deg,#c6ecdf,#eef8f4)'},stone:{t:'Світло-сірий',sw:'linear-gradient(135deg,#d8d8df,#f0f0f2)'}};
 const TMS=['auto','light','dark'];
 const L0=window.__look||{};let curBg=BGS[L0.b]?L0.b:'white',savedBg=curBg,themeMode=TMS.includes(L0.m)?L0.m:(L0.n===false?'light':'auto'),savedTheme=themeMode;
-const STYLES={archive:{t:'Архів',d:'Чорно-білий, як на фото: бетон, сірі хмари',sw:'radial-gradient(circle at 50% 40%,#3a3a3a,#0b0b0b 72%)'},sky:{t:'Небо',d:'Кольоровий, з хмарами й фонами на вибір',sw:'linear-gradient(180deg,#5266c9,#a598d6 55%,#f4c9bf)'}};
-let curStyle=L0.s==='sky'?'sky':'archive',savedStyle=curStyle;
-function applyBg(k){if(!BGS[k])k='white';curBg=k;document.documentElement.dataset.bg=curStyle==='archive'?'none':k}
-function applyStyle(k){if(!STYLES[k])k='archive';const ch=k!==curStyle;curStyle=k;document.documentElement.dataset.style=k;applyBg(curBg);
- if(ch){if(k==='archive'&&isNight())document.documentElement.classList.remove('night');paintImgs();if(typeof renderShop==='function'){renderShop();render()}}}
+const STYLES={glow:{t:'Вечір',d:'Темний і кольоровий, як Spirit: теплі світіння під речами, кольорові стрічки',sw:'radial-gradient(circle at 28% 34%,#e8782f 0,rgba(232,120,47,0) 46%),radial-gradient(circle at 76% 72%,#4f7a3a 0,rgba(79,122,58,0) 46%),#12110f'},archive:{t:'Архів',d:'Чорно-білий, як на фото: бетон, сірі хмари',sw:'radial-gradient(circle at 50% 40%,#3a3a3a,#0b0b0b 72%)'},sky:{t:'Небо',d:'Кольоровий, з хмарами й фонами на вибір',sw:'linear-gradient(180deg,#5266c9,#a598d6 55%,#f4c9bf)'}};
+let curStyle=STYLES[L0.s]?L0.s:'archive',savedStyle=curStyle;
+function applyBg(k){if(!BGS[k])k='white';curBg=k;document.documentElement.dataset.bg=curStyle!=='sky'?'none':k}
+function applyStyle(k){if(!STYLES[k])k='archive';const ch=k!==curStyle;curStyle=k;const D=document.documentElement;D.dataset.style=k==='sky'?'sky':'archive';if(k==='glow')D.dataset.tone='glow';else delete D.dataset.tone;applyBg(curBg);
+ if(ch){if(k!=='sky'&&isNight())document.documentElement.classList.remove('night');paintImgs();if(typeof renderShop==='function'){renderShop();render()}}}
 function applyFont(k){if(!FONTS[k])k='rubik';curFont=k;loadFonts([k]);const f=FONTS[k],r=document.documentElement.style;
  r.setProperty('--fd',`'${f.n}',Rubik,Manrope,system-ui,sans-serif`);r.setProperty('--fpr',`'${f.pf||f.n}',Rubik,Manrope,system-ui,sans-serif`);
  r.setProperty('--fdw',f.w);r.setProperty('--fdpr',f.pr);r.setProperty('--fdls',f.ls)}
@@ -2055,7 +2099,7 @@ renderShop();render();checkHash();
 
 /* day 9:00–21:00, night 21:00–9:00 (Kyiv time); the footer button overrides it for this visit */
 const kyivHour=()=>{try{return +new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Kyiv'}).format(new Date())}catch(e){return new Date().getHours()}};
-const autoNight=()=>{if(curStyle==='archive')return false;const h=kyivHour();return themeMode==='dark'||(themeMode==='auto'&&(h>=21||h<9))};
+const autoNight=()=>{if(curStyle!=='sky')return false;const h=kyivHour();return themeMode==='dark'||(themeMode==='auto'&&(h>=21||h<9))};
 let manual=null;try{manual=sessionStorage.getItem('mason_theme')}catch(e){}
 function setTheme(night){if(night===isNight())return;document.documentElement.classList.toggle('night',night);paintImgs();renderShop();render();themeLabel()}
 const themeLabel=()=>{$('#themeBtn').textContent=isNight()?'Денна версія':'Нічна версія'};themeLabel();
@@ -2070,7 +2114,7 @@ function setProducts(list,cached){
  if(!list.length&&cached&&!realMode)return;
  realMode=list.length>0;P=realMode?list:(liveGH?[]:SAMPLE.slice());soon=liveGH&&!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on')){renderAdminList();if(!admM.querySelector('[data-ap="looks"]').hidden)renderLookAdmin()}}
 function applySettings(v){v=v||{};siteSet=v;setAnn(v.ann,v.annLink);tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';const f=FONTS[v.font]?v.font:'rubik';
- const wasDirty=dirty();savedStyle=v.style==='sky'?'sky':'archive';savedFont=f;savedBg=BGS[v.bg]?v.bg:'white';savedTheme=TMS.includes(v.theme)?v.theme:(v.night===false?'light':'auto');
+ const wasDirty=dirty();savedStyle=STYLES[v.style]?v.style:'archive';savedFont=f;savedBg=BGS[v.bg]?v.bg:'white';savedTheme=TMS.includes(v.theme)?v.theme:(v.night===false?'light':'auto');
  if(!wasDirty){applyStyle(savedStyle);applyFont(f);applyBg(savedBg);themeMode=savedTheme}updatePv();
  try{localStorage.setItem('mason_look',JSON.stringify({s:savedStyle,f,b:savedBg,m:savedTheme,n:savedTheme!=='light'}))}catch(_){}
  if(!manual)setTheme(autoNight());if(admM.classList.contains('on')&&!admM.querySelector('[data-ap="look"]').hidden)renderLookTab()}

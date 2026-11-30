@@ -152,7 +152,7 @@
  },
  "settings": {
   "orderUrl": "https://mason-orders.eliejahh.workers.dev/",
-  "style": "archive",
+  "style": "glow",
   "font": "unbounded",
   "bg": "white",
   "theme": "dark",
