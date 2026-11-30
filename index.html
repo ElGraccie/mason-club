@@ -910,6 +910,18 @@ html.nobd .pvbox.sky2{background:rgba(20,20,20,.86)}html.nobd:not([data-style=ar
 html.nobd .ov.on{background:rgba(8,9,20,.7)}html.nobd .srch.on{background:rgba(10,10,28,.75)}
 .ftsoc{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .hbtns .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* announcement bar */
+.ann{position:fixed;left:0;right:0;top:0;z-index:51;height:34px;display:flex;align-items:center;justify-content:center;background:#f2f2f2;color:#0b0b0b;font-size:13px;font-weight:700;padding:0 14px;overflow:hidden}
+.ann[hidden]{display:none}
+.ann a{color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ann a:not(.nolink):hover{text-decoration:underline;text-underline-offset:3px}
+html.has-ann .hd{top:34px}
+html.has-ann .pvw,html.has-ann .srch{top:34px}
+html:not([data-style=archive]) .ann{background:var(--ink,#1b1f4a);color:#fff}
+/* sales */
+.pct{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:999px;background:#e5484d;color:#fff;font-size:12px;font-weight:800;vertical-align:2px}
+.pvpr .pct{font-size:13px;vertical-align:4px}
+.salechip.on{background:#e5484d;border-color:#e5484d;color:#fff}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -937,6 +949,7 @@ html.nobd .ov.on{background:rgba(8,9,20,.7)}html.nobd .srch.on{background:rgba(1
   <img class="ic b" data-a="D2" alt="">
 </div>
 
+<div class="ann" id="ann" hidden><a id="annT" href="#drop"></a></div>
 <header class="hd" id="hd">
   <div class="wrap">
     <nav class="nav" aria-label="Головне меню">
@@ -1248,6 +1261,13 @@ html.nobd .ov.on{background:rgba(8,9,20,.7)}html.nobd .srch.on{background:rgba(1
       </div>
       <div class="pfb"><button class="btn d" id="lookSave" type="button">Зберегти для всіх</button></div>
       <p class="note fmsg" id="lookMsg" role="status" aria-live="polite"></p>
+      <h4 style="margin-top:28px">Рядок-оголошення над шапкою</h4>
+      <div class="pf">
+        <label>Текст <small>порожньо — рядок не показується</small><input id="aT" maxlength="120" placeholder="Новий дроп у п’ятницю о 19:00 · −20% на худі"></label>
+        <label>Куди веде натискання <small>необов’язково</small><select id="aL"><option value="">Нікуди</option><option value="#drop">Каталог</option><option value="#sale">Акції</option><option value="https://t.me/themasonclub">Telegram-канал</option><option value="https://www.tiktok.com/@masonclub1">TikTok</option></select></label>
+        <div class="pfb"><button class="btn d" id="aSave" type="button">Зберегти оголошення</button></div>
+        <p class="note fmsg" id="aMsg" role="status" aria-live="polite"></p>
+      </div>
     </div>
     <div class="mbody lkadm" data-ap="looks" hidden>
       <div class="lkside"><h4>Образи</h4><div id="lkList"></div><button class="mb" id="lkNew" type="button">+ Новий образ</button></div>
@@ -1458,12 +1478,12 @@ const watch=root=>root.querySelectorAll('.rv:not(.in),.split:not(.in)').forEach(
 function renderShop(){
  const cats=['Все',...new Set(P.map(p=>p.c).filter(Boolean))];
  if(!cats.includes(curCat))curCat='Все';
- $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')+`<button class="chip favchip${favOnly?' on':''}" data-favonly aria-pressed="${favOnly}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>Обране <b id="favN">${favs.length}</b></button>`;
+ $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')+`${P.some(isSale)?`<button class="chip salechip${saleOnly?' on':''}" data-sale aria-pressed="${saleOnly}">Акції</button>`:''}<button class="chip favchip${favOnly?' on':''}" data-favonly aria-pressed="${favOnly}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>Обране <b id="favN">${favs.length}</b></button>`;
  fillSelects();
  $('#ftCats').innerHTML=cats.slice(1,6).map(c=>`<a href="#drop" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
  $('#grid').innerHTML=P.map((p,i)=>`<article class="card${soldAll(p)?' sold':''}" data-c="${esc(p.c)}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})">
  <button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${okImg(p.img)?'':`<img class="pc" src="${IMG('D4')}" alt="">`}${vis(p,'g')}${p.imgs&&p.imgs.length>1?`<img class="ph-alt" decoding="async" src="${blobUrl(p.imgs[1])}" alt="" loading="lazy" aria-hidden="true">`:''}${!soldAll(p)&&lastSize(p)?`<span class="lastsz">Останній розмір: ${esc(lastSize(p))}</span>`:''}${soldAll(p)?'<span class="tag sold">Продано</span>':p.t?`<span class="tag${isHot(p)?' hot':''}">${esc(p.t)}</span>`:''}${p.imgs&&p.imgs.length>1?`<span class="nph">${p.imgs.length} фото</span>`:''}</button><button class="fav${isFav(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}" aria-label="${isFav(p.id)?'Прибрати з обраного':'Додати в обране'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg></button>
- <span class="brd">${esc(p.b||'')}</span><button class="nm" data-open="${esc(p.id)}" title="${esc(p.n)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}</div>
+ <span class="brd">${esc(p.b||'')}</span><button class="nm" data-open="${esc(p.id)}" title="${esc(p.n)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}${isSale(p)?`<span class="pct">−${pct(p)}%</span>`:''}</div>
  <div class="szs">${p.s.map(s=>`<span${isSold(p,s)?' class="x" title="Продано"':''}>${esc(s)}</span>`).join('')}</div>
  <button class="add" data-open="${esc(p.id)}">${soldAll(p)?'Продано':'Обрати розмір'}</button></article>`).join('')||(soon?`<div class="soon"><b class="disp">Скоро дроп</b><p>Нові речі вже в дорозі. Підпишись на канал, щоб першим побачити дроп і встигнути забрати свій розмір.</p><a class="btn d" href="https://t.me/themasonclub" target="_blank" rel="noopener">Наш канал</a></div>`:'<div class="gload" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
  $('#drop').classList.toggle('is-soon',soon);
@@ -1478,6 +1498,11 @@ function renderBrands(){const bs=brandList(),cnt=b=>P.filter(p=>p.b===b).length;
  const h=bs.map(b=>`<span>${esc(b)}</span>`).join('');$('#mq2').innerHTML=h+h+h;window.__mqReset=true}
 $('#brandG').addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;$('#cSr').value=b.dataset.brand;setCat('Все');applyFilter();
  scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})});
+/* sales: products with an old price above the current one */
+let saleOnly=false;
+const isSale=p=>!!p&&p.op>p.p&&p.p>0;
+const pct=p=>Math.max(1,Math.round((1-p.p/p.op)*100));
+function setSaleOnly(on){saleOnly=on;const ch=document.querySelector('[data-sale]');if(ch){ch.classList.toggle('on',on);ch.setAttribute('aria-pressed',on)}applyFilter()}
 /* favourites: kept in this browser, no account needed */
 let favs=[],favOnly=false;try{favs=JSON.parse(localStorage.getItem('mason_fav')||'[]').filter(x=>typeof x==='string').slice(0,200)}catch(_){}
 const isFav=id=>favs.includes(id);
@@ -1503,16 +1528,16 @@ function fillSelects(){const br=[...new Set(P.map(p=>p.b).filter(Boolean))].sort
  const keep=(id,opts,first)=>{const el=$('#'+id),v=el.value;el.innerHTML=`<option value="">${first}</option>`+opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');el.value=opts.includes(v)?v:''};
  keep('fBr',br,'Усі бренди');keep('fSz',sz,'Усі розміри');$('#tools2').hidden=P.length<2}
 function applyFilter(){const qs=norm($('#cSr').value).split(' ').filter(Boolean),fb=$('#fBr').value,fs=$('#fSz').value,so=$('#fSort').value;let shown=0;
- document.querySelectorAll('#grid .card').forEach(c=>{const p=getP(c.dataset.id),ok=!!p&&(!favOnly||isFav(p.id))&&(curCat==='Все'||c.dataset.c===curCat)&&(!qs.length||score(p,qs)>0)&&(!fb||p.b===fb)&&(!fs||(p.s.includes(fs)&&!isSold(p,fs)));c.classList.toggle('hide',!ok);if(ok)shown++;
+ document.querySelectorAll('#grid .card').forEach(c=>{const p=getP(c.dataset.id),ok=!!p&&(!favOnly||isFav(p.id))&&(!saleOnly||isSale(p))&&(curCat==='Все'||c.dataset.c===curCat)&&(!qs.length||score(p,qs)>0)&&(!fb||p.b===fb)&&(!fs||(p.s.includes(fs)&&!isSold(p,fs)));c.classList.toggle('hide',!ok);if(ok)shown++;
   c.style.order=!p||so==='new'?'':String((so==='cheap'?p.p:1e7-p.p)+(soldAll(p)?2e7:0))});
- $('#fClr').hidden=!(fb||fs||so!=='new');
+ $('#fClr').hidden=!(fb||fs||so!=='new');if(saleOnly&&!P.some(isSale))saleOnly=false;
  $('#gEmpty').hidden=shown>0||!P.length||favOnly;$('#favEmpty').hidden=!(favOnly&&!shown)}
 $('#cSr').addEventListener('input',applyFilter);
 ['fBr','fSz','fSort'].forEach(id=>$('#'+id).addEventListener('change',applyFilter));
 $('#fClr').onclick=()=>{$('#fBr').value='';$('#fSz').value='';$('#fSort').value='new';applyFilter()};
-$('#gReset').onclick=()=>{favOnly=false;$('#cSr').value='';$('#fBr').value='';$('#fSz').value='';setCat('Все');$('#cSr').focus()};
+$('#gReset').onclick=()=>{favOnly=false;saleOnly=false;$('#cSr').value='';$('#fBr').value='';$('#fSz').value='';setCat('Все');$('#cSr').focus()};
 const setCat=c=>{curCat=c;document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));applyFilter()};
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.hasAttribute('data-favonly')){setFavOnly(!favOnly);return}setCat(b.dataset.c)});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.hasAttribute('data-favonly')){setFavOnly(!favOnly);return}if(b.hasAttribute('data-sale')){setSaleOnly(!saleOnly);return}setCat(b.dataset.c)});
 $('#ftCats').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a)setCat(a.dataset.cat)});
 $('#grid').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))});
 
@@ -1724,7 +1749,7 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;const 
  $('#gThumbs').innerHTML=fr.length>1?fr.map((f,i)=>`<button class="gth${i?'':' on'}" type="button" data-gi="${i}" aria-label="Фото ${i+1}">${f.replace('class="gslide','class="gtin')}</button>`).join(''):'';
  $('#gPrev').hidden=$('#gNext').hidden=fr.length<2;$('#gPrev').disabled=true;$('#gNext').disabled=fr.length<2;
  const tg=$('#pvTag');tg.hidden=!p.t;tg.textContent=p.t||'';tg.className='tag'+(isHot(p)?' hot':'');
- $('#pvN').textContent=p.n;$('#pvB').textContent=p.b||'';$('#pvCrumb').textContent=`Каталог / ${p.c}`;document.title=`${p.n} — Mason Club`;setLd(p);$('#pvPr').innerHTML=(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p);
+ $('#pvN').textContent=p.n;$('#pvB').textContent=p.b||'';$('#pvCrumb').textContent=`Каталог / ${p.c}`;document.title=`${p.n} — Mason Club`;setLd(p);$('#pvPr').innerHTML=(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p)+(isSale(p)?`<span class="pct">−${pct(p)}%</span>`:'');
  renderSizes();
  $('#pvD').textContent=p.d||'';$('#pvD').hidden=!p.d;favUI();
  const ML=[['l','Довжина'],['w','Ширина по грудях'],['sl','Рукав'],['ws','Талія']].filter(([k])=>p.m&&p.m[k]);
@@ -1912,7 +1937,7 @@ $('#pList').addEventListener('click',async e=>{if(!e.target.closest('#impS')||!S
 /* admin tabs */
 admM.querySelector('.atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;
  admM.querySelectorAll('[data-at]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
- admM.querySelectorAll('[data-ap]').forEach(x=>x.hidden=x.dataset.ap!==b.dataset.at);if(b.dataset.at==='looks')renderLookAdmin();if(b.dataset.at==='look')renderLookTab();if(b.dataset.at==='orders'){$('#oUrl').value=siteSet.orderUrl||'';$('#oTs').value=siteSet.tsKey||'';$('#oCf').value=siteSet.cfToken||'';$('#oMsg').textContent=''}});
+ admM.querySelectorAll('[data-ap]').forEach(x=>x.hidden=x.dataset.ap!==b.dataset.at);if(b.dataset.at==='looks')renderLookAdmin();if(b.dataset.at==='look'){renderLookTab();$('#aT').value=siteSet.ann||'';$('#aL').value=siteSet.annLink||''}if(b.dataset.at==='orders'){$('#oUrl').value=siteSet.orderUrl||'';$('#oTs').value=siteSet.tsKey||'';$('#oCf').value=siteSet.cfToken||'';$('#oMsg').textContent=''}});
 /* admin: which sizes are sold out */
 let fSold=[];
 function renderSoldPick(){const s=$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),keys=s.length?s:['*'];fSold=fSold.filter(x=>keys.includes(x));
@@ -1944,6 +1969,13 @@ $('#oLoad').onclick=async()=>{const L=$('#oList'),b=$('#oLoad');
   L.innerHTML=os.length?`<div class="otw"><table class="otab"><thead><tr><th>Коли</th><th>№</th><th>Покупець</th><th>Місто</th><th>Сума</th><th>Статус</th></tr></thead><tbody>${os.map(o=>`<tr><td>${new Date(o.t).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(o.id)}</td><td>${esc(o.n)}<small>${esc(o.tg||'')}</small></td><td>${esc(o.c||'')}</td><td>${fmt(o.sum||0)}<small>${o.q||1} шт.</small></td><td>${ST[o.st]||esc(o.st)}${o.ttn?`<small><a href="https://novaposhta.ua/tracking/?cargo_number=${esc(o.ttn)}" target="_blank" rel="noopener">ТТН ${esc(o.ttn)}</a></small>`:''}</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Усього: ${os.length}. Нових: ${os.filter(o=>o.st==='new').length}, підтверджених: ${os.filter(o=>o.st==='ok').length}, відправлених: ${os.filter(o=>o.st==='sent').length}.</p>`:'<p class="note">Замовлень поки немає.</p>'}
  catch(err){L.innerHTML=`<p class="note">${esc(errText(err))}</p>`}finally{b.disabled=false}};
+/* announcement bar above the header, text from the admin */
+function setAnn(text,link){const a=$('#ann'),t=String(text||'').trim().slice(0,120),l=String(link||'');a.hidden=!t;document.documentElement.classList.toggle('has-ann',!!t);
+ const el=$('#annT');el.textContent=t;const ext=/^https:\/\//.test(l);el.setAttribute('href',l||'#');el.toggleAttribute('target',ext);if(ext){el.target='_blank';el.rel='noopener'}else el.removeAttribute('rel');el.classList.toggle('nolink',!l)}
+$('#annT').addEventListener('click',e=>{const h=e.currentTarget.getAttribute('href');if(h==='#'){e.preventDefault();return}if(h==='#sale'){e.preventDefault();$('#cSr').value='';setCat('Все');setSaleOnly(true);scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})}});
+$('#aSave').onclick=async()=>{if(!S.ok()||busy)return;const tx=$('#aT').value.trim(),ln=$('#aL').value;busy=true;$('#aSave').disabled=true;$('#aMsg').textContent='Зберігаю…';
+ try{await S.settings({ann:tx,annLink:ln},tx?'Оголошення: '+tx:'Прибрано оголошення');setAnn(tx,ln);$('#aMsg').textContent=done(tx?'Оголошення збережено.':'Оголошення прибрано.')}
+ catch(err){$('#aMsg').textContent=errText(err)}finally{busy=false;$('#aSave').disabled=false}};
 /* orders tab: where the site sends orders */
 const oMsg=t=>{$('#oMsg').textContent=t};
 $('#oSave').onclick=async()=>{const u=$('#oUrl').value.trim(),ts=$('#oTs').value.trim(),cf=$('#oCf').value.trim();
@@ -2037,7 +2069,7 @@ function cfBeacon(tok){if(cfOn||!liveGH||!/^[\w-]{10,80}$/.test(tok||''))return;
 function setProducts(list,cached){
  if(!list.length&&cached&&!realMode)return;
  realMode=list.length>0;P=realMode?list:(liveGH?[]:SAMPLE.slice());soon=liveGH&&!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on')){renderAdminList();if(!admM.querySelector('[data-ap="looks"]').hidden)renderLookAdmin()}}
-function applySettings(v){v=v||{};siteSet=v;tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';const f=FONTS[v.font]?v.font:'rubik';
+function applySettings(v){v=v||{};siteSet=v;setAnn(v.ann,v.annLink);tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';const f=FONTS[v.font]?v.font:'rubik';
  const wasDirty=dirty();savedStyle=v.style==='sky'?'sky':'archive';savedFont=f;savedBg=BGS[v.bg]?v.bg:'white';savedTheme=TMS.includes(v.theme)?v.theme:(v.night===false?'light':'auto');
  if(!wasDirty){applyStyle(savedStyle);applyFont(f);applyBg(savedBg);themeMode=savedTheme}updatePv();
  try{localStorage.setItem('mason_look',JSON.stringify({s:savedStyle,f,b:savedBg,m:savedTheme,n:savedTheme!=='light'}))}catch(_){}
