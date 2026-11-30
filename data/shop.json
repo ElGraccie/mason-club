@@ -202,6 +202,32 @@
    "d": "",
    "lookPos": 9,
    "created": 1796037558375
+  },
+  "m8hidjndfjvz": {
+   "n": "Jacket 2003",
+   "b": "Tom Ford",
+   "p": 8900,
+   "op": 0,
+   "c": "Куртка",
+   "t": "Новинка",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "so": [],
+   "m": {},
+   "look": "",
+   "k": "hoodie",
+   "col": "#d9d2e6",
+   "img": "33p3z4p8qmiq4y-w",
+   "imgs": [
+    "33p3z4p8qmiq4y-w"
+   ],
+   "d": "",
+   "lookPos": 9,
+   "created": 1796037618955
   }
  },
  "settings": {
@@ -215,5 +241,5 @@
   "cfToken": ""
  },
  "v": 1,
- "updated": 1796037559779
+ "updated": 1796037620359
 }
