@@ -1430,6 +1430,35 @@ html[data-tone=glow] body,html[data-tone=glow] body>.sky2,html[data-tone=glow] #
 html[data-tone=glow] .sph.nophoto{background:radial-gradient(42% 46% at 50% 40%,rgba(160,112,255,.3),rgba(120,80,230,.05) 60%,rgba(0,0,0,0) 80%)}
 html[data-tone=glow] .splt{background:radial-gradient(46% 46% at 50% 48%,rgba(168,120,255,.36),rgba(130,90,235,.08) 60%,rgba(0,0,0,0) 80%)}
 html[data-tone=glow] .splt:nth-child(2){background:radial-gradient(46% 46% at 50% 48%,rgba(90,120,255,.34),rgba(80,100,230,.06) 60%,rgba(0,0,0,0) 80%)}
+
+/* catalogue usability: search on top, filters scroll with the page, phone filters slide in */
+.csq{display:none}
+.fsov,.fsx,.fsfoot{display:none}
+html[data-tone=glow] .ctop{display:flex;align-items:center;gap:14px;justify-content:flex-start;margin:0 0 22px}
+html[data-tone=glow] .csq{display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+html[data-tone=glow] .csq:focus-within{border-color:#f1ece2}
+html[data-tone=glow] .csq svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:#9a9a9a;stroke-width:1.8}
+html[data-tone=glow] .csq input{flex:1;min-width:0;height:100%;border:0;background:none;color:#f1f1f1;font-size:14px;outline:0}
+html[data-tone=glow] .ccount{white-space:nowrap}
+html[data-tone=glow] .fside{position:static;max-height:none;overflow:visible;padding-right:0}
+html[data-tone=glow] .fshr{display:flex;justify-content:space-between;align-items:center}
+html[data-tone=glow] .fbtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:8px;border-radius:10px;background:#f1ece2;color:#0a0a0a;font-size:12px}
+html[data-tone=glow] .fbtn b[hidden]{display:none}
+@media(min-width:901px){html[data-tone=glow] .fbtn{display:none!important}}
+@media(max-width:900px){
+ html[data-tone=glow] .ctop{flex-wrap:wrap;gap:10px}
+ html[data-tone=glow] .csq{flex:1 1 100%}
+ html[data-tone=glow] .fbtn{display:inline-flex;margin:0;height:42px;min-height:42px}
+ html[data-tone=glow] .ctop .ccount{margin-left:auto}
+ html[data-tone=glow] .ctop .sel{flex:1 1 100%}html[data-tone=glow] .ctop .sel select{width:100%}
+ html[data-tone=glow] .fside,html[data-tone=glow] .fside.open{display:block;position:fixed;top:0;right:0;bottom:0;left:auto;z-index:92;width:min(380px,90vw);max-height:none;margin:0;padding:18px 18px 0;overflow-y:auto;overscroll-behavior:contain;background:#0d0d0d;border-left:1px solid rgba(255,255,255,.08);transform:translateX(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+ html[data-tone=glow] .fside.open{transform:none;visibility:visible}
+ html[data-tone=glow] .fsov:not([hidden]){display:block;position:fixed;inset:0;z-index:91;background:rgba(0,0,0,.6)}
+ html[data-tone=glow] .fsx{display:grid}
+ html[data-tone=glow] .fsfoot{display:block;position:sticky;bottom:0;margin:14px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#0d0d0d;border-top:1px solid rgba(255,255,255,.08)}
+ html[data-tone=glow] .fsfoot .btn{width:100%;min-height:48px}
+ html.fs-open{overflow:hidden}
+ html.fs-open #drop{z-index:95}}
 </style>
 </head>
 <body>
@@ -1551,10 +1580,10 @@ requestAnimationFrame(f)})();</script>
         <button class="lnk" id="fClr" type="button" hidden>Скинути фільтри</button>
       </div>
     </div>
-    <button class="btn o fbtn" id="fOpen" type="button" aria-expanded="false" aria-controls="fside">Фільтри</button>
     <div class="cbody">
+      <div class="fsov" id="fsOv" hidden></div>
       <aside class="fside" id="fside" aria-label="Фільтри">
-        <h3 class="disp fsh">Фільтри</h3>
+        <div class="fshr"><h3 class="disp fsh">Фільтри</h3><button class="ib fsx" id="fX" type="button" aria-label="Закрити фільтри"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <details open><summary>Категорія</summary><div class="fgrp fcats" id="fCats"></div></details>
         <details open><summary>Показати</summary><div class="fgrp"><label class="ck"><input type="checkbox" id="fSale"> Тільки акції</label><label class="ck"><input type="checkbox" id="fFav"> Тільки обране</label></div></details>
         <details open><summary>Наявність</summary><div class="fgrp"><label class="ck"><input type="checkbox" data-stk="in"> В наявності <small id="nIn"></small></label><label class="ck"><input type="checkbox" data-stk="out"> Немає в наявності <small id="nOut"></small></label></div></details>
@@ -1562,9 +1591,10 @@ requestAnimationFrame(f)})();</script>
         <details open><summary>Бренди</summary><div class="fgrp"><div id="fBrands"></div><button class="lnk fmore" id="fMore" type="button" hidden>+ Показати більше</button></div></details>
         <details open><summary>Розміри</summary><div class="fgrp"><div class="fsz" id="fSizes"></div></div></details>
         <button class="lnk" id="fReset" type="button" hidden>Скинути фільтри</button>
+        <div class="fsfoot"><button class="btn d" id="fDone" type="button">Показати</button></div>
       </aside>
       <div class="cmain">
-        <div class="ctop"><span class="ccount" id="cCount"></span><label class="sel"><span class="sr">Сортування</span><select id="fSort" aria-label="Сортування"><option value="new">Спочатку нові</option><option value="cheap">Спочатку дешевші</option><option value="dear">Спочатку дорожчі</option></select></label></div>
+        <div class="ctop"><label class="csq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="cQ" type="search" placeholder="Пошук у каталозі" autocomplete="off" spellcheck="false" aria-label="Пошук у каталозі"></label><button class="btn o fbtn" id="fOpen" type="button" aria-expanded="false" aria-controls="fside">Фільтри<b id="fOn" hidden></b></button><span class="ccount" id="cCount"></span><label class="sel"><span class="sr">Сортування</span><select id="fSort" aria-label="Сортування"><option value="new">Спочатку нові</option><option value="cheap">Спочатку дешевші</option><option value="dear">Спочатку дорожчі</option></select></label></div>
     <p class="favempty" id="favEmpty" hidden>В обраному поки нічого. Натисни ♡ на товарі, щоб зберегти його тут.</p>
       <div class="grid" id="grid"></div>
     <div class="gempty" id="gEmpty" hidden>Нічого не знайшли за цим запитом. <button class="lnk" id="gReset" type="button">Показати весь каталог</button></div>
@@ -1947,7 +1977,7 @@ const L0=window.__look||{};let curBg=BGS[L0.b]?L0.b:'white',savedBg=curBg,themeM
 const STYLES={glow:{t:'Вечір',d:'Чорний, як Spirit: фіолетове світіння за речами',sw:'radial-gradient(circle at 50% 50%,#9a6cff 0,rgba(154,108,255,0) 52%),#0a0a0a'},archive:{t:'Архів',d:'Чорно-білий, як на фото: бетон, сірі хмари',sw:'radial-gradient(circle at 50% 40%,#3a3a3a,#0b0b0b 72%)'},sky:{t:'Небо',d:'Кольоровий, з хмарами й фонами на вибір',sw:'linear-gradient(180deg,#5266c9,#a598d6 55%,#f4c9bf)'}};
 let curStyle=STYLES[L0.s]?L0.s:'archive',savedStyle=curStyle;
 function applyBg(k){if(!BGS[k])k='white';curBg=k;document.documentElement.dataset.bg=curStyle!=='sky'?'none':k}
-function applyStyle(k){if(!STYLES[k])k='archive';const ch=k!==curStyle;curStyle=k;const D=document.documentElement;D.dataset.style=k==='sky'?'sky':'archive';if(k==='glow')D.dataset.tone='glow';else delete D.dataset.tone;applyBg(curBg);if(ch&&typeof setAnn==='function'&&typeof siteSet!=='undefined')setAnn(siteSet.ann,siteSet.annLink);
+function applyStyle(k){if(!STYLES[k])k='archive';const ch=k!==curStyle;curStyle=k;const D=document.documentElement;D.dataset.style=k==='sky'?'sky':'archive';if(k==='glow')D.dataset.tone='glow';else delete D.dataset.tone;applyBg(curBg);if(ch&&typeof setAnn==='function'&&typeof siteSet!=='undefined')setAnn(siteSet.ann,siteSet.annLink);if(ch&&typeof openCatalog==='function'){if(k!=='glow')D.classList.remove('catv');else if(/^#(drop|sale)$/.test(location.hash))openCatalog()}
  if(ch){if(k!=='sky'&&isNight())document.documentElement.classList.remove('night');paintImgs();if(typeof renderShop==='function'){renderShop();render()}}}
 function applyFont(k){if(!FONTS[k])k='rubik';curFont=k;loadFonts([k]);const f=FONTS[k],r=document.documentElement.style;
  r.setProperty('--fd',`'${f.n}',Rubik,Manrope,system-ui,sans-serif`);r.setProperty('--fpr',`'${f.pf||f.n}',Rubik,Manrope,system-ui,sans-serif`);
@@ -2114,7 +2144,7 @@ function setHero(v){v=v||{};const im=$('#sphImg'),ok=okImg(v.heroImg||'');$('#sp
 /* the full catalogue: in «Вечір» it is its own page (header, filters, grid, footer); elsewhere it opens in place */
 const isGlowT=()=>document.documentElement.dataset.tone==='glow',catvOn=()=>document.documentElement.classList.contains('catv');
 function openCatalog(){const d=$('#drop');if(d&&d.classList.contains('shut')){d.classList.remove('shut');watch(d)}
- if(isGlowT()&&!catvOn()){document.documentElement.classList.add('catv');if(location.hash!=='#drop')history.pushState(null,'','#drop')}}
+ if(isGlowT()&&!catvOn()){document.documentElement.classList.add('catv');if(location.hash!=='#drop')history.pushState(null,'','#drop');scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}}
 function closeCatv(){if(!catvOn())return;document.documentElement.classList.remove('catv')}
 function goCatalog(){openCatalog();requestAnimationFrame(()=>{if(catvOn())scrollTo({top:0,behavior:'auto'});else scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})})}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
@@ -2190,14 +2220,17 @@ $('#fside').addEventListener('click',e=>{const fc=e.target.closest('[data-fcat]'
 $('#fMore').onclick=()=>{fMoreOn=true;fillSelects()};
 function resetSide(){sBr.clear();sSz.clear();sStk.clear();$('#pMin').value='';$('#pMax').value='';document.querySelectorAll('#fside input[type=checkbox]').forEach(c=>c.checked=false);document.querySelectorAll('#fSizes .on').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')})}
 $('#fReset').onclick=()=>{resetSide();applyFilter()};
-$('#fOpen').onclick=()=>{const o=$('#fside').classList.toggle('open');$('#fOpen').setAttribute('aria-expanded',o)};
+function fsOpen(o){$('#fside').classList.toggle('open',o);$('#fsOv').hidden=!o;$('#fOpen').setAttribute('aria-expanded',o);document.documentElement.classList.toggle('fs-open',o)}
+$('#fOpen').onclick=()=>fsOpen(!$('#fside').classList.contains('open'));$('#fX').onclick=()=>fsOpen(false);$('#fsOv').onclick=()=>fsOpen(false);$('#fDone').onclick=()=>fsOpen(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fside').classList.contains('open'))fsOpen(false)});
 function applyFilter(){const qs=norm($('#cSr').value).split(' ').filter(Boolean),fb=$('#fBr').value,fs=$('#fSz').value,so=$('#fSort').value;let shown=0;const pMin=+$('#pMin').value.replace(/\D/g,'')||0,pMax=+$('#pMax').value.replace(/\D/g,'')||0;
  document.querySelectorAll('#grid .card').forEach(c=>{const p=getP(c.dataset.id),ok=!!p&&(!favOnly||isFav(p.id))&&(!saleOnly||isSale(p))&&(curCat==='Все'||c.dataset.c===curCat)&&(!qs.length||score(p,qs)>0)&&(!fb||p.b===fb)&&(!fs||(p.s.includes(fs)&&!isSold(p,fs)))&&(!sBr.size||sBr.has(p.b))&&(!sSz.size||[...sSz].some(z=>p.s.includes(z)&&!isSold(p,z)))&&(!sStk.size||sStk.has(soldAll(p)?'out':'in'))&&(!pMin||p.p>=pMin)&&(!pMax||p.p<=pMax);c.classList.toggle('hide',!ok);if(ok)shown++;
   c.style.order=!p||so==='new'?'':String((so==='cheap'?p.p:1e7-p.p)+(soldAll(p)?2e7:0))});
  $('#fClr').hidden=!(fb||fs||so!=='new');if(saleOnly&&!P.some(isSale))saleOnly=false;
- $('#cCount').textContent=P.length?`${shown} ${shown%10===1&&shown%100!==11?'товар':shown%10>=2&&shown%10<=4&&(shown%100<12||shown%100>14)?'товари':'товарів'}`:'';$('#fReset').hidden=!(sBr.size||sSz.size||sStk.size||pMin||pMax);$('#fSale').checked=saleOnly;$('#fFav').checked=favOnly;document.querySelectorAll('#fCats .fc').forEach(x=>x.classList.toggle('on',x.dataset.fcat===curCat));
+ $('#cCount').textContent=P.length?`${shown} ${shown%10===1&&shown%100!==11?'товар':shown%10>=2&&shown%10<=4&&(shown%100<12||shown%100>14)?'товари':'товарів'}`:'';$('#fReset').hidden=!(sBr.size||sSz.size||sStk.size||pMin||pMax);$('#fSale').checked=saleOnly;$('#fFav').checked=favOnly;{const q=$('#cQ');if(document.activeElement!==q&&q.value!==$('#cSr').value)q.value=$('#cSr').value;const na=sBr.size+sSz.size+sStk.size+(pMin?1:0)+(pMax?1:0)+(saleOnly?1:0)+(favOnly?1:0)+(curCat!=='Все'?1:0);$('#fOn').hidden=!na;$('#fOn').textContent=na;$('#fDone').textContent=`Показати ${$('#cCount').textContent||''}`.trim()}document.querySelectorAll('#fCats .fc').forEach(x=>x.classList.toggle('on',x.dataset.fcat===curCat));
  $('#gEmpty').hidden=shown>0||!P.length||favOnly;$('#favEmpty').hidden=!(favOnly&&!shown)}
 $('#cSr').addEventListener('input',applyFilter);
+$('#cQ').addEventListener('input',()=>{$('#cSr').value=$('#cQ').value;applyFilter()});
 ['fBr','fSz','fSort'].forEach(id=>$('#'+id).addEventListener('change',applyFilter));
 $('#fClr').onclick=()=>{$('#fBr').value='';$('#fSz').value='';$('#fSort').value='new';applyFilter()};
 $('#gReset').onclick=()=>{favOnly=false;saleOnly=false;resetSide();$('#cSr').value='';$('#fBr').value='';$('#fSz').value='';setCat('Все');$('#cSr').focus()};
