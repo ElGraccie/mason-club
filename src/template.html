@@ -1215,6 +1215,8 @@ html[data-tone=glow] .fc.on{color:#fff;font-weight:700}
  .splg{grid-template-columns:1fr}.splt{min-height:62vh}
  .spig{grid-template-columns:1fr}
  html.catv[data-tone=glow] #drop{padding-top:96px}html.catv.has-ann[data-tone=glow] #drop{padding-top:130px}}
+.nwtrack{cursor:grab;user-select:none;-webkit-user-select:none}.nwtrack.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.nwtrack.drag *{pointer-events:none}
+.spbest .nwrail{max-width:1760px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -1307,7 +1309,7 @@ requestAnimationFrame(f)})();</script>
 <div class="spinfo" aria-hidden="true"><div class="spmq" id="spMq"></div></div>
 <section class="sec spbest" id="best" hidden>
   <div class="wrap sbwrap"><div class="sbh"><h2 class="disp">Новинки</h2><a class="sball" href="#drop" id="bestAll">Дивитися всі</a></div></div>
-  <div class="nwtrack flat" id="bestG"></div>
+  <div class="nwrail"><button class="nwnav prev" id="bestPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="nwtrack flat" id="bestG"></div><button class="nwnav next" id="bestNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
 </section>
 <div class="tapes" aria-hidden="true"><div class="tape a"><div class="t" id="mq"></div></div><div class="tape b"><div class="t" id="mq2"></div></div></div>
 
@@ -1855,14 +1857,24 @@ function renderNew(){if(!nwG)return;const cats=[...new Set(P.map(p=>p.c).filter(
  nwSec.hidden=!P.length;$('#best').hidden=!P.length;
  $('#nwChips').innerHTML=cats.map(c=>`<button class="chip${c===nwCat?' on':''}" type="button" data-nc="${esc(c)}">${esc(c)}</button>`).join('');
  nwG.innerHTML=P.filter(p=>!nwCat||p.c===nwCat).sort(byNew).slice(0,12).map(nwCard).join('');nwG.scrollLeft=0;nwNav();
- $('#bestG').innerHTML=P.slice().sort(byNew).slice(0,8).map(nwCard).join('');
+ $('#bestG').innerHTML=P.slice().sort(byNew).slice(0,12).map(nwCard).join('');$('#bestG').scrollLeft=0;requestAnimationFrame(nwNav);
  const top=catsByCount().slice(0,2);$('#spl').hidden=top.length<2;
  $('#splG').innerHTML=top.map(c=>{const ps=P.filter(p=>p.c===c).sort(byNew),p=ps.find(x=>okImg(x.img))||ps[0];return `<button class="splt" type="button" data-cat="${esc(c)}" style="--tint:var(--t1)"><span class="ph${okImg(p.img)?' has-photo':''}">${vis(p,'g')}</span><b class="disp">${esc(c)}</b><span class="btn d">Дивитися ${esc(c.toLowerCase())}</span></button>`}).join('');
  const items=['Відправка Новою поштою по Україні','Відправка протягом 24 годин','Примірка на пошті перед оплатою','Підтримка в Telegram: @masonclubb'].map(t=>`<span>${t}</span>`).join('');$('#spMq').innerHTML=items+items}
-function nwNav(){if(!nwG)return;const m=nwG.scrollWidth-nwG.clientWidth;$('#nwPrev').disabled=nwG.scrollLeft<6;$('#nwNext').disabled=nwG.scrollLeft>m-6}
-function nwStep(d){const c=nwG.querySelector('.card'),g=parseFloat(getComputedStyle(nwG).columnGap)||0,w=c?c.getBoundingClientRect().width+g:300,n=Math.max(1,Math.floor((nwG.clientWidth+g)/w)-1);nwG.scrollBy({left:d*w*n,behavior:reduce?'auto':'smooth'})}
-nwG.addEventListener('scroll',nwNav,{passive:true});addEventListener('resize',nwNav);
-$('#nwPrev').onclick=()=>nwStep(-1);$('#nwNext').onclick=()=>nwStep(1);
+const RAILS=[['#newg','#nwPrev','#nwNext'],['#bestG','#bestPrev','#bestNext']].map(([t,p,n])=>({t:$(t),p:$(p),n:$(n)}));
+function railNav(r){const m=r.t.scrollWidth-r.t.clientWidth;r.p.disabled=r.t.scrollLeft<6;r.n.disabled=r.t.scrollLeft>m-6}
+function nwNav(){RAILS.forEach(railNav)}
+function railStep(r,d){const c=r.t.querySelector('.card'),g=parseFloat(getComputedStyle(r.t).columnGap)||0,w=c?c.getBoundingClientRect().width+g:300,k=Math.max(1,Math.floor((r.t.clientWidth+g)/w)-1);r.t.scrollBy({left:d*w*k,behavior:reduce?'auto':'smooth'})}
+RAILS.forEach(r=>{r.p.onclick=()=>railStep(r,-1);r.n.onclick=()=>railStep(r,1);r.t.addEventListener('scroll',()=>railNav(r),{passive:true});
+ /* drag with the mouse, like a phone swipe */
+ let x0=0,s0=0,dn=false,mv=false;
+ r.t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dn=true;mv=false;x0=e.clientX;s0=r.t.scrollLeft});
+ addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-x0;if(!mv&&Math.abs(dx)>6){mv=true;r.t.classList.add('drag')}if(mv)r.t.scrollLeft=s0-dx});
+ addEventListener('pointerup',()=>{if(!dn)return;dn=false;if(mv){r.t.classList.remove('drag');const c=r.t.querySelector('.card'),g=parseFloat(getComputedStyle(r.t).columnGap)||0,w=c?c.getBoundingClientRect().width+g:1;r.t.scrollTo({left:Math.round(r.t.scrollLeft/w)*w,behavior:reduce?'auto':'smooth'})}});
+ r.t.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
+ r.t.addEventListener('dragstart',e=>e.preventDefault())});
+function nwStep_old(d){const c=nwG.querySelector('.card'),g=parseFloat(getComputedStyle(nwG).columnGap)||0,w=c?c.getBoundingClientRect().width+g:300,n=Math.max(1,Math.floor((nwG.clientWidth+g)/w)-1);nwG.scrollBy({left:d*w*n,behavior:reduce?'auto':'smooth'})}
+addEventListener('resize',nwNav);
 $('#nwChips').addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(!b)return;nwCat=b.dataset.nc;renderNew()});
 const showCat=c=>{$('#cSr').value='';if(favOnly)setFavOnly(false);if(saleOnly)setSaleOnly(false);setCat(c);goCatalog()};
 $('#nwAll').onclick=()=>showCat(nwCat||'Все');
