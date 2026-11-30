@@ -1296,6 +1296,47 @@ html[data-tone=glow]{--mute:#9a9a9a}
 html[data-tone=glow] .sky2,html[data-tone=glow] body>.sky2{--mute:#9a9a9a;--line:rgba(255,255,255,.1)}
 html[data-tone=glow] meta{}
 html[data-tone=glow] .sky2 .wisp,html[data-tone=glow] .sky2 .far,html[data-tone=glow] body::after{display:none!important}
+
+/* ===== admin: compact, calm, the same in every style ===== */
+#admM{background:rgba(0,0,0,.62)}
+#admM,#admM *{font-family:Manrope,system-ui,sans-serif;letter-spacing:0}
+#admM .mbox,#admM .mbox.wide{width:min(880px,100%);max-height:calc(100svh - 40px);background:#101010!important;color:#ececec;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.65);--line:rgba(255,255,255,.08);--mute:#8d8d8d;--ink:#ececec;--acc:#f1ece2}
+#admM .dh{position:sticky;top:0;z-index:4;background:#101010;padding:12px 16px 12px 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+#admM .dh h3{font-size:16px;font-weight:700}
+#admM .atabs{position:sticky;top:57px;z-index:4;background:#101010;display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+#admM .atabs::-webkit-scrollbar{display:none}
+#admM .atabs .chip{height:32px;padding:0 12px;border-radius:8px;border:0;background:transparent;color:#8d8d8d;font-size:13px;font-weight:600;white-space:nowrap;text-transform:none}
+#admM .atabs .chip:hover{color:#ececec;background:rgba(255,255,255,.05)}
+#admM .atabs .chip.on{background:#f1ece2;color:#111}
+#admM .mbody{padding:16px 20px 20px}
+#admM .adm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+#admM h4{font-size:14px;font-weight:700;margin:0 0 12px;color:#ececec}
+#admM .pf label,#admM .lab{font-size:12.5px;gap:5px;margin-bottom:10px;color:#8d8d8d}
+#admM .pf label small,#admM .lab small{font-size:11.5px;color:#666}
+#admM .pf input,#admM .pf select,#admM .pf textarea,#admM .lab input,#admM .qp{min-height:38px;font-size:14px;background:#181818!important;color:#ececec;border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:0 11px}
+#admM .pf textarea{padding:9px 11px}
+#admM .pf input:focus,#admM .pf select:focus,#admM .pf textarea:focus,#admM .lab input:focus,#admM .qp:focus{outline:none;border-color:#f1ece2}
+#admM .pf .two{gap:8px}
+#admM .drop{aspect-ratio:auto;min-height:92px;border:1px dashed rgba(255,255,255,.18);border-radius:12px;background:#141414}
+#admM .drop b{font-size:14px}#admM .drop small{font-size:12px;color:#777}
+#admM .photos{gap:6px}
+#admM .btn{min-height:38px;padding:0 16px;font-size:13.5px;border-radius:9px}
+#admM .btn.d{background:#f1ece2;color:#111;border-color:#f1ece2}
+#admM .btn.o{background:transparent;color:#ececec;border:1px solid rgba(255,255,255,.18)}
+#admM .mb{min-height:30px;padding:0 10px;border-radius:8px;font-size:12.5px;border-color:rgba(255,255,255,.12)}
+#admM .prow{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-color:rgba(255,255,255,.06)}
+#admM .prow .th{width:44px;height:52px;border-radius:8px;background:#1a1a1a}
+#admM .prow b{font-size:13.5px}#admM .prow small{font-size:12px}
+#admM .fmsg{font-size:13px;color:#d9d3c6}
+#admM .note{font-size:12.5px;color:#8d8d8d}
+#admM .bgsw,#admM .fnt{border-color:rgba(255,255,255,.08);border-radius:12px}
+#admM .bgsw.on,#admM .fnt.on{border-color:#f1ece2;background:rgba(241,236,226,.06)}
+#admM .ib{color:#ececec}#admM .ib:hover{background:rgba(255,255,255,.07)}
+@media(max-width:760px){#admM .adm{grid-template-columns:1fr}#admM .mbox,#admM .mbox.wide{max-height:calc(100svh - 16px);border-radius:16px}#admM.modal{padding:8px}}
+
+#admM .atabs .chip{flex:0 0 auto;width:auto;min-width:0;height:32px;min-height:0;line-height:32px;display:inline-flex;align-items:center}
+#admM .fmr{align-items:end}
+#admM .fmr label{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1658,7 +1699,7 @@ requestAnimationFrame(f)})();</script>
         <div class="lab">Фото товару <small class="hint" style="margin:0">перше — головне, до 8 штук</small></div>
         <div class="photos" id="photos"></div>
         <label class="drop" id="dropZ"><input type="file" id="fPhoto" accept="image/*" multiple><span id="fHint"><b>Додати фото</b><small>натисни або перетягни сюди, можна кілька одразу</small></span></label>
-        <label>Назва<input id="fN" maxlength="80" placeholder="Худі «Mason Cloud»" autocomplete="off"></label>
+        <label>Назва <small>необов’язково — інакше буде «Категорія Бренд»</small><input id="fN" maxlength="80" placeholder="Худі «Mason Cloud»" autocomplete="off"></label>
         <label>Бренд<input id="fB" list="brandList" maxlength="40" placeholder="Rick Owens" autocomplete="off"></label>
         <div class="two"><label>Ціна, ₴<input id="fP" type="number" min="1" step="1" inputmode="numeric" placeholder="2299"></label><label>Стара ціна, ₴<input id="fOP" type="number" min="0" step="1" inputmode="numeric" placeholder="для знижки"></label></div>
         <div class="two"><label>Категорія<input id="fC" list="catList" maxlength="40" placeholder="Худі" autocomplete="off"></label><label>Позначка<select id="fT"><option value="">Без позначки</option><option>Новинка</option><option>Хіт</option><option>Останні</option><option>Знижка</option></select></label></div>
@@ -2423,8 +2464,8 @@ dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
 dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');takeFiles(e.dataTransfer.files)});
 const errText=err=>({quota_exceeded:'Місце в базі закінчилось — видали старі товари.',quota_or_state:'Сховище фото заповнене — видали старі товари.',too_large:'Фото завелике (до 20 МБ).',unsupported_type:'Цей формат фото не підтримується — збережи як JPG або PNG.',invalid_argument:'Немає прав на зміни або дані неправильні.',rate_limited:'Забагато дій поспіль — зачекай кілька секунд.',gh_auth:'Ключ GitHub не підходить або закінчився — вийди й увійди знову.',gh_perm:'Ключу бракує прав: потрібен доступ Contents — Read and write до mason-club.',conflict:'Сайт щойно змінився з іншого пристрою — спробуй ще раз.',gh:'GitHub зараз не відповідає — спробуй ще раз за хвилину.',post_gh:'Публікувати в канал і дивитися замовлення можна з адмінки на GitHub-сайті.',post_url:'Спершу встав адресу обробника у вкладці «Замовлення».',post_rights:'Бот не може писати в канал: додай його в адміністратори @themasonclub з правом публікувати повідомлення.',post:'Не вдалося опублікувати в канал — спробуй ще раз.',post_old:'Обробник замовлень застарілий: онови його код з worker/orders.js.',no_kv:'Журнал не підключений: додай KV-сховище ORDERS в обробник (інструкція нижче).'}[err&&err.code]||'Не вдалося зберегти — спробуй ще раз.');
 pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())return;
- const n=$('#fN').value.trim(),p=Math.round(+$('#fP').value),c=$('#fC').value.trim();
- if(!n||!c||!(p>0)){msg('Заповни назву, категорію і ціну.');return}
+ const c=$('#fC').value.trim(),p=Math.round(+$('#fP').value),n=$('#fN').value.trim()||[c,$('#fB').value.trim()].filter(Boolean).join(' ').slice(0,80);
+ if(!c||!(p>0)){msg('Заповни категорію і ціну.');return}
  busy=true;$('#fSave').disabled=true;msg('Зберігаю…');
  try{
   const prev=editId?getP(editId):null,imgs=[],add=[];
