@@ -1602,9 +1602,9 @@ html[data-tone=glow] .wipe.split{filter:none!important}
 </div>
 <script>/* intro: the logo turns once like a coin, then flies into the header (first visit per tab session) */
 (function(){var I=document.querySelector('.intro');if(!I)return;
-var seen=null;try{seen=sessionStorage.getItem('mason_i3d')}catch(e){}
+var seen=null;try{seen=sessionStorage.getItem('mason_i4')}catch(e){}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||seen)return;
-try{sessionStorage.setItem('mason_i3d','1')}catch(e){}
+try{sessionStorage.setItem('mason_i4','1')}catch(e){}
 I.classList.add('x3');
 var K=document.createElement('div');K.className='kw';I.appendChild(K);
 var PK='#e8007a',RD='#e10600',YL='#ecec1c',WH='#fff';
@@ -2994,6 +2994,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  const el=id==='top'?document.body:document.getElementById(id);if(!el)return;e.preventDefault();
  const y=id==='top'?0:el.getBoundingClientRect().top+scrollY-72;
  if(useSmooth&&!isLite()){cur=scrollY;target=Math.max(0,Math.min(maxS,y));smoothing=true;wake()}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
+/* the header logo always brings you back to the very top of the home page: closes the product and the catalogue page first */
+document.querySelectorAll('.hd .hb').forEach(hb=>hb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
+ if(pvCur)closeProduct();closeCatv();
+ if(location.hash&&!location.hash.startsWith('#p-'))history.pushState(null,'',location.pathname+location.search);
+ requestAnimationFrame(()=>{if(useSmooth&&!isLite()){cur=scrollY;target=0;smoothing=true;wake()}else scrollTo({top:0,behavior:reduce?'auto':'smooth'})})}));
 const ovEl=$('#ov'),veiled=()=>!!pvCur||srOpen()||ovEl.classList.contains('on')||sm.classList.contains('on');
 function wake(){if(!awake){awake=true;last=performance.now();requestAnimationFrame(frame)}}
 function frame(now){
