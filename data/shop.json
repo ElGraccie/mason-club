@@ -1,1 +1,224 @@
-{"products":{"9382q9spvih7":{"n":"Зіп-худі «Nimbus»","p":2499,"op":0,"c":"Худі","t":"","s":["M","L","XL"],"look":"","lookPos":9,"b":"Vetements","d":"Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.","imgs":[],"k":"zip","col":"#a9a4c9","img":"","created":1795792077424},"67u5bitt7cue":{"n":"Лонгслів «Dusk»","p":1499,"op":1899,"c":"Худі","t":"Знижка","s":["S","M","L"],"look":"","lookPos":9,"b":"Balenciaga","d":"Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.","imgs":[],"k":"long","col":"#efc9b9","img":"","created":1795792076424},"bvm8qhue2s7u":{"n":"Карго «Altitude»","p":1960,"op":0,"c":"Штани","t":"Новинка","s":["S","M","L","XL"],"look":"","lookPos":9,"b":"Rick Owens","d":"Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.","imgs":[],"k":"pants","col":"#8d88b0","img":"","created":1795792075424},"zcctxtfvw56s":{"n":"Кросівки «Stratus»","p":3499,"op":0,"c":"Взуття","t":"","s":["40","41","42","43","44"],"look":"","lookPos":9,"b":"Maison Margiela","d":"Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.","imgs":[],"k":"sneaker","col":"#f6f1f3","img":"","created":1795792074424,"so":[]},"7s3qre6marpx":{"n":"Кепка «Club»","p":799,"op":0,"c":"Аксесуари","t":"","s":["One"],"look":"","lookPos":9,"b":"Supreme","d":"Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.","imgs":[],"k":"cap","col":"#c9bfdc","img":"","created":1795792073424},"tirptcxyv9ma":{"n":"Пуховик «Storm»","p":4199,"op":0,"c":"Пуховики","t":"Останні","s":["M","L"],"look":"","lookPos":9,"b":"Stone Island","d":"Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.","imgs":[],"k":"puffer","col":"#6f6a96","img":"","created":1795792072424},"t8z93f6n7my6":{"n":"Футболка","b":"ERD","p":2300,"op":0,"c":"Футболки","t":"Новинка","s":["S","M","L","XL"],"so":[],"m":{},"look":"","k":"hoodie","col":"#d9d2e6","img":"4qd6hg85txtdes-w","imgs":["4qd6hg85txtdes-w"],"d":"","lookPos":9,"created":1796037427036},"qhu3nzxdc4a4":{"n":"Вітровка YSL","b":"Yves Saint Laurent","p":4000,"op":0,"c":"Вітровка","t":"Новинка","s":["S","M","L","XL"],"so":["S"],"m":{},"look":"","k":"hoodie","col":"#d9d2e6","img":"eqmyqw7vpr56fq-w","imgs":["eqmyqw7vpr56fq-w"],"d":"","lookPos":9,"created":1796037558375},"m8hidjndfjvz":{"n":"Jacket 2003","b":"Tom Ford","p":8900,"op":0,"c":"Куртка","t":"Новинка","s":["S","M","L","XL"],"so":[],"m":{},"look":"","k":"hoodie","col":"#d9d2e6","img":"33p3z4p8qmiq4y-w","imgs":["33p3z4p8qmiq4y-w"],"d":"","lookPos":9,"created":1796037618955}},"settings":{"orderUrl":"https://mason-orders.eliejahh.workers.dev/","style":"glow","font":"unbounded","bg":"white","theme":"dark","night":true,"tsKey":"0x4AAAAAAGVzD15TZXgogyTi","cfToken":"","heroImg":"heromc1203a-w"},"v":1,"updated":1796051926707}
+{
+ "products": {
+  "9382q9spvih7": {
+   "n": "Зіп-худі «Nimbus»",
+   "p": 2499,
+   "op": 0,
+   "c": "Худі",
+   "t": "",
+   "s": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "",
+   "lookPos": 9,
+   "b": "Vetements",
+   "d": "Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.",
+   "imgs": [],
+   "k": "zip",
+   "col": "#a9a4c9",
+   "img": "",
+   "created": 1795792077424
+  },
+  "67u5bitt7cue": {
+   "n": "Лонгслів «Dusk»",
+   "p": 1499,
+   "op": 1899,
+   "c": "Худі",
+   "t": "Знижка",
+   "s": [
+    "S",
+    "M",
+    "L"
+   ],
+   "look": "",
+   "lookPos": 9,
+   "b": "Balenciaga",
+   "d": "Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.",
+   "imgs": [],
+   "k": "long",
+   "col": "#efc9b9",
+   "img": "",
+   "created": 1795792076424
+  },
+  "bvm8qhue2s7u": {
+   "n": "Карго «Altitude»",
+   "p": 1960,
+   "op": 0,
+   "c": "Штани",
+   "t": "Новинка",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "look": "",
+   "lookPos": 9,
+   "b": "Rick Owens",
+   "d": "Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.",
+   "imgs": [],
+   "k": "pants",
+   "col": "#8d88b0",
+   "img": "",
+   "created": 1795792075424
+  },
+  "zcctxtfvw56s": {
+   "n": "Кросівки «Stratus»",
+   "p": 3499,
+   "op": 0,
+   "c": "Взуття",
+   "t": "",
+   "s": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44"
+   ],
+   "look": "",
+   "lookPos": 9,
+   "b": "Maison Margiela",
+   "d": "Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.",
+   "imgs": [],
+   "k": "sneaker",
+   "col": "#f6f1f3",
+   "img": "",
+   "created": 1795792074424,
+   "so": []
+  },
+  "7s3qre6marpx": {
+   "n": "Кепка «Club»",
+   "p": 799,
+   "op": 0,
+   "c": "Аксесуари",
+   "t": "",
+   "s": [
+    "One"
+   ],
+   "look": "",
+   "lookPos": 9,
+   "b": "Supreme",
+   "d": "Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.",
+   "imgs": [],
+   "k": "cap",
+   "col": "#c9bfdc",
+   "img": "",
+   "created": 1795792073424
+  },
+  "tirptcxyv9ma": {
+   "n": "Пуховик «Storm»",
+   "p": 4199,
+   "op": 0,
+   "c": "Пуховики",
+   "t": "Останні",
+   "s": [
+    "M",
+    "L"
+   ],
+   "look": "",
+   "lookPos": 9,
+   "b": "Stone Island",
+   "d": "Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.",
+   "imgs": [],
+   "k": "puffer",
+   "col": "#6f6a96",
+   "img": "",
+   "created": 1795792072424
+  },
+  "t8z93f6n7my6": {
+   "n": "Футболка",
+   "b": "ERD",
+   "p": 2300,
+   "op": 0,
+   "c": "Футболки",
+   "t": "Новинка",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "so": [],
+   "m": {},
+   "look": "",
+   "k": "hoodie",
+   "col": "#d9d2e6",
+   "img": "4qd6hg85txtdes-w",
+   "imgs": [
+    "4qd6hg85txtdes-w"
+   ],
+   "d": "",
+   "lookPos": 9,
+   "created": 1796037427036
+  },
+  "qhu3nzxdc4a4": {
+   "n": "Вітровка YSL",
+   "b": "Yves Saint Laurent",
+   "p": 4000,
+   "op": 0,
+   "c": "Вітровка",
+   "t": "Новинка",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "so": [
+    "S"
+   ],
+   "m": {},
+   "look": "",
+   "k": "hoodie",
+   "col": "#d9d2e6",
+   "img": "eqmyqw7vpr56fq-w",
+   "imgs": [
+    "eqmyqw7vpr56fq-w"
+   ],
+   "d": "",
+   "lookPos": 9,
+   "created": 1796037558375
+  },
+  "m8hidjndfjvz": {
+   "n": "Jacket 2003",
+   "b": "Tom Ford",
+   "p": 8900,
+   "op": 0,
+   "c": "Куртка",
+   "t": "Новинка",
+   "s": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "so": [],
+   "m": {},
+   "look": "",
+   "k": "hoodie",
+   "col": "#d9d2e6",
+   "img": "33p3z4p8qmiq4y-w",
+   "imgs": [
+    "33p3z4p8qmiq4y-w"
+   ],
+   "d": "",
+   "lookPos": 9,
+   "created": 1796037618955
+  }
+ },
+ "settings": {
+  "orderUrl": "https://mason-orders.eliejahh.workers.dev/",
+  "style": "glow",
+  "font": "unbounded",
+  "bg": "white",
+  "theme": "dark",
+  "night": true,
+  "tsKey": "0x4AAAAAAGVzD15TZXgogyTi",
+  "cfToken": "",
+  "heroImg": "heromc1203a-w"
+ },
+ "v": 1,
+ "updated": 1796051926707
+}
