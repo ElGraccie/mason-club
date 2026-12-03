@@ -3143,7 +3143,9 @@ if(useSmooth){
 addEventListener('scroll',()=>{if(!smoothing){cur=target=scrollY}wake()},{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
  const el=id==='top'?document.body:document.getElementById(id);if(!el)return;e.preventDefault();
- const y=id==='top'?0:el.getBoundingClientRect().top+scrollY-72;
+ const spi=document.getElementById('spi'),toF=id==='faq'&&spi&&spi.offsetParent;
+ /* questions: land with the three info columns just above them, like the owner's screenshot */
+ const y=id==='top'?0:toF?spi.getBoundingClientRect().top+scrollY-30:el.getBoundingClientRect().top+scrollY-72;
  if(useSmooth&&!isLite()){cur=scrollY;target=Math.max(0,Math.min(maxS,y));smoothing=true;wake()}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
 /* the header logo always brings you back to the very top of the home page: closes the product and the catalogue page first */
 document.querySelectorAll('.hd .hb').forEach(hb=>hb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
