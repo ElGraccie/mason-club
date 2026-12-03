@@ -7,7 +7,7 @@ t=open('src/template.html',encoding='utf-8').read()
 def uri(f): return 'assets/'+f if LINKED else 'data:image/webp;base64,'+base64.b64encode(open('assets/'+f,'rb').read()).decode()
 A={'GR':'grain.webp','LOGO':'logo.webp','LOGOH':'logo_hero.webp'}
 ICONS={'FAV32':'fav32.png','FAV64':'fav64.png','FAV180':'fav180.png'}
-t=re.sub(r'href="__(FAV\w+)__"',lambda m:'href="'+('assets/'+ICONS[m.group(1)]+'?v=2' if LINKED else 'data:image/png;base64,'+base64.b64encode(open('assets/'+ICONS[m.group(1)],'rb').read()).decode())+'"',t)
+t=re.sub(r'href="__(FAV\w+)__"',lambda m:'href="'+('assets/'+ICONS[m.group(1)]+'?v=3' if LINKED else 'data:image/png;base64,'+base64.b64encode(open('assets/'+ICONS[m.group(1)],'rb').read()).decode())+'"',t)
 t=re.sub(r'src="__(\w+)__"',r'data-a="\1"',t)
 if LINKED:
     pre=''.join(f'<link rel="preload" as="image" href="assets/{A[k]}">' for k in ('LOGO','LOGOH'))
