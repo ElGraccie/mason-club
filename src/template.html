@@ -1572,6 +1572,9 @@ html[data-tone=glow] .hb{filter:drop-shadow(0 0 14px rgba(255,150,190,.2))}
 html[data-tone=glow] .sphc{padding-bottom:clamp(22px,3.6vh,40px);display:flex;flex-direction:column;align-items:center}
 html[data-tone=glow] .sph1{margin-bottom:0}
 html[data-tone=glow] .sphc .btn{margin-top:clamp(40px,7vh,64px)}
+/* hero with a photo: darker top under the header and a deep bottom so the title always reads */
+html[data-tone=glow] .sph:not(.nophoto)::after{background:linear-gradient(180deg,rgba(11,10,13,.6) 0%,rgba(11,10,13,.12) 22%,rgba(11,10,13,.18) 48%,rgba(11,10,13,.72) 78%,rgba(11,10,13,.92) 100%)}
+html[data-tone=glow] .sph:not(.nophoto) .sphimg{object-position:50% 58%}
 /* fewer blocks: no Spirit-style double tiles */
 html[data-tone=glow] .spl{display:none!important}
 
