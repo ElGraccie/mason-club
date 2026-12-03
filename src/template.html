@@ -1547,6 +1547,29 @@ html[data-tone=glow] .sphc{padding-bottom:clamp(36px,7vh,72px)}
 html[data-tone=glow] .sph1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
 html[data-tone=glow] .sphc .btn{border-radius:999px;min-height:48px;padding:0 30px;font-size:14px}
 
+/* ===== Mason Club: black, chrome and roses (new logo, Dec 2026). One design, kept light. ===== */
+html[data-tone=glow]{--acc:#f29bbb;--hand:#f6b8cd;--pvedge:rgba(255,200,222,.14);background:#0b0a0d}
+/* background: three still, soft lights — rose top left, a little silver right, rose low */
+html[data-tone=glow] .glowbg{background:#0b0a0d}
+html[data-tone=glow] .glowbg i{animation:none;will-change:auto}
+html[data-tone=glow] .glowbg i:nth-child(1){left:-18vmax;top:-16vmax;width:46vmax;height:46vmax;background:radial-gradient(closest-side,rgba(255,120,170,.12),rgba(255,120,170,0))}
+html[data-tone=glow] .glowbg i:nth-child(2){left:auto;right:-18vmax;top:24vh;width:38vmax;height:38vmax;background:radial-gradient(closest-side,rgba(230,232,255,.05),rgba(230,232,255,0))}
+html[data-tone=glow] .glowbg i:nth-child(3){left:18vw;top:auto;bottom:-26vmax;width:42vmax;height:42vmax;background:radial-gradient(closest-side,rgba(240,96,146,.08),rgba(240,96,146,0))}
+html[data-tone=glow] .glowbg i:nth-child(n+4){display:none}
+/* the glow behind every piece: white-pink in the middle, rose at the edge */
+html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{background:radial-gradient(closest-side at 50% 54%,rgba(255,196,218,.27) 0%,rgba(244,134,178,.12) 42%,rgba(236,112,164,.04) 72%,rgba(236,112,164,0) 100%)}
+html[data-tone=glow] .gmain{background:radial-gradient(closest-side at 50% 54%,rgba(255,196,218,.24) 0%,rgba(244,134,178,.1) 42%,rgba(236,112,164,.03) 72%,rgba(236,112,164,0) 100%)}
+/* intro: black with a faint rose light, the logo turns once */
+html[data-tone=glow] .intro{background:radial-gradient(40% 38% at 50% 48%,rgba(255,140,185,.13),rgba(255,140,185,0) 72%),#0b0a0d}
+.intro.x3 .ilw{animation-duration:1.9s;animation-delay:.15s}
+.intro.x3 .il,.intro.x3 .ilb{animation-delay:.15s}
+/* hero until the owner uploads a photo: the big logo itself */
+html[data-tone=glow] .sph.nophoto::before{content:none}
+html[data-tone=glow] .sph.nophoto{background:radial-gradient(44% 42% at 50% 40%,rgba(255,150,192,.15),rgba(255,150,192,0) 70%),#0b0a0d}
+html[data-tone=glow] .sph.nophoto .sphlogo{display:block;top:40%;width:min(560px,80vw,48svh);filter:none}
+html[data-tone=glow] .hb{filter:drop-shadow(0 0 14px rgba(255,150,190,.2))}
+/* fewer blocks: no Spirit-style double tiles */
+html[data-tone=glow] .spl{display:none!important}
 </style>
 </head>
 <body>
@@ -1557,33 +1580,14 @@ html[data-tone=glow] .sphc .btn{border-radius:999px;min-height:48px;padding:0 30
 </svg>
 
 <div class="intro" aria-hidden="true">
-  <div class="i3d" id="i3d"></div>
   <div class="ilw"><img class="il" src="__LOGO__" alt=""><img class="il ilb" src="__LOGO__" alt=""></div>
-  <img class="ic a" src="__D1__" alt="">
-  <img class="ic b" src="__D2__" alt="">
 </div>
-<script>/* intro: a 3D cloud of puffs spins, then melts into the logo (first visit per tab session) */
-(function(){var I=document.querySelector('.intro'),B=document.getElementById('i3d');if(!I||!B)return;
+<script>/* intro: the logo turns once like a coin, then flies into the header (first visit per tab session) */
+(function(){var I=document.querySelector('.intro');if(!I)return;
 var seen=null;try{seen=sessionStorage.getItem('mason_i3d')}catch(e){}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||seen){B.remove();return}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||seen)return;
 try{sessionStorage.setItem('mason_i3d','1')}catch(e){}
-I.classList.add('x3');
-var lite=document.documentElement.classList.contains('lite'),N=lite?14:26,W=Math.min(440,innerWidth*.74),P=[],F=1000;
-for(var k=0;k<N;k++){var y=1-2*(k+.5)/N,r=Math.sqrt(1-y*y),t=k*2.39996,a=k/N*Math.PI*2,s=W*(.3+(k*37%10)/10*.18),el=document.createElement('i');
- el.style.width=el.style.height=s.toFixed(0)+'px';B.appendChild(el);
- P.push({x:Math.cos(t)*r*W*.36,y:y*W*.16,z:Math.sin(t)*r*W*.28,s:s,tx:Math.cos(a)*W*.36,ty:Math.sin(a)*W*.16+W*.02,el:el})}
-var t0=0,D=1700,ct=Math.cos(.38),st=Math.sin(.38);
-function f(now){if(!t0)t0=now;var t=(now-t0)/D;if(t>1.12){B.remove();return}
- var e=Math.min(1,t),ang=(1-Math.pow(1-e,2.4))*Math.PI*2.4,ca=Math.cos(ang),sa=Math.sin(ang);
- var pop=Math.min(1,t/.22);pop=1-Math.pow(1-pop,3);
- var m=Math.max(0,Math.min(1,(t-.6)/.4));m=m*m*(3-2*m);
- for(var i=0;i<N;i++){var p=P[i],x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,y=p.y*ct-z*st,z2=p.y*st+z*ct,k=F/(F-z2),
-  X=x*k*pop,Y=y*k*pop,sc=k*pop*(1+m*.7),dep=(z2/(W*.4)+1)/2,op=(.5+.5*dep)*(1-m)*pop;
-  X+=(p.tx-X)*m;Y+=(p.ty-Y)*m;
-  p.el.style.transform='translate3d('+(X-p.s/2).toFixed(1)+'px,'+(Y-p.s/2).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
-  p.el.style.opacity=op.toFixed(3);p.el.style.zIndex=Math.round(z2+500)}
- requestAnimationFrame(f)}
-requestAnimationFrame(f)})();
+I.classList.add('x3')})();
 
 /* end of the intro: the logo glides up into its place in the header while the background dissolves */
 (function(){const I=document.querySelector('.intro.x3');if(!I)return;const bg=document.createElement('div');bg.className='ibg';
@@ -1598,7 +1602,7 @@ requestAnimationFrame(f)})();
   il.style.animation='none';il.style.opacity='1';il.style.filter='none';il.style.transform='none';void il.offsetWidth;
   const dx=(r2.left+r2.width/2)-(r1.left+r1.width/2),dy=(r2.top+r2.height/2)-(r1.top+r1.height/2),k=r2.width/r1.width;
   il.style.transition='transform 1s cubic-bezier(.65,0,.25,1)';il.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${k.toFixed(3)})`;
-  setTimeout(()=>{hb.style.opacity='';finish()},1020)},3850)})();
+  setTimeout(()=>{hb.style.opacity='';finish()},1020)},2250)})();
 </script>
 
 
@@ -1626,7 +1630,7 @@ requestAnimationFrame(f)})();
 <div class="alt" id="alt" aria-hidden="true"><div class="lb"><b id="altN">3 000 м</b>висота</div><div class="tr"><i class="dot" id="altD"></i></div></div>
 
 <section class="hero" id="top">
-  <div class="sph nophoto" id="sph"><img class="sphimg" id="sphImg" alt="" hidden><img class="sphlogo" src="__LOGOH__" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Новий дроп уже в наявності</h2><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a></div></div>
+  <div class="sph nophoto" id="sph"><img class="sphimg" id="sphImg" alt="" hidden><img class="sphlogo" src="__LOGOH__" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a></div></div>
   <div class="stars" id="st1"></div><div class="stars2" id="st2"></div>
   <div class="shoot"></div>
   <div class="moon"></div>
@@ -1640,19 +1644,12 @@ requestAnimationFrame(f)})();
     <div class="hbtns"><a class="btn d" href="#drop">До каталогу</a><a class="btn o" href="#looks">Образи тижня</a></div>
   </div>
   <div class="bank" id="bank">
-    <div class="cl" data-x="-.35" style="width:64vw;left:-18vw;bottom:2vw"><img src="__D2__" alt="" style="--d:40s"></div>
-    <div class="cl" data-x=".35" style="width:62vw;right:-18vw;bottom:1vw"><img src="__D3__" alt="" style="--d:46s"></div>
-    <div class="cl" data-x="0" style="width:70vw;left:15vw;bottom:-4vw;z-index:2"><img src="__D1__" alt="" style="--d:36s"></div>
   </div>
 </section>
 
 <div class="glowbg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="brandbg" aria-hidden="true"><img src="__BB__" alt=""></div>
 <div class="sky2">
 <div class="far" id="st3"></div>
-<div class="wisp" style="width:36vw;left:-18vw;top:14%;opacity:.16"><img src="__D3__" alt="" style="--d:60s"></div>
-<div class="wisp" style="width:32vw;right:-16vw;top:44%;opacity:.14"><img src="__D4__" alt="" style="--d:54s"></div>
-<div class="wisp" style="width:40vw;left:-20vw;top:76%;opacity:.18"><img src="__D2__" alt="" style="--d:64s"></div>
 <div class="spinfo" aria-hidden="true"><div class="spmq" id="spMq"></div></div>
 <section class="sec spbest" id="best" hidden>
   <div class="wrap sbwrap"><div class="sbh"><h2 class="disp">Новинки</h2><a class="sball" href="#drop" id="bestAll">Дивитися всі</a></div></div>
@@ -1803,19 +1800,17 @@ requestAnimationFrame(f)})();
     <div class="hbtns rv"><a class="btn d" href="https://t.me/masonclubb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3-15.2c.2-1-.8-1.8-1.9-1.4Z"/><path d="m7.6 14.1 9.6-6.4-7.3 7.6"/></svg>Написати менеджеру</a><a class="btn o" href="https://t.me/themasonclub" target="_blank" rel="noopener">Наш канал</a><a class="btn o" href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>TikTok</a><a class="btn o" href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a></div>
   </div>
   <div class="bank" id="bank2">
-    <div class="cl" data-x="-.2" style="width:62vw;left:-16vw;bottom:-3vw"><img src="__D2__" alt="" style="--d:40s"></div>
-    <div class="cl" data-x=".2" style="width:60vw;right:-16vw;bottom:-4vw"><img src="__D1__" alt="" style="--d:36s"></div>
   </div>
 </section>
 
 <footer class="ft">
   <div class="in">
     <div class="wrap">
-      <div class="brand"><img src="__LOGO__" alt="Mason Club" style="width:170px"><p class="note" style="max-width:30ch">Стрітвір з неба.</p></div>
+      <div class="brand"><img src="__LOGO__" alt="Mason Club" style="width:170px"><p class="note" style="max-width:30ch">Стрітвір і люкс-речі з доставкою по Україні.</p></div>
       <div><h4>Каталог</h4><div id="ftCats"></div></div>
       <div class="ftmenu"><h4>Меню</h4><a href="#drop">Всі товари</a><a href="#best">Новинки</a><a href="#newin">Категорії</a><a href="#sale">Розпродаж</a><a href="#about">Про нас</a><a href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener">TikTok</a></div>
       <div><h4>Інфо</h4><a href="#spi">Доставка й оплата</a><a href="#how">Як замовити</a><a href="#faq">Питання й відповіді</a><a href="#" data-size>Розмірна сітка</a><a href="#contact">Контакти</a></div>
-      <div class="bot"><span>© 2026 Mason Club</span><span><button class="theme" id="themeBtn" type="button">Нічна версія</button><button class="theme litebtn" id="liteBtn" type="button">Легкий режим</button></span><span><a class="ftsoc" href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener">TikTok @masonclub1</a><a class="ftsoc" href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener">Instagram @masonclubb</a></span></div>
+      <div class="bot"><span>© 2026 Mason Club</span><span><button class="theme litebtn" id="liteBtn" type="button">Легкий режим</button></span><span><a class="ftsoc" href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener">TikTok @masonclub1</a><a class="ftsoc" href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener">Instagram @masonclubb</a></span></div>
     </div>
   </div>
 </footer>
@@ -1947,25 +1942,14 @@ requestAnimationFrame(f)})();
       <div class="plist"><div class="pltop"><h4>Товари на сайті <span id="pCount"></span></h4><button class="btn d" id="pNew" type="button">+ Новий товар</button></div><label class="plq"><input id="pQ" type="search" placeholder="Знайти товар за назвою, брендом, категорією" autocomplete="off"></label><p class="hint">Ціну можна змінити прямо в списку — збережеться сама.</p><div id="pList"></div></div>
     </div>
     <div class="mbody lookadm" data-ap="look" hidden>
-      <h4>Стиль сайту</h4>
-      <div class="bgs stys" id="styList"></div>
-      <h4 style="margin-top:22px">Шрифт заголовків</h4>
+      <h4>Шрифт заголовків</h4>
       <p class="hint" style="margin:0">Натисни на шрифт — сайт одразу покаже його. Щоб лишити для всіх, натисни «Зберегти для всіх».</p>
       <div class="fonts" id="fontList"></div>
-      <h4 style="margin-top:22px">Фон сайту <small class="hint" style="font-weight:500">— для стилю «Небо»</small></h4>
-      <p class="hint" style="margin:0">Так само: натисни — сайт одразу покаже фон, потім «Зберегти для всіх».</p>
-      <div class="bgs" id="bgList"></div>
-      <h4 style="margin-top:22px">Світла чи темна версія <small class="hint" style="font-weight:500">— для стилю «Небо»</small></h4>
-      <div class="tms" id="tmList" role="radiogroup" aria-label="Світла чи темна версія">
-        <label class="tog"><input type="radio" name="tm" value="auto"> Автоматично: вдень світла, з 21:00 до 9:00 темна</label>
-        <label class="tog"><input type="radio" name="tm" value="light"> Завжди світла</label>
-        <label class="tog"><input type="radio" name="tm" value="dark"> Завжди темна</label>
-      </div>
       <div class="pfb"><button class="btn d" id="lookSave" type="button">Зберегти для всіх</button></div>
       <p class="note fmsg" id="lookMsg" role="status" aria-live="polite"></p>
-      <h4 style="margin-top:28px">Головний екран (стиль «Вечір»)</h4>
+      <h4 style="margin-top:28px">Головний екран</h4>
       <div class="pf">
-        <label>Заголовок<input id="hT" maxlength="60" placeholder="Новий дроп уже в наявності"></label>
+        <label>Заголовок<input id="hT" maxlength="60" placeholder="Нові речі вже в наявності"></label>
         <label>Велике фото на весь екран <small>горизонтальне, найкраще 1920×1080</small><input id="hF" type="file" accept="image/*"></label>
         <div class="pfb"><button class="btn d" id="hSave" type="button">Зберегти головний екран</button><button class="btn o" id="hDel" type="button" hidden>Прибрати фото</button></div>
         <p class="note fmsg" id="hMsg" role="status" aria-live="polite"></p>
@@ -2052,10 +2036,8 @@ const getP=id=>P.find(p=>p.id===id);
 const fine=matchMedia('(pointer: fine)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isNight=()=>document.documentElement.classList.contains('night');
 const isArch=()=>document.documentElement.dataset.style==='archive';
-const mqBB=matchMedia('(max-aspect-ratio:4/5)');
-const IMG=k=>k==='BB'?(isArch()?(mqBB.matches?A.BBM:A.BB):''):(/^D[1-4]$/.test(k)&&(isArch()?A['G'+k[1]]:(isNight()&&A['N'+k[1]])))||A[k];
-try{mqBB.addEventListener('change',()=>paintImgs())}catch(_){}
-function paintImgs(){document.querySelectorAll('[data-a]').forEach(i=>{const s=IMG(i.dataset.a);if(s&&i.src!==s)i.src=s});document.documentElement.style.setProperty('--cl4',`url(${IMG('D4')})`);const bb=isArch()?IMG('BB'):'';document.documentElement.style.setProperty('--bbimg',bb?`url("${bb}")`:'none')}
+const IMG=k=>A[k]||'';
+function paintImgs(){document.querySelectorAll('[data-a]').forEach(i=>{const s=IMG(i.dataset.a);if(s&&i.src!==s)i.src=s})}
 paintImgs();
 /* heading fonts the owner can pick in the admin panel (all with Ukrainian letters) */
 const FONTS={
@@ -2077,10 +2059,10 @@ let curFont='rubik',savedFont='rubik';
 const BGS={white:{t:'Білий',sw:'linear-gradient(135deg,#ffffff,#f1edff)'},sky:{t:'Блакитне небо',sw:'linear-gradient(135deg,#c9dcf6,#eef4fb)'},lavender:{t:'Лаванда',sw:'linear-gradient(135deg,#d9cdfb,#f3eefc)'},peach:{t:'Захід сонця',sw:'linear-gradient(135deg,#fccfbe,#fbe0e6)'},mint:{t:'М’ята',sw:'linear-gradient(135deg,#c6ecdf,#eef8f4)'},stone:{t:'Світло-сірий',sw:'linear-gradient(135deg,#d8d8df,#f0f0f2)'}};
 const TMS=['auto','light','dark'];
 const L0=window.__look||{};let curBg=BGS[L0.b]?L0.b:'white',savedBg=curBg,themeMode=TMS.includes(L0.m)?L0.m:(L0.n===false?'light':'auto'),savedTheme=themeMode;
-const STYLES={glow:{t:'Вечір',d:'Чорний, як Spirit: фіолетове світіння за речами',sw:'radial-gradient(circle at 50% 50%,#9a6cff 0,rgba(154,108,255,0) 52%),#0a0a0a'},archive:{t:'Архів',d:'Чорно-білий, як на фото: бетон, сірі хмари',sw:'radial-gradient(circle at 50% 40%,#3a3a3a,#0b0b0b 72%)'},sky:{t:'Небо',d:'Кольоровий, з хмарами й фонами на вибір',sw:'linear-gradient(180deg,#5266c9,#a598d6 55%,#f4c9bf)'}};
-let curStyle=STYLES[L0.s]?L0.s:'archive',savedStyle=curStyle;
+const STYLES={glow:{t:'Mason Club',d:'Чорний, хром і троянди'}};
+let curStyle='glow',savedStyle=curStyle;
 function applyBg(k){if(!BGS[k])k='white';curBg=k;document.documentElement.dataset.bg=curStyle!=='sky'?'none':k}
-function applyStyle(k){if(!STYLES[k])k='archive';const ch=k!==curStyle;curStyle=k;const D=document.documentElement;D.dataset.style=k==='sky'?'sky':'archive';if(k==='glow')D.dataset.tone='glow';else delete D.dataset.tone;applyBg(curBg);if(ch&&typeof setAnn==='function'&&typeof siteSet!=='undefined')setAnn(siteSet.ann,siteSet.annLink);if(ch&&typeof openCatalog==='function'){if(k!=='glow')D.classList.remove('catv');else if(/^#(drop|sale)$/.test(location.hash))openCatalog()}
+function applyStyle(k){k='glow';const ch=k!==curStyle;curStyle=k;const D=document.documentElement;D.dataset.style=k==='sky'?'sky':'archive';if(k==='glow')D.dataset.tone='glow';else delete D.dataset.tone;applyBg(curBg);if(ch&&typeof setAnn==='function'&&typeof siteSet!=='undefined')setAnn(siteSet.ann,siteSet.annLink);if(ch&&typeof openCatalog==='function'){if(k!=='glow')D.classList.remove('catv');else if(/^#(drop|sale)$/.test(location.hash))openCatalog()}
  if(ch){if(k!=='sky'&&isNight())document.documentElement.classList.remove('night');paintImgs();if(typeof renderShop==='function'){renderShop();render()}}}
 function applyFont(k){if(!FONTS[k])k='rubik';curFont=k;loadFonts([k]);const f=FONTS[k],r=document.documentElement.style;
  r.setProperty('--fd',`'${f.n}',Rubik,Manrope,system-ui,sans-serif`);r.setProperty('--fpr',`'${f.pf||f.n}',Rubik,Manrope,system-ui,sans-serif`);
@@ -2094,9 +2076,9 @@ $('#st3').style.boxShadow=Array.from({length:40},()=>`${Math.round(Math.random()
 document.documentElement.style.setProperty('--grain',`url(${A.GR})`);
 
 /* marquee */
-const mqT=['Відповідаємо в Telegram','Доставка 1–2 дні','Примірка на пошті','Mason Club','Оплата при отриманні','Стрітвір з неба'];
+const mqT=['Відповідаємо в Telegram','Доставка 1–2 дні','Примірка на пошті','Mason Club','Оплата при отриманні'];
 const mqH=mqT.map(t=>`<span>${t}</span>`).join('');$('#mq').innerHTML=mqH+mqH;
-const mq2T=['Mason Club','Вище хмар','Mason Club','Стрітвір з неба','Mason Club','Пиши нам у Telegram'];
+const mq2T=['Mason Club','Примірка на пошті','Mason Club','Доставка по Україні','Mason Club','Пиши нам у Telegram'];
 const mq2H=mq2T.map(t=>`<span>${t}</span>`).join('');$('#mq2').innerHTML=mq2H+mq2H;
 
 /* split titles into letters */
@@ -2262,7 +2244,7 @@ $('#navDD').addEventListener('click',e=>{const a=e.target.closest('[data-ddc]');
 $('#splG').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t)showCat(t.dataset.cat)});
 [nwG,$('#bestG'),$('#seenG')].forEach(g=>g.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))}));
 /* hero: owner's photo + title from the admin; without a photo the cloud logo stands on the glow */
-function setHero(v){v=v||{};const im=$('#sphImg'),ok=okImg(v.heroImg||'');$('#sphT').textContent=v.heroT||'Новий дроп уже в наявності';
+function setHero(v){v=v||{};const im=$('#sphImg'),ok=okImg(v.heroImg||'');$('#sphT').textContent=v.heroT||'Нові речі вже в наявності';
  $('#sph').classList.toggle('nophoto',!ok);im.hidden=!ok;if(ok){const u=blobUrl(v.heroImg);if(im.getAttribute('src')!==u)im.src=u}}
 /* the full catalogue: in «Вечір» it is its own page (header, filters, grid, footer); elsewhere it opens in place */
 const isGlowT=()=>document.documentElement.dataset.tone==='glow',catvOn=()=>document.documentElement.classList.contains('catv');
@@ -2866,21 +2848,11 @@ $('#lkNo').onclick=()=>{$('#lkAsk').hidden=true;const b=$('#lkDel');b.hidden=fal
 /* look tab: preview fonts live, save font + night setting for everyone */
 const lookMsg=t=>{$('#lookMsg').textContent=t};
 function renderLookTab(){loadFonts(Object.keys(FONTS));
- $('#fontList').innerHTML=Object.entries(FONTS).map(([k,f])=>`<button class="fnt${k===curFont?' on':''}" data-f="${k}" type="button" aria-pressed="${k===curFont}"><span class="smp" style="font-family:'${f.n}',sans-serif;font-weight:${f.w}">Mason Club<br>Образи тижня</span><small><b>${f.t}</b>${k===savedFont?' — зараз на сайті':''}<br>${f.d}</small></button>`).join('');
- $('#styList').innerHTML=Object.entries(STYLES).map(([k,s])=>`<button class="bgsw${k===curStyle?' on':''}" type="button" data-sty="${k}" aria-pressed="${k===curStyle}"><i style="background:${s.sw}"></i><small>${s.t}${k===savedStyle?'<em>зараз на сайті</em>':''}<em>${s.d}</em></small></button>`).join('');
- $('#bgList').innerHTML=Object.entries(BGS).map(([k,b])=>`<button class="bgsw${k===curBg?' on':''}" type="button" data-bg="${k}" aria-pressed="${k===curBg}"><i style="background:${b.sw}"></i><small>${b.t}${k===savedBg?'<em>зараз на сайті</em>':''}</small></button>`).join('');
- document.querySelectorAll('#tmList input').forEach(r=>{r.checked=r.value===themeMode})}
+ $('#fontList').innerHTML=Object.entries(FONTS).map(([k,f])=>`<button class="fnt${k===curFont?' on':''}" data-f="${k}" type="button" aria-pressed="${k===curFont}"><span class="smp" style="font-family:'${f.n}',sans-serif;font-weight:${f.w}">Mason Club<br>Образи тижня</span><small><b>${f.t}</b>${k===savedFont?' — зараз на сайті':''}<br>${f.d}</small></button>`).join('');}
 const dirty=()=>curStyle!==savedStyle||curFont!==savedFont||curBg!==savedBg||themeMode!==savedTheme;
 function updatePv(){const d=dirty();$('#pvbar').hidden=!d;if(d)$('#pvText').textContent=curStyle!==savedStyle?`Перегляд стилю: ${STYLES[curStyle].t}`:curFont!==savedFont?`Перегляд шрифту: ${FONTS[curFont].t}`:curBg!==savedBg?`Перегляд фону: ${BGS[curBg].t}`:'Незбережена зміна світлої / темної версії'}
 $('#fontList').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;applyFont(b.dataset.f);renderLookTab();updatePv();
  lookMsg(b.dataset.f===savedFont?'Це шрифт, який зараз на сайті.':'Так виглядатиме сайт. Можеш закрити адмінку й погортати — внизу буде кнопка «Зберегти для всіх».')});
-$('#styList').addEventListener('click',e=>{const b=e.target.closest('[data-sty]');if(!b)return;applyStyle(b.dataset.sty);
- if(!manual)setTheme(autoNight());themeLabel();renderLookTab();updatePv();lookMsg(b.dataset.sty===savedStyle?'Це стиль, який зараз на сайті.':'Так виглядатиме сайт. Можеш закрити адмінку й погортати.')});
-$('#bgList').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;applyBg(b.dataset.bg);
- if(isNight()&&themeMode!=='dark'){manual=null;try{sessionStorage.removeItem('mason_theme')}catch(_){}setTheme(false);themeLabel()}
- renderLookTab();updatePv();lookMsg(b.dataset.bg===savedBg?'Це фон, який зараз на сайті.':'Так виглядатиме сайт удень. Можеш закрити адмінку й погортати.')});
-$('#tmList').addEventListener('change',e=>{const r=e.target.closest('input[name=tm]');if(!r)return;themeMode=r.value;manual=null;try{sessionStorage.removeItem('mason_theme')}catch(_){}
- setTheme(autoNight());themeLabel();updatePv();lookMsg('Натисни «Зберегти для всіх», щоб лишити.')});
 async function saveLook(){if(!S.ok()||busy)return;busy=true;$('#lookSave').disabled=$('#pvSave').disabled=true;lookMsg('Зберігаю…');
  try{await S.settings({style:curStyle,font:curFont,bg:curBg,theme:themeMode,night:themeMode!=='light'},'Вигляд сайту');savedStyle=curStyle;savedFont=curFont;savedBg=curBg;savedTheme=themeMode;
   try{localStorage.setItem('mason_look',JSON.stringify({s:curStyle,f:curFont,b:curBg,m:themeMode,n:themeMode!=='light'}))}catch(_){}
@@ -2899,8 +2871,7 @@ const kyivHour=()=>{try{return +new Intl.DateTimeFormat('en-GB',{hour:'numeric',
 const autoNight=()=>{if(curStyle!=='sky')return false;const h=kyivHour();return themeMode==='dark'||(themeMode==='auto'&&(h>=21||h<9))};
 let manual=null;try{manual=sessionStorage.getItem('mason_theme')}catch(e){}
 function setTheme(night){if(night===isNight())return;document.documentElement.classList.toggle('night',night);paintImgs();renderShop();render();themeLabel()}
-const themeLabel=()=>{$('#themeBtn').textContent=isNight()?'Денна версія':'Нічна версія'};themeLabel();
-$('#themeBtn').onclick=()=>{const n=!isNight();manual=n?'night':'day';try{sessionStorage.setItem('mason_theme',manual)}catch(e){}setTheme(n)};
+const themeLabel=()=>{};
 setInterval(()=>{if(!manual)setTheme(autoNight())},60000);
 
 /* visitor statistics: Cloudflare Web Analytics, no cookies; only on the live GitHub site */
@@ -2911,7 +2882,7 @@ function setProducts(list,cached){
  if(!list.length&&cached&&!realMode)return;
  realMode=list.length>0;P=realMode?list:(liveGH?[]:SAMPLE.slice());soon=liveGH&&!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on')){renderAdminList();if(!admM.querySelector('[data-ap="looks"]').hidden)renderLookAdmin()}}
 function applySettings(v){v=v||{};siteSet=v;setAnn(v.ann,v.annLink);setHero(v);tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';const f=FONTS[v.font]?v.font:'rubik';
- const wasDirty=dirty();savedStyle=STYLES[v.style]?v.style:'archive';savedFont=f;savedBg=BGS[v.bg]?v.bg:'white';savedTheme=TMS.includes(v.theme)?v.theme:(v.night===false?'light':'auto');
+ const wasDirty=dirty();savedStyle='glow';savedFont=f;savedBg=BGS[v.bg]?v.bg:'white';savedTheme=TMS.includes(v.theme)?v.theme:(v.night===false?'light':'auto');
  if(!wasDirty){applyStyle(savedStyle);applyFont(f);applyBg(savedBg);themeMode=savedTheme}updatePv();
  try{localStorage.setItem('mason_look',JSON.stringify({s:savedStyle,f,b:savedBg,m:savedTheme,n:savedTheme!=='light'}))}catch(_){}
  if(!manual)setTheme(autoNight());if(admM.classList.contains('on')&&!admM.querySelector('[data-ap="look"]').hidden)renderLookTab()}
