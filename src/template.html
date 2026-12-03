@@ -2298,7 +2298,7 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t
 
 
 /* home page: when scrolling stops near the start of a block, glide to it (like the rails settle on an item) */
-(function(){const IDS=['top','best','newin','seen','spl','spi','faq','about','contact'];let y0=scrollY,tm=0,auto=false,busy=0;
+(function(){const IDS=['top','best','newin','seen','rev'];let y0=scrollY,tm=0,auto=false,busy=0;
  const off=()=>(innerWidth<=900?72:96)+(document.documentElement.classList.contains('has-ann')?34:0);
  const blocked=()=>reduce||document.documentElement.dataset.tone!=='glow'||document.documentElement.classList.contains('catv')||document.documentElement.classList.contains('fs-open')||document.querySelector('.pvw.on,.drawer.on,.mnav.on,#admM.on,.srch.on,.modal.on');
  function settle(){if(auto){auto=false;y0=scrollY;return}if(blocked()){y0=scrollY;return}
@@ -2306,7 +2306,7 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t
   IDS.forEach(id=>{const e=document.getElementById(id);if(!e||e.hidden||!e.offsetParent)return;const t=Math.max(0,Math.round(e.getBoundingClientRect().top+y-o)),d=t-y;
    const back=dir&&Math.sign(d)&&Math.sign(d)!==dir;if(Math.abs(d)>(back?lim*.25:lim))return;const score=Math.abs(d)+(back?lim:0);if(score<bd){bd=score;best=t}});
   if(id0())return;
-  if(best!==null&&Math.abs(best-y)>6){auto=true;scrollTo({top:best,behavior:'smooth'});clearTimeout(busy);busy=setTimeout(()=>{auto=false;y0=scrollY},900)}else y0=y}
+  if(best!==null&&Math.abs(best-y)>36){auto=true;scrollTo({top:best,behavior:'smooth'});clearTimeout(busy);busy=setTimeout(()=>{auto=false;y0=scrollY},900)}else y0=y}
  const id0=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-4;
  addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(settle,170)},{passive:true});
  addEventListener('pointerdown',()=>{auto=false},{passive:true})})();
@@ -3135,7 +3135,7 @@ function wake(){if(!awake){awake=true;last=performance.now();requestAnimationFra
 function frame(now){
  const dt=Math.min(64,now-last);last=now;
  if(liteAuto&&!document.hidden&&(smoothing||Math.abs(vel)>1)){allN++;if(dt>28)slowN++;if(allN>=90){if(slowN/allN>.25){liteAuto=false;setLite(true,true)}else{allN=0;slowN=0}}}
- if(smoothing){const k=1-Math.pow(.9,dt/16.67);cur+=(target-cur)*k;if(Math.abs(target-cur)<.5){cur=target;smoothing=false}window.scrollTo(0,cur)}
+ if(smoothing){const k=1-Math.pow(.9,dt/16.67);cur+=(target-cur)*k;if(Math.abs(target-cur)<.5){cur=target;smoothing=false}window.scrollTo({top:cur,left:0,behavior:'instant'})}
  const y=smoothing?cur:scrollY,dy=lastY<0?0:y-lastY;
  vel+=(dy-vel)*.2;
  if(y!==lastY){lastY=y;
