@@ -171,8 +171,8 @@ def product_page(pid, p, updated):
         f'<li class="x" title="Продано">{e(s)}</li>' if s in sold else f'<li>{e(s)}</li>' for s in sizes) + '</ul>') if sizes else ''
 
     page = PAGE.format(
-        title=e(f'{name}{" — " + brand if brand else ""} — Mason Club'),
-        og_title=e(f'{name} — {money(price)}'),
+        title=e(f'{name}{" | " + brand if brand else ""} | Mason Club'),
+        og_title=e(f'{name} | {money(price)}'),
         desc=e(desc), url=e(url), og_img=og_img, price=price,
         ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'),
         photos=photos, sold='<span class="sold">Продано</span>' if all_sold else '',

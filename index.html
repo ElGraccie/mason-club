@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://elgraccie.github.io/mason-club/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mason Club">
-<meta property="og:title" content="Mason Club — стрітвір з неба">
+<meta property="og:title" content="Mason Club | стрітвір-одяг з доставкою по Україні">
 <meta property="og:description" content="Стрітвір-одяг з доставкою Новою Поштою по Україні. Передплата 100 ₴, примірка на пошті.">
 <meta property="og:url" content="https://elgraccie.github.io/mason-club/">
 <meta property="og:image" content="https://elgraccie.github.io/mason-club/assets/og.jpg">
@@ -20,7 +20,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Mason Club","url":"https://elgraccie.github.io/mason-club/","logo":"https://elgraccie.github.io/mason-club/assets/logo.png","image":"https://elgraccie.github.io/mason-club/assets/og.jpg","description":"Магазин стрітвір-одягу з доставкою Новою Поштою по Україні","sameAs":["https://t.me/themasonclub","https://www.tiktok.com/@masonclub1","https://www.instagram.com/masonclubb/"],"areaServed":"UA","currenciesAccepted":"UAH"}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://api.novaposhta.ua https://mason-orders.eliejahh.workers.dev https://cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="preload" as="image" href="assets/logo.webp"><link rel="preload" as="image" href="assets/logo_hero.webp">
-<title>Mason Club — стрітвір-одяг з доставкою по Україні</title>
+<title>Mason Club | стрітвір-одяг з доставкою по Україні</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/fav32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/fav64.png">
 <link rel="apple-touch-icon" href="assets/fav180.png">
@@ -2684,7 +2684,7 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;markSe
  $('#gThumbs').innerHTML=fr.length>1?fr.map((f,i)=>`<button class="gth${i?'':' on'}" type="button" data-gi="${i}" aria-label="Фото ${i+1}">${f.replace('class="gslide','class="gtin')}</button>`).join(''):'';
  $('#gPrev').hidden=$('#gNext').hidden=fr.length<2;$('#gPrev').disabled=true;$('#gNext').disabled=fr.length<2;
  const tg=$('#pvTag');tg.hidden=!p.t;tg.textContent=p.t||'';tg.className='tag'+(isHot(p)?' hot':'');
- $('#pvN').textContent=p.n;$('#pvB').textContent=p.b||'';$('#pvCrumb').textContent=`Каталог / ${p.c}`;document.title=`${p.n} — Mason Club`;setLd(p);$('#pvPr').innerHTML=(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p)+(isSale(p)?`<span class="pct">−${pct(p)}%</span>`:'');
+ $('#pvN').textContent=p.n;$('#pvB').textContent=p.b||'';$('#pvCrumb').textContent=`Каталог / ${p.c}`;document.title=`${p.n} | Mason Club`;setLd(p);$('#pvPr').innerHTML=(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p)+(isSale(p)?`<span class="pct">−${pct(p)}%</span>`:'');
  renderSizes();
  $('#pvD').textContent=p.d||'';$('#pvD').hidden=!p.d;favUI();
  const ML=[['l','Довжина'],['w','Ширина по грудях'],['sl','Рукав'],['ws','Талія']].filter(([k])=>p.m&&p.m[k]);
