@@ -1592,6 +1592,7 @@ html[data-tone=glow] .faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
 /* about: the flower logo on black instead of the old blue glow */
 html[data-tone=glow] .about .art{background:#050407;padding:0;overflow:hidden}
 html[data-tone=glow] .about .art img{max-width:none;width:100%;height:100%;object-fit:cover}
+.sph.wait .sphlogo,.sph.wait .sphp{visibility:hidden!important}
 /* fewer blocks: no Spirit-style double tiles */
 html[data-tone=glow] .spl{display:none!important}
 
@@ -1744,7 +1745,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 <div class="alt" id="alt" aria-hidden="true"><div class="lb"><b id="altN">3 000 м</b>висота</div><div class="tr"><i class="dot" id="altD"></i></div></div>
 
 <section class="hero" id="top">
-  <div class="sph nophoto" id="sph"><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOH__" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a></div></div>
+  <div class="sph nophoto wait" id="sph"><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOH__" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a></div></div>
   <div class="stars" id="st1"></div><div class="stars2" id="st2"></div>
   <div class="shoot"></div>
   <div class="moon"></div>
@@ -1760,6 +1761,11 @@ word(1580,'тут',PK,52,50,false,260,true);
   <div class="bank" id="bank">
   </div>
 </section>
+<script>/* hero: show the last known photo at once, instead of a flash of the placeholder while the shop data loads */
+(function(){var S=document.getElementById('sph');if(!S)return;var c=null;try{c=JSON.parse(localStorage.getItem('mason_hero')||'null')}catch(e){}
+ if(c&&(c.u||c.um)){var a=document.getElementById('sphImg'),b=document.getElementById('sphImgM');a.src=c.u||c.um;a.hidden=false;if(c.um){b.src=c.um;b.hidden=false;S.classList.add('hasm')}S.classList.remove('nophoto')}
+ if(c&&c.t)document.getElementById('sphT').textContent=c.t;
+ setTimeout(function(){S.classList.remove('wait')},4000)})();</script>
 
 <div class="glowbg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="sky2">
@@ -2380,6 +2386,7 @@ function setHero(v){v=v||{};const im=$('#sphImg'),imM=$('#sphImgM'),ok=okImg(v.h
  $('#sph').classList.toggle('nophoto',!ok&&!okM);$('#sph').classList.toggle('hasm',okM);
  im.hidden=!(ok||okM);if(ok||okM){const u=blobUrl(ok?v.heroImg:v.heroImgM);if(im.getAttribute('src')!==u)im.src=u}
  imM.hidden=!okM;if(okM){const u=blobUrl(v.heroImgM);if(imM.getAttribute('src')!==u)imM.src=u}
+ $('#sph').classList.remove('wait');try{localStorage.setItem('mason_hero',JSON.stringify({u:ok?blobUrl(v.heroImg):okM?blobUrl(v.heroImgM):'',um:okM?blobUrl(v.heroImgM):'',t:v.heroT||''}))}catch(_){}
  renderHeroPicks()}
 /* no hero photo yet: three real pieces (different categories, newest in the middle) on rose light */
 function renderHeroPicks(){const box=$('#sphP'),sph=$('#sph');if(!box||!sph)return;
