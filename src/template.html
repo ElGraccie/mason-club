@@ -2318,7 +2318,7 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t
 (function(){const IDS=['top','best','newin','seen','rev'];let y0=scrollY,tm=0,auto=false,busy=0;
  const off=()=>(innerWidth<=900?72:96)+(document.documentElement.classList.contains('has-ann')?34:0);
  const blocked=()=>reduce||document.documentElement.dataset.tone!=='glow'||document.documentElement.classList.contains('catv')||document.documentElement.classList.contains('fs-open')||document.querySelector('.pvw.on,.drawer.on,.mnav.on,#admM.on,.srch.on,.modal.on');
- function settle(){if(auto){auto=false;y0=scrollY;return}if(blocked()){y0=scrollY;return}
+ function settle(){if(auto){auto=false;y0=scrollY;return}if(blocked()||Date.now()-(window.__navT||0)<2500){y0=scrollY;return}
   const y=scrollY,dir=Math.sign(y-y0),lim=innerHeight*.32,o=off();let best=null,bd=1e9;
   IDS.forEach(id=>{const e=document.getElementById(id);if(!e||e.hidden||!e.offsetParent)return;const t=Math.max(0,Math.round(e.getBoundingClientRect().top+y-o)),d=t-y;
    const back=dir&&Math.sign(d)&&Math.sign(d)!==dir;if(Math.abs(d)>(back?lim*.25:lim))return;const score=Math.abs(d)+(back?lim:0);if(score<bd){bd=score;best=t}});
@@ -3138,11 +3138,15 @@ if(useSmooth){
   if(!smoothing){cur=target=scrollY}target=Math.max(0,Math.min(maxS,target+d));smoothing=true;wake()},{passive:false});
 }
 addEventListener('scroll',()=>{if(!smoothing){cur=target=scrollY}wake()},{passive:true});
+/* where a menu link lands: the whole block just under the header (small gap), or its top if it is taller than the screen */
+function landY(el){const hd=document.querySelector('.hd'),H=hd?Math.max(0,hd.getBoundingClientRect().bottom):72,first=el.querySelector('.about,h2')||el;
+ const top=first.getBoundingClientRect().top;let bot=top;el.querySelectorAll('*').forEach(e=>{if(!e.offsetParent)return;const b=e.getBoundingClientRect().bottom;if(b>bot)bot=b});
+ const h=bot-top,avail=innerHeight-H,gap=h<=avail?Math.min(48,Math.max(12,(avail-h)/2)):16;return Math.max(0,Math.round(top+scrollY-H-gap))}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
  const el=id==='top'?document.body:document.getElementById(id);if(!el)return;e.preventDefault();
  const spi=document.getElementById('spi'),toF=id==='faq'&&spi&&spi.offsetParent;
  /* questions: land with the three info columns just above them, like the owner's screenshot */
- const y=id==='top'?0:toF?spi.getBoundingClientRect().top+scrollY-30:el.getBoundingClientRect().top+scrollY-72;
+ const y=id==='top'?0:toF?spi.getBoundingClientRect().top+scrollY-30:landY(el);window.__navT=Date.now();
  if(useSmooth&&!isLite()){cur=scrollY;target=Math.max(0,Math.min(maxS,y));smoothing=true;wake()}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
 /* the header logo always brings you back to the very top of the home page: closes the product and the catalogue page first */
 document.querySelectorAll('.hd .hb').forEach(hb=>hb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
