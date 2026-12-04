@@ -912,8 +912,7 @@ html[data-tone=glow] .sky2 .card.sold::before{opacity:.45}
 /* ===== «Новинки» rail (all styles) ===== */
 .nwsec{padding-bottom:clamp(40px,5vw,72px)}
 .nwsec .shead{margin-bottom:18px}
-.nwchips{margin:0 0 26px}
-.nwchips:empty{display:none}
+
 .nwrail{position:relative;max-width:1760px;margin:0 auto}
 .nwtrack{--g:28px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--g)) / 4);gap:var(--g);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px max(5vw,16px) 26px;scroll-padding-inline:max(5vw,16px)}
 .nwtrack::-webkit-scrollbar{display:none}
@@ -927,8 +926,7 @@ html[data-tone=glow] .sky2 .card.sold::before{opacity:.45}
 .nwnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nwnav.prev{left:max(1.4vw,10px)}.nwnav.next{right:max(1.4vw,10px)}
 .nwnav:disabled{opacity:0;pointer-events:none}
-.nwmore{text-align:center;margin-top:10px}
-.nwmore .btn::after{content:"→";margin-left:8px}
+
 @media(max-width:1100px){.nwtrack{grid-auto-columns:calc((100% - 2 * var(--g)) / 3)}}
 @media(max-width:760px){.nwtrack{--g:16px;grid-auto-columns:64%}.nwnav{display:none}.nwtrack .card:nth-child(even){margin-top:34px}}
 /* ===== catalogue opens on demand ===== */
@@ -1023,8 +1021,7 @@ html[data-tone=glow] .nwtrack .card .nm{font-size:clamp(13px,1vw,16px)}
 /* «Категорії» band */
 html[data-tone=glow] #newin{background:radial-gradient(60% 70% at 50% 60%,rgba(120,84,220,.22),rgba(0,0,0,0) 70%),linear-gradient(180deg,#09080b,#09080b 50%,#09080b);margin:0}
 html[data-tone=glow] #newin .wrap{max-width:1500px}
-html[data-tone=glow] .nwchips .chip{text-transform:uppercase;font-family:var(--fd);font-weight:var(--fdw);font-size:13px;height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.25)}
-html[data-tone=glow] .nwchips .chip.on{background:#fff;color:#121118;border-color:#fff}
+
 /* two big category tiles */
 html[data-tone=glow] .spl{display:block}html[data-tone=glow] .spl[hidden]{display:none}
 .splg{display:grid;grid-template-columns:1fr 1fr}
@@ -1070,7 +1067,7 @@ html[data-tone=glow] .fc.on{color:#fff;font-weight:700}
  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--pad),#000 calc(100% - var(--pad)),transparent 100%)}
 #newin .nwtrack{--pad:calc(max((100vw - 1500px) / 2, 0px) + max(5vw,16px))}
 @media(max-width:760px){.nwtrack{-webkit-mask-image:none;mask-image:none}}
-.nwsec .wrap,.sbwrap{position:relative;z-index:6}.nwmore{position:relative;z-index:6}
+.nwsec .wrap,.sbwrap{position:relative;z-index:6}
 
 /* ===== no background picture in «Вечір»: plain dark like Spirit ===== */
 
@@ -1555,6 +1552,34 @@ html[data-tone=glow] body>#drawer{background:#0f0e12!important}
 .ghrem input{width:18px;height:18px;margin:0;accent-color:#fff}
 .ghrem small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.4}
 html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f0e12;border:1px solid rgba(255,255,255,.1)}
+
+/* ===== category tiles ===== */
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.ctile{position:relative;display:block;aspect-ratio:4/5;padding:0;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(75% 55% at 50% 36%,rgba(214,120,160,.14),rgba(214,120,160,0) 72%),linear-gradient(180deg,#141217,#0c0b0e);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .45s var(--ease2,ease),border-color .3s,box-shadow .45s}
+.ctile .ctph{position:absolute;left:10%;right:10%;top:9%;bottom:30%;display:block}
+.ctile .ctph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));transition:transform .6s var(--ease2,ease)}
+.ctile .ctph img.dkbg{mix-blend-mode:lighten;filter:none}
+.ctile .ctarr{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.ctile .ctarr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctile .cttx{position:absolute;left:18px;right:18px;bottom:18px;display:grid;gap:6px}
+.ctile b{font:800 clamp(20px,2vw,30px)/1 var(--fd);letter-spacing:-.02em;text-transform:uppercase;background:linear-gradient(180deg,#fff 0%,#e4e1ea 45%,#9e99a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.ctile small{font-size:12.5px;color:#a6a1ad}
+@media(hover:hover){.ctile:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22);box-shadow:0 24px 50px -22px rgba(0,0,0,.9)}.ctile:hover .ctph img{transform:scale(1.04)}.ctile:hover .ctarr{background:#fff;color:#0b0a0d;border-color:#fff}}
+.ctile:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:700px){.ctiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ctile{border-radius:14px}.ctile .ctarr{width:32px;height:32px;top:10px;right:10px}.ctile .cttx{left:12px;right:12px;bottom:12px;gap:4px}.ctile b{font-size:17px}.ctile small{font-size:11px}}
+/* catalog: a compact, scrollable switcher */
+.ctcat{position:relative;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 0 24px;padding:2px}
+.ctcat::-webkit-scrollbar{display:none}
+.ctcat:empty{display:none}
+.ctcat .ctile{flex:0 0 auto;width:220px;height:92px;aspect-ratio:auto;border-radius:14px;scroll-snap-align:start}
+.ctcat .ctile .ctph{left:auto;right:8px;top:8px;bottom:8px;width:74px}
+.ctcat .ctile .ctarr{display:none}
+.ctcat .ctile .cttx{left:14px;right:90px;bottom:auto;top:50%;transform:translateY(-50%);gap:5px}
+.ctcat .ctile b{font-size:15px}
+.ctcat .ctile small{font-size:11px}
+.ctcat .ctile.on{border-color:#fff;background:radial-gradient(75% 70% at 80% 50%,rgba(214,120,160,.2),rgba(214,120,160,0) 72%),linear-gradient(180deg,#1d1a21,#121015)}
+@media(hover:hover){.ctcat .ctile:hover{transform:translateY(-2px)}}
+@media(max-width:700px){.ctcat{margin:0 -16px 18px;padding:2px 16px;scroll-snap-type:x mandatory;scroll-padding:0 16px}.ctcat .ctile{width:168px;height:78px}.ctcat .ctile .ctph{width:60px}.ctcat .ctile .cttx{right:72px;left:12px}.ctcat .ctile b{font-size:13px}.ctcat .ctile small{font-size:10px}}
 /* ===== phone tab bar ===== */
 .tabbar{display:none}
 @media(max-width:700px){
@@ -1661,16 +1686,8 @@ word(1580,'тут',PK,52,50,false,260,true);
 </section>
 
 <section class="sec nwsec" id="newin" hidden>
-  <div class="wrap">
-    <div class="shead"><div class="ttl"><h2 class="disp split">Категорії</h2></div></div>
-    <div class="chips nwchips" id="nwChips"></div>
-  </div>
-  <div class="nwrail">
-    <button class="nwnav prev" id="nwPrev" type="button" aria-label="Попередні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg></button>
-    <div class="nwtrack" id="newg"></div>
-    <button class="nwnav next" id="nwNext" type="button" aria-label="Наступні речі"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>
-  </div>
-  <div class="nwmore"><button class="btn d" id="nwAll" type="button">Дивитися всі</button></div>
+  <div class="wrap sbwrap"><div class="sbh"><h2 class="disp">Категорії</h2><a class="sball" href="#drop" id="ctAll">Весь каталог</a></div>
+  <div class="ctiles" id="ctHome"></div></div>
 </section>
 
 <section class="sec shut" id="drop">
@@ -1699,6 +1716,7 @@ word(1580,'тут',PK,52,50,false,260,true);
       </aside>
       <div class="cmain">
         <div class="ctop"><label class="csq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="cQ" type="search" placeholder="Пошук у каталозі" autocomplete="off" spellcheck="false" aria-label="Пошук у каталозі"></label><button class="btn o fbtn" id="fOpen" type="button" aria-expanded="false" aria-controls="fside">Фільтри<b id="fOn" hidden></b></button><span class="ccount" id="cCount"></span><div class="gview" role="group" aria-label="Розмір фото в каталозі"><button type="button" data-gv="2" aria-pressed="true" aria-label="Дві речі в ряд"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></button><button type="button" data-gv="1" aria-pressed="false" aria-label="Одна велика річ в ряд"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1.5"/></svg></button></div><label class="sel"><span class="sr">Сортування</span><select id="fSort" aria-label="Сортування"><option value="new">Спочатку нові</option><option value="cheap">Спочатку дешевші</option><option value="dear">Спочатку дорожчі</option></select></label></div>
+    <div class="ctiles ctcat" id="ctCat" role="group" aria-label="Категорії"></div>
     <p class="favempty" id="favEmpty" hidden>В обраному поки нічого. Натисни ♡ на товарі, щоб зберегти його тут.</p>
       <div class="grid" id="grid"></div>
     <div class="gempty" id="gEmpty" hidden>Нічого не знайшли за цим запитом. <button class="lnk" id="gReset" type="button">Показати весь каталог</button></div>
@@ -2114,7 +2132,7 @@ function pageIn(el){if(reduce||!el)return;el.classList.remove('pagein');void el.
 /* shop */
 
 /* Spirit-like home: «Новинки» row, «Категорії» rail with chips + arrows, two big category tiles */
-var nwSec=$('#newin'),nwG=$('#newg'),nwCat='';
+var nwSec=$('#newin');
 const homeP=()=>{const ph=P.filter(p=>okImg(p.img));return document.documentElement.dataset.tone==='glow'&&ph.length?ph:P};
 function nwBadge(p){return soldAll(p)?'<span class="tag sold">Розпродано</span>':isSale(p)?'<span class="tag salet">Акція</span>':isLast(p)?'<span class="tag lastt">Останній</span>':''}
 const isLast=p=>!!p&&!soldAll(p)&&p.s.length>0&&p.s.filter(z=>!isSold(p,z)).length===1;
@@ -2124,16 +2142,14 @@ function renderSeen(){const g=$('#seenG');if(!g)return;const ps=seenIds.map(getP
 const nwCard=(p,i)=>`<article class="card nw${soldAll(p)?' sold':''}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})"><button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${vis(p,'g')}${nwBadge(p)}</button><span class="brd">${esc(p.b||p.c||'')}</span><button class="nm" data-open="${esc(p.id)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}</div>${!soldAll(p)&&p.s.length?`<div class="qa" role="group" aria-label="Швидко додати в кошик">${p.s.map(s=>isSold(p,s)?'':`<button type="button" data-qa="${esc(p.id)}" data-s="${esc(s)}" aria-label="Додати ${esc(p.n)}, розмір ${esc(s)}, в кошик">${esc(s)}</button>`).join('')}</div>`:''}</article>`;
 const byNew=(a,b)=>(soldAll(a)-soldAll(b))||(b.created||0)-(a.created||0);
 const catsByCount=(L=P)=>{const m=new Map();L.forEach(p=>{if(p.c)m.set(p.c,(m.get(p.c)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
-function renderNew(){if(!nwG)return;const H=homeP();const cats=[...new Set(H.map(p=>p.c).filter(Boolean))];if(!cats.includes(nwCat))nwCat=catsByCount(H)[0]||'';
- nwSec.hidden=!H.length;$('#best').hidden=!H.length;
- $('#nwChips').innerHTML=cats.map(c=>`<button class="chip${c===nwCat?' on':''}" type="button" data-nc="${esc(c)}">${esc(c)}</button>`).join('');
- nwG.innerHTML=H.filter(p=>!nwCat||p.c===nwCat).sort(byNew).slice(0,12).map(nwCard).join('');nwG.scrollLeft=0;nwNav();
+function renderNew(){const H=homeP();
+ nwSec.hidden=!P.length;$('#best').hidden=!H.length;renderCatTiles();
  $('#bestG').innerHTML=H.slice().sort(byNew).slice(0,12).map(nwCard).join('');$('#bestG').scrollLeft=0;requestAnimationFrame(nwNav);
  const top=catsByCount(H).slice(0,2);$('#spl').hidden=top.length<2;
  $('#splG').innerHTML=top.map(c=>{const ps=H.filter(p=>p.c===c).sort(byNew),p=ps.find(x=>okImg(x.img))||ps[0];return `<button class="splt" type="button" data-cat="${esc(c)}" style="--tint:var(--t1)"><span class="ph${okImg(p.img)?' has-photo':''}">${vis(p,'g')}</span><b class="disp">${esc(c)}</b><span class="btn d">Дивитися ${esc(c.toLowerCase())}</span></button>`}).join('');
  renderSeen();$('#navDD').innerHTML=catsByCount().map(c=>`<a href="#drop" data-ddc="${esc(c)}">${esc(c)}</a>`).join('');
  const items=['Відправка Новою поштою по Україні','Відправка протягом 24 годин','Примірка на пошті перед оплатою','Підтримка в Telegram: @masonclubb'].map(t=>`<span>${t}</span>`).join('');$('#spMq').innerHTML=items+items}
-const RAILS=[['#newg','#nwPrev','#nwNext'],['#bestG','#bestPrev','#bestNext'],['#seenG','#seenPrev','#seenNext'],['#revG','#revPrev','#revNext']].map(([t,p,n])=>({t:$(t),p:$(p),n:$(n)}));
+const RAILS=[['#bestG','#bestPrev','#bestNext'],['#seenG','#seenPrev','#seenNext'],['#revG','#revPrev','#revNext']].map(([t,p,n])=>({t:$(t),p:$(p),n:$(n)}));
 function railNav(r){const m=r.t.scrollWidth-r.t.clientWidth;r.p.disabled=r.t.scrollLeft<6;r.n.disabled=r.t.scrollLeft>m-6}
 function nwNav(){RAILS.forEach(railNav)}
 function railStep(r,d){const c=r.t.querySelector('.card,.rvc'),g=parseFloat(getComputedStyle(r.t).columnGap)||0,w=c?c.getBoundingClientRect().width+g:300,k=Math.max(1,Math.floor((r.t.clientWidth+g)/w)-1);r.t.scrollBy({left:d*w*k,behavior:reduce?'auto':'smooth'})}
@@ -2145,15 +2161,12 @@ RAILS.forEach(r=>{r.p.onclick=()=>railStep(r,-1);r.n.onclick=()=>railStep(r,1);r
  addEventListener('pointerup',()=>{if(!dn)return;dn=false;if(mv){r.t.classList.remove('drag');const c=r.t.querySelector('.card'),g=parseFloat(getComputedStyle(r.t).columnGap)||0,w=c?c.getBoundingClientRect().width+g:1;r.t.scrollTo({left:Math.round(r.t.scrollLeft/w)*w,behavior:reduce?'auto':'smooth'})}});
  r.t.addEventListener('click',e=>{if(mv){e.preventDefault();e.stopPropagation();mv=false}},true);
  r.t.addEventListener('dragstart',e=>e.preventDefault())});
-function nwStep_old(d){const c=nwG.querySelector('.card'),g=parseFloat(getComputedStyle(nwG).columnGap)||0,w=c?c.getBoundingClientRect().width+g:300,n=Math.max(1,Math.floor((nwG.clientWidth+g)/w)-1);nwG.scrollBy({left:d*w*n,behavior:reduce?'auto':'smooth'})}
 addEventListener('resize',nwNav);
-$('#nwChips').addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(!b)return;nwCat=b.dataset.nc;renderNew();animIn([...nwG.children].slice(0,6))});
-const showCat=c=>{$('#cSr').value='';if(favOnly)setFavOnly(false);if(saleOnly)setSaleOnly(false);setCat(c);goCatalog()};
-$('#nwAll').onclick=()=>showCat(nwCat||'Все');
+const showCat=c=>{$('#cSr').value='';if(favOnly)setFavOnly(false);if(saleOnly)setSaleOnly(false);setCat(c);goCatalog();setTimeout(syncCatTiles,60)};
 $('#bestAll').addEventListener('click',e=>{e.preventDefault();showCat('Все')});
 $('#navDD').addEventListener('click',e=>{const a=e.target.closest('[data-ddc]');if(!a)return;e.preventDefault();showCat(a.dataset.ddc)});
 $('#splG').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t)showCat(t.dataset.cat)});
-[nwG,$('#bestG'),$('#seenG'),$('#sphP')].forEach(g=>g.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))}));
+[$('#bestG'),$('#seenG'),$('#sphP')].forEach(g=>g.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))}));
 /* hero: owner's photo + title from the admin; without a photo the cloud logo stands on the glow */
 function setHero(v){v=v||{};const im=$('#sphImg'),imM=$('#sphImgM'),ok=okImg(v.heroImg||''),okM=okImg(v.heroImgM||'');$('#sphT').textContent=v.heroT||'Нові речі вже в наявності';
  $('#sph').classList.toggle('nophoto',!ok&&!okM);$('#sph').classList.toggle('hasm',okM);
@@ -2258,7 +2271,7 @@ $('#cQ').addEventListener('input',()=>{$('#cSr').value=$('#cQ').value;applyFilte
 ['fBr','fSz','fSort'].forEach(id=>$('#'+id).addEventListener('change',applyFilter));
 $('#fClr').onclick=()=>{$('#fBr').value='';$('#fSz').value='';$('#fSort').value='new';applyFilter()};
 $('#gReset').onclick=()=>{favOnly=false;saleOnly=false;resetSide();$('#cSr').value='';$('#fBr').value='';$('#fSz').value='';setCat('Все');$('#cSr').focus()};
-const setCat=c=>{curCat=c;document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));applyFilter()};
+const setCat=c=>{curCat=c;document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));applyFilter();syncCatTiles()};
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.hasAttribute('data-favonly')){setFavOnly(!favOnly);return}if(b.hasAttribute('data-sale')){setSaleOnly(!saleOnly);return}setCat(b.dataset.c)});
 $('#ftCats').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a)setCat(a.dataset.cat)});
 $('#grid').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))});
@@ -2720,6 +2733,25 @@ function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без н
  k:String(v.k||'hoodie'),col:String(v.col||''),...(()=>{const imgs=(Array.isArray(v.imgs)?v.imgs:[v.img]).filter(okImg).slice(0,8);return{imgs,img:imgs[0]||''}})(),d:String(v.d||'').slice(0,1200),m:(()=>{const m=v.m&&typeof v.m==='object'?v.m:{},o={};for(const k of ['l','w','sl','ws'])if(+m[k]>0&&+m[k]<400)o[k]=Math.round(+m[k]);return o})(),created:+v.created||0}}
 
 renderShop();render();checkHash();
+
+/* category tiles: the newest photo of each category, its name and how many models are in stock */
+const plMod=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'модель':a>=2&&a<=4&&(b<12||b>14)?'моделі':'моделей'};
+const ARR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function ctTile(c,ps,cat){const ph=ps.find(x=>okImg(x.img)),n=ps.filter(p=>!soldAll(p)).length;
+ return `<button type="button" class="ctile" data-ct="${esc(c)}"${cat?' aria-pressed="false"':''}><span class="ctph">${ph?`<img src="${blobUrl(ph.img)}" alt="" loading="lazy" decoding="async">`:''}</span><span class="ctarr">${ARR}</span><span class="cttx"><b>${c==='Все'?'Усі речі':esc(c)}</b><small>${n} ${plMod(n)} в наявності</small></span></button>`}
+function renderCatTiles(){const cats=catsByCount(),all=P.slice().sort(byNew),k=cats.map(c=>c+P.filter(p=>p.c===c).length).join()+'|'+all.map(p=>p.id+p.img+(soldAll(p)?1:0)).join();
+ const h=$('#ctHome'),g=$('#ctCat');if(!h||!g||h.dataset.k===k){syncCatTiles();return}h.dataset.k=k;
+ h.innerHTML=cats.map(c=>ctTile(c,P.filter(p=>p.c===c).sort(byNew))).join('');
+ g.innerHTML=cats.length>1?ctTile('Все',all,true)+cats.map(c=>ctTile(c,P.filter(p=>p.c===c).sort(byNew),true)).join(''):'';
+ document.querySelectorAll('.ctile img').forEach(im=>{const f=()=>{try{const b=photoBox(im);im.classList.toggle('dkbg',!!(b&&b.dk))}catch(_){}};if(im.complete)f();else im.addEventListener('load',f,{once:true})});
+ syncCatTiles()}
+function syncCatTiles(){document.querySelectorAll('#ctCat [data-ct]').forEach(b=>{const on=b.dataset.ct===curCat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+ document.querySelectorAll('[data-fcat]').forEach(b=>b.classList.toggle('on',b.dataset.fcat===curCat));
+ const g=$('#ctCat'),on=g&&g.querySelector('.on');if(on&&g.scrollWidth>g.clientWidth)g.scrollTo({left:Math.max(0,on.offsetLeft-(g.clientWidth-on.offsetWidth)/2),behavior:'instant'})}
+$('#ctHome').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(b)showCat(b.dataset.ct)});
+$('#ctAll').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showCat('Все')},true);
+$('#ctCat').addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(!b)return;const c=b.dataset.ct;setCat(c===curCat&&c!=='Все'?'Все':c)});
+renderCatTiles();
 
 /* quick add: hover a card on a computer, pick a size, it goes straight to the cart */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qa]');if(!b)return;e.preventDefault();e.stopPropagation();
