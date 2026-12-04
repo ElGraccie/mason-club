@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="__FAV192__">
 <link rel="apple-touch-icon" href="__FAV180__">
 <script>document.documentElement.classList.add('nobd');
-try{var LT=localStorage.getItem('mason_lite'),GP=localStorage.getItem('mason_gpu'),sw=GP==='sw';if(LT===null&&!GP){try{var gl=document.createElement('canvas').getContext('webgl');if(!gl)sw=true;else{var di=gl.getExtension('WEBGL_debug_renderer_info');var rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn);var lc=gl.getExtension('WEBGL_lose_context');if(lc)lc.loseContext()}}catch(e){}try{localStorage.setItem('mason_gpu',sw?'sw':'hw')}catch(e){}}if(LT==='1'||(LT!=='0'&&(sw||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
+try{localStorage.removeItem('mason_lite');var LT=localStorage.getItem('mason_lite_m'),GP=localStorage.getItem('mason_gpu'),sw=GP==='sw';if(LT===null&&!GP){try{var gl=document.createElement('canvas').getContext('webgl');if(!gl)sw=true;else{var di=gl.getExtension('WEBGL_debug_renderer_info');var rn=di?String(gl.getParameter(di.UNMASKED_RENDERER_WEBGL)):'';sw=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(rn);var lc=gl.getExtension('WEBGL_lose_context');if(lc)lc.loseContext()}}catch(e){}try{localStorage.setItem('mason_gpu',sw?'sw':'hw')}catch(e){}}if(LT==='1'||(LT!=='0'&&(sw||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2))))document.documentElement.classList.add('lite')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@300..900&display=swap" rel="stylesheet">
@@ -1551,6 +1551,10 @@ html[data-tone=glow] #grid{gap:36px 18px}
 }
 /* cart panel: solid (a broad 'transparent body > .sky2' rule had made it see-through) */
 html[data-tone=glow] body>#drawer{background:#0f0e12!important}
+.ghrem{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 4px;font-size:14px;cursor:pointer}
+.ghrem input{width:18px;height:18px;margin:0;accent-color:#fff}
+.ghrem small{flex-basis:100%;color:var(--mute);font-size:12px;line-height:1.4}
+html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f0e12;border:1px solid rgba(255,255,255,.1)}
 /* ===== phone tab bar ===== */
 .tabbar{display:none}
 @media(max-width:700px){
@@ -1561,7 +1565,7 @@ html[data-tone=glow] body>#drawer{background:#0f0e12!important}
  .tabbar b{position:absolute;top:1px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#fff;color:#0b0a0d;font:700 10px/17px inherit;text-align:center;display:none}
  .tabbar b.on{display:block}
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(#admM.on) .tabbar,body:has(.intro.x3:not(.gone)) .tabbar{transform:translateY(110%)}
+ html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(.modal.on) .tabbar,body:has(#admM.on) .tabbar,body:has(.intro.x3:not(.gone)) .tabbar{transform:translateY(110%)}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  .hd #srBtn,.hd #favBtn{display:none}
 }
@@ -1854,7 +1858,7 @@ word(1580,'тут',PK,52,50,false,260,true);
         <tr><td>L</td><td>110–116</td><td>72</td><td>178–184</td></tr><tr><td>XL</td><td>116–122</td><td>74</td><td>184–190</td></tr></tbody></table></div>
       <div class="tab" data-p="s" hidden><table><thead><tr><th>EU</th><th>Довжина стопи, см</th></tr></thead><tbody>
         <tr><td>40</td><td>25,5</td></tr><tr><td>41</td><td>26</td></tr><tr><td>42</td><td>26,5–27</td></tr><tr><td>43</td><td>27,5</td></tr><tr><td>44</td><td>28</td></tr></tbody></table></div>
-      <p class="note">Заміри — приклад, підставлю ваші. Не впевнений у розмірі? Напиши менеджеру в Telegram свій зріст і вагу — підкажемо.</p>
+      <p class="note">Це загальна сітка — точні заміри кожної речі є на її сторінці. Не впевнений у розмірі? Напиши менеджеру в Telegram свій зріст і вагу — підкажемо.</p>
     </div>
   </div>
 </div>
@@ -1864,6 +1868,7 @@ word(1580,'тут',PK,52,50,false,260,true);
     <div class="mbody ghb">
       <p>Адмінка зберігає товари прямо у твій репозиторій mason-club на GitHub. Щоб увійти, встав ключ доступу. На кожному пристрої це треба зробити один раз.</p>
       <label class="ghl">Ключ доступу GitHub<input id="ghKey" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <label class="ghrem"><input type="checkbox" id="ghRem" checked> Запам’ятати на цьому пристрої <small>— зніми на чужому комп’ютері: ключ зітреться, коли закриєш вкладку</small></label>
       <button class="btn d" id="ghGo" type="button">Увійти</button>
       <p class="note" id="ghMsg" role="status" aria-live="polite"></p>
       <details class="ghhow"><summary>Як отримати ключ</summary><ol>
@@ -1999,7 +2004,7 @@ const EXT={w:'webp',j:'jpg',p:'png',g:'gif'},localImg={};
 const imgPath=id=>`img/${id}.${EXT[id.slice(-1)]||'webp'}`;
 const blobUrl=id=>localImg[id]||(onGH?imgPath(id):`/_blob/${id}`);
 const rid=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint8Array(n));let s='';for(const x of r)s+=a[x%a.length];return s};
-let ghTok='';try{ghTok=localStorage.getItem('mason_gh')||''}catch(_){}
+let ghTok='';try{ghTok=localStorage.getItem('mason_gh')||sessionStorage.getItem('mason_gh')||''}catch(_){}
 const gh=(path,o={})=>fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/${path}`,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.body?{'Content-Type':'application/json'}:{}),...(ghTok?{Authorization:'Bearer '+ghTok}:{}),...(o.headers||{})}});
 async function ghErr(r){let m='';try{m=(await r.json()).message||''}catch(_){}return{code:r.status===401?'gh_auth':(r.status===403||r.status===404)?'gh_perm':(r.status===409||r.status===422)?'conflict':'gh',status:r.status,message:m}}
 async function ghJ(path,o){const r=await gh(path,o);if(!r.ok)throw await ghErr(r);return r.json()}
@@ -2779,14 +2784,14 @@ function applySettings(v){v=v||{};siteSet=v;if(typeof renderReviews==='function'
 const ghM=$('#ghM'),ghMsg=t=>{$('#ghMsg').textContent=t};
 const openGh=o=>{ghM.classList.toggle('on',o);if(o){ghMsg('');setTimeout(()=>$('#ghKey').focus(),60)}};
 function ghShow(){$('#admBtn').hidden=!(onGH&&ghTok);$('#ghOut').hidden=!(onGH&&ghTok)}
-function ghLogout(){ghTok='';try{localStorage.removeItem('mason_gh')}catch(_){}ghShow();openAdm(false)}
+function ghLogout(){ghTok='';try{localStorage.removeItem('mason_gh');sessionStorage.removeItem('mason_gh')}catch(_){}ghShow();openAdm(false)}
 $('#ghX').onclick=()=>openGh(false);
 $('#ghOut').onclick=()=>{ghLogout();toast('Ти вийшов з адмінки на цьому пристрої')};
 $('#ghGo').onclick=async()=>{const k=$('#ghKey').value.trim();if(!k){ghMsg('Встав ключ.');return}
  const b=$('#ghGo');b.disabled=true;ghMsg('Перевіряю ключ…');const was=ghTok;ghTok=k;
  try{const r=await gh('git/blobs',{method:'POST',body:JSON.stringify({content:'mason club',encoding:'utf-8'})});
   if(!r.ok){ghTok=was;ghMsg(r.status===401?'Ключ не підходить — перевір, що скопіював його повністю.':'Ключ не має права змінювати mason-club. Створи новий: доступ до mason-club і Contents — Read and write.');return}
-  try{localStorage.setItem('mason_gh',k)}catch(_){}$('#ghKey').value='';ghShow();openGh(false);openAdm(true);msg('Ти в адмінці. Зміни зберігаються в репозиторій на GitHub.');ghLoad()}
+  try{if($('#ghRem').checked){localStorage.setItem('mason_gh',k);sessionStorage.removeItem('mason_gh')}else{sessionStorage.setItem('mason_gh',k);localStorage.removeItem('mason_gh')}}catch(_){}$('#ghKey').value='';ghShow();openGh(false);openAdm(true);msg('Ти в адмінці. Зміни зберігаються в репозиторій на GitHub.');ghLoad()}
  catch(e){ghTok=was;ghMsg('Немає зв’язку з GitHub — перевір інтернет.')}finally{b.disabled=false}};
 $('#ghKey').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#ghGo').click()}});
 function adminHash(){if(!onGH||location.hash!=='#admin')return;history.replaceState(null,'',location.pathname+location.search);if(ghTok)openAdm(true);else openGh(true)}
@@ -2816,19 +2821,13 @@ measure();addEventListener('resize',()=>{measure();wake()});addEventListener('lo
 new ResizeObserver(measure).observe(document.body);
 
 let cur=scrollY,target=scrollY,smoothing=false,last=performance.now(),lastY=-1,vel=0,awake=false;
-const useSmooth=fine&&!reduce;
+const useSmooth=false; /* native browser scrolling: no wheel or trackpad hijack */
 const isLite=()=>document.documentElement.classList.contains('lite');
-let slowN=0,allN=0,liteAuto=false;try{liteAuto=localStorage.getItem('mason_lite')===null}catch(_){}
-function setLite(on,save){document.documentElement.classList.toggle('lite',on);if(on){smoothing=false}if(save){try{localStorage.setItem('mason_lite',on?'1':'0')}catch(_){}}liteLabel()}
+let slowN=0,allN=0,liteAuto=false;try{liteAuto=localStorage.getItem('mason_lite_m')===null}catch(_){}
+function setLite(on,save){document.documentElement.classList.toggle('lite',on);if(on){smoothing=false}if(save){try{localStorage.setItem('mason_lite_m',on?'1':'0')}catch(_){}}liteLabel()}
 function liteLabel(){const b=$('#liteBtn');if(b)b.textContent=isLite()?'Легкий режим: увімкнено':'Сайт гальмує? Легкий режим'}
-if(liteAuto&&!isLite()&&!reduce){let n=0,slow=0,lt=0;const probe=ts=>{if(lt){const d=ts-lt;if(d<200){n++;if(d>28)slow++}}lt=ts;if(document.hidden||!liteAuto){return}if(n<150)requestAnimationFrame(probe);else if(slow/n>.25){liteAuto=false;setLite(true,true)}};setTimeout(()=>requestAnimationFrame(probe),1500)}
+if(liteAuto&&!isLite()&&!reduce){let n=0,slow=0,lt=0;const probe=ts=>{if(lt){const d=ts-lt;if(d<200){n++;if(d>28)slow++}}lt=ts;if(document.hidden||!liteAuto){return}if(n<150)requestAnimationFrame(probe);else if(slow/n>.25){liteAuto=false;setLite(true,false)}};setTimeout(()=>requestAnimationFrame(probe),1500)}
 $('#liteBtn').addEventListener('click',()=>{const on=!isLite();liteAuto=false;setLite(on,true);toast(on?'Легкий режим увімкнено — менше ефектів, плавніше гортання':'Легкий режим вимкнено')});liteLabel();
-if(useSmooth){
- addEventListener('wheel',e=>{if(isLite()||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  if(pvCur||srOpen()||e.target.closest('.drawer,.modal')||mn.classList.contains('on'))return;
-  e.preventDefault();const d=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*vh:e.deltaY;
-  if(!smoothing){cur=target=scrollY}target=Math.max(0,Math.min(maxS,target+d));smoothing=true;wake()},{passive:false});
-}
 addEventListener('scroll',()=>{if(!smoothing){cur=target=scrollY}wake()},{passive:true});
 /* where a menu link lands: the whole block just under the header (small gap), or its top if it is taller than the screen */
 function landY(el){const hd=document.querySelector('.hd'),H=hd?Math.max(0,hd.getBoundingClientRect().bottom):72,first=el.querySelector('.about,h2')||el;
@@ -2849,7 +2848,7 @@ const ovEl=$('#ov'),veiled=()=>!!pvCur||srOpen()||ovEl.classList.contains('on')|
 function wake(){if(!awake){awake=true;last=performance.now();requestAnimationFrame(frame)}}
 function frame(now){
  const dt=Math.min(64,now-last);last=now;
- if(liteAuto&&!document.hidden&&(smoothing||Math.abs(vel)>1)){allN++;if(dt>28)slowN++;if(allN>=90){if(slowN/allN>.25){liteAuto=false;setLite(true,true)}else{allN=0;slowN=0}}}
+ if(liteAuto&&!document.hidden&&(smoothing||Math.abs(vel)>1)){allN++;if(dt>28)slowN++;if(allN>=90){if(slowN/allN>.25){liteAuto=false;setLite(true,false)}else{allN=0;slowN=0}}}
  if(smoothing){const k=1-Math.pow(.9,dt/16.67);cur+=(target-cur)*k;if(Math.abs(target-cur)<.5){cur=target;smoothing=false}window.scrollTo({top:cur,left:0,behavior:'instant'})}
  const y=smoothing?cur:scrollY,dy=lastY<0?0:y-lastY;
  vel+=(dy-vel)*.2;
