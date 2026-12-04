@@ -7,7 +7,8 @@
  *  - захищає від спаму: невидима перевірка Cloudflare Turnstile і ліміт замовлень з однієї адреси;
  *  - веде журнал замовлень (для таблиці в адмінці), якщо підключене сховище KV;
  *  - публікує новий товар у канал за командою з адмінки;
- *  - підказує міста й відділення Нової Пошти, якщо браузер покупця не дістає до неї напряму.
+ *  - підказує міста й відділення Нової Пошти, якщо браузер покупця не дістає до неї напряму;
+ *  - кабінет покупця: вхід через цього ж бота в Telegram, список своїх замовлень зі статусом і ТТН (потрібне сховище KV).
  *
  * Налаштування (Settings → Variables and Secrets / Bindings):
  *   BOT_TOKEN         Secret   ключ бота від @BotFather (обов'язково)
@@ -111,6 +112,11 @@ async function route(request, env, ctx, origin, allowed) {
         return await novaPoshta(o.np, env);
       }
       if (o.post) return await channelPost(o.post, request, env, ctx, ip);
+      if (o.acc) {
+        if (!allowed) return json({ ok: false, error: 'origin' }, 403);
+        if (tooMany(`acc:${ip}`, 90, 10 * 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
+        return await account(o.acc, env);
+      }
       if (origin && !allowed) {
         ctx.waitUntil(alert(env, 'origin', `Спроба надіслати замовлення з чужого сайту: ${str(origin, 80)}`, ip));
         return json({ ok: false, error: 'origin' }, 403);
@@ -181,6 +187,10 @@ async function telegramUpdate(request, env) {
 
 async function handleUpdate(u, env) {
   const chatOk = (c) => c && String(c.id) === String(env.CHAT_ID);
+  if (u.message && u.message.chat && u.message.chat.type === 'private' && /^\/start\b/.test(String(u.message.text || ''))) {
+    await botStart(u.message, env);
+    return;
+  }
 
   const cq = u.callback_query;
   if (cq && cq.message && chatOk(cq.message.chat)) {
@@ -452,6 +462,111 @@ const NP_METHODS = {
   searchSettlements: ['CityName', 'Limit', 'Page'],
   getWarehouses: ['CityRef', 'SettlementRef', 'FindByString', 'Limit', 'Page', 'Language', 'TypeOfWarehouseRef'],
 };
+/* ---------- кабінет покупця ----------
+   Вхід: сайт просить код → покупець відкриває бота за посиланням t.me/<бот>?start=login_<код> і тисне Start →
+   бот запам'ятовує його нік → сайт отримує ключ сесії. Замовлення знаходяться за ніком Telegram, вказаним у замовленні. */
+const SESSION_TTL = 60 * 24 * 3600;   // вхід тримається 60 днів
+const LOGIN_TTL = 15 * 60;            // посилання для входу діє 15 хвилин
+const normNick = (s) => String(s || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?t\.me\//, '').replace(/^@/, '').replace(/[^a-z0-9_]/g, '');
+const rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, '0')).join('');
+let botName = '';
+async function getBotName(env) {
+  if (botName) return botName;
+  const d = await tg(env, 'getMe', {});
+  botName = d && d.ok && d.result && d.result.username ? d.result.username : '';
+  return botName;
+}
+
+async function botStart(msg, env) {
+  const m = /^\/start\s+login_([a-f0-9]{24})\b/.exec(String(msg.text || ''));
+  const site = { inline_keyboard: [[{ text: '🛍 Відкрити Mason Club', url: SITE_URL }]] };
+  if (!m) {
+    await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: 'Привіт! Це бот магазину Mason Club. Через нього підтверджується вхід у кабінет на сайті — там видно твої замовлення, статус і номер ТТН.', reply_markup: site });
+    return;
+  }
+  if (!env.ORDERS) return;
+  const key = `l:${m[1]}`, cur = await env.ORDERS.get(key);
+  if (!cur) {
+    await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: 'Посилання для входу вже не діє. Відкрий кабінет на сайті ще раз і натисни «Увійти через Telegram».', reply_markup: site });
+    return;
+  }
+  const nick = normNick(msg.from && msg.from.username);
+  if (!nick) {
+    await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: 'У твоєму Telegram немає імені користувача (@нік). Замовлення прив\'язуються саме до ніка, тож додай його: Налаштування → Ім\'я користувача. Потім відкрий кабінет на сайті ще раз.', reply_markup: site });
+    return;
+  }
+  await env.ORDERS.put(key, JSON.stringify({ st: 'ok', nick, uid: msg.from.id }), { expirationTtl: LOGIN_TTL });
+  await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: `✅ Вхід підтверджено як @${nick}. Повертайся на сайт — кабінет уже відкривається.`, reply_markup: site });
+}
+
+const ST_TEXT = { new: 'Нове', ok: 'Підтверджено', sent: 'Відправлено', no: 'Скасовано' };
+async function account(a, env) {
+  if (!env.ORDERS || !env.BOT_TOKEN) return json({ ok: false, error: 'not_configured' }, 503);
+  const act = String(a && a.do || '');
+  if (act === 'start') {
+    const bot = await getBotName(env);
+    if (!bot) return json({ ok: false, error: 'bot' }, 503);
+    const code = rnd(12);
+    await env.ORDERS.put(`l:${code}`, JSON.stringify({ st: 'wait' }), { expirationTtl: LOGIN_TTL });
+    return json({ ok: true, code, link: `https://t.me/${bot}?start=login_${code}`, bot });
+  }
+  if (act === 'poll') {
+    const code = String(a.code || '');
+    if (!/^[a-f0-9]{24}$/.test(code)) return json({ ok: false, error: 'code' }, 400);
+    const v = await env.ORDERS.get(`l:${code}`, 'json');
+    if (!v) return json({ ok: false, error: 'expired' });
+    if (v.st !== 'ok') return json({ ok: false, wait: true });
+    const token = rnd(32);
+    await env.ORDERS.put(`s:${token}`, JSON.stringify({ nick: v.nick, uid: v.uid }), { expirationTtl: SESSION_TTL });
+    await env.ORDERS.delete(`l:${code}`);
+    return json({ ok: true, token, nick: v.nick });
+  }
+  const token = String(a.token || '');
+  if (!/^[a-f0-9]{64}$/.test(token)) return json({ ok: false, error: 'auth' }, 401);
+  if (act === 'logout') { await env.ORDERS.delete(`s:${token}`); return json({ ok: true }); }
+  if (act !== 'orders') return json({ ok: false, error: 'do' }, 400);
+  const s = await env.ORDERS.get(`s:${token}`, 'json');
+  if (!s || !s.nick) return json({ ok: false, error: 'auth' }, 401);
+  // свої замовлення: за ніком Telegram з метаданих журналу (до 1000 останніх записів)
+  const mine = [];
+  let cursor;
+  for (let page = 0; page < 5; page++) {
+    const r = await env.ORDERS.list({ prefix: 'o:', limit: 200, cursor });
+    for (const k of r.keys) if (k.metadata && normNick(k.metadata.tg) === s.nick) mine.push(k.name);
+    if (r.list_complete || !r.cursor) break;
+    cursor = r.cursor;
+  }
+  const recs = (await Promise.all(mine.slice(0, 30).map((k) => env.ORDERS.get(k, 'json')))).filter(Boolean).sort((x, y) => y.ts - x.ts);
+  const out = await Promise.all(recs.map(async (o) => ({
+    id: o.id, ts: o.ts, st: o.st || 'new', stText: ST_TEXT[o.st] || 'Нове', ttn: o.ttn || '', total: o.total,
+    city: o.city, branch: o.branch,
+    items: (o.items || []).map((x) => ({ id: x.id, n: x.n, b: x.b, s: x.s, q: x.q, p: x.p })),
+    track: o.ttn ? await npTrack(o.ttn, o.phone, env) : null,
+  })));
+  return json({ ok: true, nick: s.nick, orders: out });
+}
+
+/* статус посилки з Нової Пошти (кеш 10 хвилин) */
+async function npTrack(ttn, phone, env) {
+  try {
+    const cache = typeof caches !== 'undefined' ? caches.default : null;
+    const key = new Request('https://np-track.mason/' + ttn);
+    if (cache) { const hit = await cache.match(key); if (hit) return await hit.json(); }
+    const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 4000);
+    const r = await fetch('https://api.novaposhta.ua/v2.0/json/', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ac.signal,
+      body: JSON.stringify({ apiKey: env.NP_KEY || '', modelName: 'TrackingDocument', calledMethod: 'getStatusDocuments',
+        methodProperties: { Documents: [{ DocumentNumber: ttn, Phone: String(phone || '').replace(/\D/g, '').slice(-12) }] } }),
+    });
+    clearTimeout(tm);
+    const d = await r.json().catch(() => ({}));
+    const x = d && d.success && Array.isArray(d.data) && d.data[0];
+    const res = x ? { status: str(x.Status, 120), code: str(x.StatusCode, 6), date: str(x.ScheduledDeliveryDate || x.ActualDeliveryDate, 30), wh: str(x.WarehouseRecipient, 120) } : null;
+    if (cache && res) await cache.put(key, new Response(JSON.stringify(res), { headers: { 'Cache-Control': 'max-age=600' } }));
+    return res;
+  } catch (_) { return null; }
+}
+
 async function novaPoshta(q, env) {
   const keys = NP_METHODS[q && q.method];
   if (!keys) return json({ success: false, error: 'method' }, 400);

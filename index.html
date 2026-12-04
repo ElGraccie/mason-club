@@ -1590,6 +1590,44 @@ html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f
 .ctcat .ctile .ctic{width:70%}
 .ctile.empty small{color:#7d7884}
 .ctile.empty b{opacity:.7}
+
+/* ===== customer account ===== */
+html[data-tone=glow] body>#accD{background:#0f0e12!important;z-index:81}
+.accb{flex:1;overflow:auto;padding:4px 22px 28px;overscroll-behavior:contain}
+.acci{display:grid;justify-items:start;gap:14px;padding:18px 0}
+.acci>svg{width:44px;height:44px;fill:none;stroke:#e9e6ec;stroke-width:1.4;stroke-linecap:round;padding:10px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-sizing:content-box}
+.acci h4{margin:4px 0 0;font:800 22px/1.15 var(--fd);letter-spacing:-.02em;text-transform:uppercase}
+.acci p{margin:0;color:#b8b3bf;font-size:14px;line-height:1.55}
+.acci .btn{width:100%;justify-content:center}
+.acci .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.acch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 0 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+.acch small{display:block;color:#8d8894;font-size:12px}.acch b{font-size:16px}
+.acchb{display:flex;gap:16px}
+.acol{display:grid;gap:14px}
+.acload{height:150px;border-radius:14px;background:linear-gradient(90deg,#151319,#1c1a21,#151319);background-size:200% 100%;animation:acsh 1.2s linear infinite}
+@keyframes acsh{to{background-position:-200% 0}}
+.aco{border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px;background:#131116;display:grid;gap:10px}
+.aco header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.aco header b{font-size:15px}
+.acst{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#d6d2dc;white-space:nowrap}
+
+.acst.st-ok{background:rgba(255,255,255,.14);color:#fff}
+.acst.st-sent{background:rgba(120,210,150,.14);color:#9fe2b5}
+.acst.st-no{background:rgba(255,100,100,.12);color:#ff9a9a}
+.acmeta{color:#8d8894;font-size:12.5px}
+.aco ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.aco li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#e2dfe6}
+.aco li b{font-weight:500;white-space:nowrap}
+.acsum{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+.acttn{display:grid;gap:12px;padding:12px;border-radius:12px;background:#1a181e}
+.acttx small{display:block;color:#8d8894;font-size:11.5px}.acttx b{font-size:17px;letter-spacing:.02em}
+.acttx p{margin:6px 0 0;font-size:13px;color:#cfcad5}
+.acbtns{display:flex;gap:8px}.acbtns .btn{flex:1;justify-content:center;min-height:40px;font-size:13px}
+.acwait{margin:0;font-size:13px;color:#9c97a3}
+.acempty{display:grid;gap:10px;justify-items:start;padding:10px 0}
+.acempty p{margin:0}
+#cdAcc{margin-top:10px}
+@media(max-width:700px){.hd #accBtn{display:grid}}
 /* ===== phone tab bar ===== */
 .tabbar{display:none}
 @media(max-width:700px){
@@ -1600,7 +1638,7 @@ html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f
  .tabbar b{position:absolute;top:1px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#fff;color:#0b0a0d;font:700 10px/17px inherit;text-align:center;display:none}
  .tabbar b.on{display:block}
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(.modal.on) .tabbar,body:has(#admM.on) .tabbar,body:has(.intro.x3:not(.gone)) .tabbar{transform:translateY(110%)}
+ html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#accD.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(.modal.on) .tabbar,body:has(#admM.on) .tabbar,body:has(.intro.x3:not(.gone)) .tabbar{transform:translateY(110%)}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  .hd #srBtn,.hd #favBtn{display:none}
 }
@@ -1667,14 +1705,14 @@ word(1580,'тут',PK,52,50,false,260,true);
     <div class="hact">
       <button class="admb" id="admBtn" hidden aria-label="Адмінка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4Z"/></svg><span>Адмінка</span></button>
       <button class="ib" id="srBtn" aria-label="Пошук товарів"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-      <button class="ib" id="favBtn" aria-label="Обране" title="Обране"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span class="cnt" id="fcnt">0</span></button>
+      <button class="ib" id="accBtn" aria-label="Мій кабінет" title="Мій кабінет"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20c.9-3.8 3.8-6 7.4-6s6.5 2.2 7.4 6"/></svg></button><button class="ib" id="favBtn" aria-label="Обране" title="Обране"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span class="cnt" id="fcnt">0</span></button>
       <button class="ib" id="cartBtn" aria-label="Кошик"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
     </div>
   </div>
 </header>
 <div class="mnav" id="mnav">
   <button class="ib x" id="mclose" aria-label="Закрити меню"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <a class="disp" href="#drop">Всі товари</a><a class="disp" href="#best">Новинки</a><a class="disp" href="#newin">Категорії</a><a class="disp" href="#sale">Розпродаж</a><a class="disp" href="#about">Про нас</a><a class="disp" href="#faq">Питання</a><a class="disp" href="#contact">Контакти</a>
+  <a class="disp" href="#drop">Всі товари</a><a class="disp" href="#best">Новинки</a><a class="disp" href="#newin">Категорії</a><a class="disp" href="#sale">Розпродаж</a><a class="disp" href="#acc" id="mAcc">Мій кабінет</a><a class="disp" href="#about">Про нас</a><a class="disp" href="#faq">Питання</a><a class="disp" href="#contact">Контакти</a>
 </div>
 
 <section class="hero" id="top">
@@ -1845,6 +1883,10 @@ word(1580,'тут',PK,52,50,false,260,true);
 </div>
 <div class="ov" id="ov"></div>
 <nav class="tabbar" id="tabbar" aria-label="Швидка навігація"><button type="button" data-tb="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>Головна</span></button><button type="button" data-tb="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span>Каталог</span></button><button type="button" data-tb="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Пошук</span></button><button type="button" data-tb="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span>Обране</span><b id="tbFav" aria-label="в обраному"></b></button><button type="button" data-tb="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Кошик</span><b id="tbCart" aria-label="у кошику"></b></button></nav>
+<aside class="drawer sky2 accd" id="accD" aria-label="Мій кабінет">
+  <div class="dh"><h3>Мій кабінет</h3><button class="ib" id="accX" aria-label="Закрити кабінет"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="accb" id="accB" aria-live="polite"></div>
+</aside>
 <aside class="drawer sky2" id="drawer" aria-label="Кошик">
   <div class="dh"><h3 id="dT">Кошик</h3><button class="ib" id="dclose" aria-label="Закрити кошик"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dv" id="dvCart">
@@ -1872,6 +1914,7 @@ word(1580,'тут',PK,52,50,false,260,true);
   <div class="dv codone" id="coDone" hidden>
     <div class="cdb"><div class="cdok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <h3 id="cdT">Замовлення надіслано</h3><p id="cdP"></p>
+      <button class="btn d" id="cdAcc" type="button">Відстежувати в кабінеті</button>
       <a class="btn o" id="cdTg" href="https://t.me/masonclubb" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3-15.2c.2-1-.8-1.8-1.9-1.4Z"/><path d="m7.6 14.1 9.6-6.4-7.3 7.6"/></svg>Відкрити чат ще раз</a>
       <button class="btn d" id="cdBack" type="button">Повернутися до покупок</button></div>
   </div>
@@ -2757,6 +2800,64 @@ function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без н
  k:String(v.k||'hoodie'),col:String(v.col||''),...(()=>{const imgs=(Array.isArray(v.imgs)?v.imgs:[v.img]).filter(okImg).slice(0,8);return{imgs,img:imgs[0]||''}})(),d:String(v.d||'').slice(0,1200),m:(()=>{const m=v.m&&typeof v.m==='object'?v.m:{},o={};for(const k of ['l','w','sl','ws'])if(+m[k]>0&&+m[k]<400)o[k]=Math.round(+m[k]);return o})(),created:+v.created||0}}
 
 renderShop();render();checkHash();
+
+/* ===== customer account: sign in through the shop's Telegram bot, then see own orders, status and TTN ===== */
+(()=>{const D=$('#accD'),B=$('#accB');if(!D||!B)return;
+ let acc=null;try{acc=JSON.parse(localStorage.getItem('mason_acc')||'null')}catch(_){}
+ let code='',link='',timer=0,until=0,busyA=false;
+ const save=v=>{acc=v;try{v?localStorage.setItem('mason_acc',JSON.stringify(v)):localStorage.removeItem('mason_acc')}catch(_){}};
+ const api=async b=>{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acc:b})});const d=await r.json().catch(()=>({}));d.status=r.status;return d};
+ const stop=()=>{clearTimeout(timer);timer=0};
+ const open=o=>{D.classList.toggle('on',o);$('#ov').classList.toggle('on',o||$('#drawer').classList.contains('on'));if(o){if(acc&&acc.t)orders();else login();setTimeout(()=>$('#accX').focus(),80)}else stop()};
+ window.openAcc=open;
+ const intro=`<div class="acci">${'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20c.9-3.8 3.8-6 7.4-6s6.5 2.2 7.4 6"/></svg>'}<h4>Твої замовлення в одному місці</h4><p>Статус, номер ТТН і де зараз посилка. Вхід — через наш бот у Telegram, за тим ніком, який ти вказуєш у замовленні. Без паролів.</p>`;
+ async function login(){stop();
+  if(!orderUrl){B.innerHTML=intro+`<p class="note">Кабінет запрацює, щойно підключать обробник замовлень. Поки що статус підкаже менеджер у Telegram.</p></div>`;return}
+  B.innerHTML=intro+`<a class="btn d" id="accGo" href="#" target="_blank" rel="noopener" aria-disabled="true">Увійти через Telegram</a><p class="note" id="accMsg">Готую посилання…</p></div>`;
+  const go=$('#accGo'),m=$('#accMsg');
+  try{const d=await api({do:'start'});
+   if(!d.ok){m.textContent=d.error==='not_configured'?'Кабінет ще налаштовується. Поки що статус замовлення підкаже менеджер у Telegram.':'Не вдалося підготувати вхід. Спробуй трохи згодом.';return}
+   code=d.code;link=d.link;go.href=link;go.removeAttribute('aria-disabled');m.textContent='Відкриється бот Mason Club — натисни в ньому «Start».';
+   go.onclick=()=>{until=Date.now()+15*60*1000;m.textContent='Чекаю підтвердження з Telegram… Якщо бот відповідає не одразу, це може зайняти до хвилини.';stop();timer=setTimeout(poll,2500)}}
+  catch(_){m.textContent='Немає зв’язку. Перевір інтернет і відкрий кабінет ще раз.'}}
+ async function poll(){if(!D.classList.contains('on')||!code)return;
+  try{const d=await api({do:'poll',code});
+   if(d.ok&&d.token){save({t:d.token,nick:d.nick});toast('Ти в кабінеті як @'+d.nick);orders();return}
+   if(d.error==='expired'){login();return}}catch(_){}
+  if(Date.now()<until)timer=setTimeout(poll,2500);else{const m=$('#accMsg');if(m)m.textContent='Не дочекались підтвердження. Натисни «Увійти через Telegram» ще раз.'}}
+ addEventListener('focus',()=>{if(timer&&D.classList.contains('on')){stop();poll()}});
+ const ST={new:'Нове',ok:'Підтверджено',sent:'Відправлено',no:'Скасовано'};
+ const ttnFmt=s=>String(s).replace(/(\d{4})(?=\d)/g,'$1 ');
+ const date=ts=>{try{return new Date(ts).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}catch(_){return ''}};
+ function card(o){const st=ST[o.st]?o.st:'new',tr=o.track;
+  return `<article class="aco"><header><b>№ ${esc(o.id)}</b><span class="acst st-${st}">${ST[st]}</span></header>
+  <small class="acmeta">${date(o.ts)}${o.city?` · ${esc(o.city)}`:''}${o.branch?`, ${esc(o.branch)}`:''}</small>
+  <ul>${(o.items||[]).map(x=>`<li><span>${esc(x.n)}${x.s&&x.s!=='—'?` · ${esc(x.s)}`:''}${x.q>1?` × ${x.q}`:''}</span><b>${fmt((x.p||0)*(x.q||1))}</b></li>`).join('')}</ul>
+  <div class="acsum"><span>Разом</span><b>${fmt(o.total)}</b></div>
+  ${o.ttn?`<div class="acttn"><div class="acttx"><small>ТТН Нової Пошти</small><b>${ttnFmt(o.ttn)}</b>${tr&&tr.status?`<p>${esc(tr.status)}${tr.date&&!/отрима|видан/i.test(tr.status)?` · очікується ${esc(tr.date.split(' ')[0])}`:''}</p>`:''}</div><div class="acbtns"><button class="btn o" type="button" data-copy="${esc(o.ttn)}">Скопіювати</button><a class="btn d" href="https://novaposhta.ua/tracking/?cargo_number=${encodeURIComponent(o.ttn)}" target="_blank" rel="noopener">Відстежити</a></div></div>`
+   :st==='no'?'':`<p class="acwait">Номер ТТН з’явиться тут, щойно посилку відправлять.</p>`}
+ </article>`}
+ async function orders(){stop();if(busyA)return;busyA=true;
+  B.innerHTML=`<div class="acch"><div><small>Ти увійшов як</small><b>@${esc(acc.nick)}</b></div><div class="acchb"><button class="lnk" id="accRe" type="button">Оновити</button><button class="lnk" id="accOut" type="button">Вийти</button></div></div><div class="acol" id="accL"><div class="acload"></div><div class="acload"></div></div>`;
+  try{const d=await api({do:'orders',token:acc.t});
+   if(d.status===401||d.error==='auth'){save(null);busyA=false;login();return}
+   const L=$('#accL');if(!L)return;
+   L.innerHTML=d.ok?(d.orders.length?d.orders.map(card).join(''):`<div class="acempty"><p>Замовлень на @${esc(acc.nick)} поки немає.</p><p class="note">Якщо замовляв з іншим ніком у Telegram — напиши нам, допоможемо знайти.</p><button class="btn d" type="button" id="accShop">До каталогу</button></div>`)
+    :`<p class="note">Не вдалося завантажити замовлення. Спробуй «Оновити».</p>`}
+  catch(_){const L=$('#accL');if(L)L.innerHTML='<p class="note">Немає зв’язку. Перевір інтернет і натисни «Оновити».</p>'}
+  finally{busyA=false}}
+ B.addEventListener('click',async e=>{
+  if(e.target.closest('#accRe')){orders();return}
+  if(e.target.closest('#accShop')){open(false);showGrp('Все');return}
+  if(e.target.closest('#accOut')){const tk=acc&&acc.t;save(null);login();toast('Ти вийшов з кабінету');if(tk&&orderUrl)api({do:'logout',token:tk}).catch(()=>{});return}
+  const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast('ТТН скопійовано')}catch(_){toast('ТТН: '+c.dataset.copy)}}});
+ $('#accBtn').onclick=()=>open(true);$('#accX').onclick=()=>open(false);
+ $('#ov').addEventListener('click',()=>{if(D.classList.contains('on'))open(false)});
+ $('#mAcc').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const mc=$('#mclose');if(mc)mc.click();open(true)},true);
+ $('#cdAcc').onclick=()=>{openCart(false);open(true)};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&D.classList.contains('on')){e.stopPropagation();open(false)}},true);
+ if(location.hash==='#acc'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>open(true),300)}
+})();
 
 /* category tiles: the newest photo of each category, its name and how many models are in stock */
 function ctTile(c,ps,cat){const ph=ps.find(x=>okImg(x.img)),n=ps.filter(p=>!soldAll(p)).length,ic=GICON[c];
