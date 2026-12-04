@@ -114,6 +114,7 @@ async function route(request, env, ctx, origin, allowed) {
       }
       if (o.post) return await channelPost(o.post, request, env, ctx, ip);
       if (o.notify) return await notifyBack(o.notify, request, env);
+      if (o.del) return await deleteOrder(o.del, request, env);
       if (o.acc) {
         if (!allowed) return json({ ok: false, error: 'origin' }, 403);
         if (tooMany(`acc:${ip}`, 90, 10 * 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
@@ -300,7 +301,27 @@ async function listOrders(request, env, ctx) {
   }
   if (!env.ORDERS) return json({ ok: false, error: 'no_kv' });
   const r = await env.ORDERS.list({ prefix: 'o:', limit: 200 });
-  return json({ ok: true, orders: r.keys.map((k) => k.metadata).filter(Boolean) });
+  return json({ ok: true, orders: r.keys.filter((k) => k.metadata).map((k) => ({ ...k.metadata, k: k.name })) });
+}
+
+/* адмін видаляє замовлення з журналу (і з кабінету покупця); у Telegram з повідомлення знімаються кнопки статусу */
+async function deleteOrder(q, request, env) {
+  if (!await isAdmin(request)) return json({ ok: false, error: 'auth' }, 401);
+  if (!env.ORDERS) return json({ ok: false, error: 'no_kv' });
+  const keys = (Array.isArray(q && q.keys) ? q.keys : [q && q.k]).map((k) => String(k || '')).filter((k) => /^o:\d{13}:[\w-]{1,40}$/.test(k)).slice(0, 50);
+  if (!keys.length) return json({ ok: false, error: 'bad' }, 400);
+  let done = 0;
+  for (const k of keys) {
+    const o = await env.ORDERS.get(k, 'json');
+    await env.ORDERS.delete(k);
+    if (!o) continue;
+    done++;
+    if (o.msg) {
+      await env.ORDERS.delete(`m:${o.msg}`);
+      if (env.BOT_TOKEN && env.CHAT_ID) await tg(env, 'editMessageReplyMarkup', { chat_id: env.CHAT_ID, message_id: o.msg, reply_markup: { inline_keyboard: [[{ text: '🗑 Видалено з журналу', callback_data: 'noop' }]] } }).catch(() => {});
+    }
+  }
+  return json({ ok: true, deleted: done });
 }
 
 /* ---------- адмін: ключ GitHub, який може змінювати репозиторій сайту ---------- */

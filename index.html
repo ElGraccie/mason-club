@@ -674,6 +674,9 @@ html{--acbg:#ffffff}html[data-style=archive]{--acbg:#171717}
 .otab tr:last-child td{border-bottom:0}
 .otab small{display:block;opacity:.65;margin-top:2px}
 .otab a{color:inherit}
+.otab .odel{padding:6px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:none;color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.otab .odel.sure{border-color:#ff8f8f;background:rgba(255,100,100,.14);color:#ffb3b3}
+.otab tr.gone{opacity:.35;transition:opacity .3s}
 .cots{margin:0 0 10px}.cots:empty{display:none}
 /* archive: brand collage behind the page, the sky fades into it */
 
@@ -2789,9 +2792,17 @@ $('#oLoad').onclick=async()=>{const L=$('#oList'),b=$('#oLoad');
  try{const r=await fetch(new URL('orders',orderUrl).href,{headers:{'X-GH-Token':ghTok}});const d=await r.json().catch(()=>({}));
   if(!d.ok)throw{code:d.error==='no_kv'?'no_kv':d.error==='auth'?'gh_auth':'post_old'};
   const os=d.orders||[];
-  L.innerHTML=os.length?`<div class="otw"><table class="otab"><thead><tr><th>Коли</th><th>№</th><th>Покупець</th><th>Місто</th><th>Сума</th><th>Статус</th></tr></thead><tbody>${os.map(o=>`<tr><td>${new Date(o.t).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(o.id)}</td><td>${esc(o.n)}<small>${esc(o.tg||'')}</small></td><td>${esc(o.c||'')}</td><td>${fmt(o.sum||0)}<small>${o.q||1} шт.</small></td><td>${ST[o.st]||esc(o.st)}${o.ttn?`<small><a href="https://novaposhta.ua/tracking/?cargo_number=${esc(o.ttn)}" target="_blank" rel="noopener">ТТН ${esc(o.ttn)}</a></small>`:''}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note">Усього: ${os.length}. Нових: ${os.filter(o=>o.st==='new').length}, підтверджених: ${os.filter(o=>o.st==='ok').length}, відправлених: ${os.filter(o=>o.st==='sent').length}.</p>`:'<p class="note">Замовлень поки немає.</p>'}
+  L.innerHTML=os.length?`<div class="otw"><table class="otab"><thead><tr><th>Коли</th><th>№</th><th>Покупець</th><th>Місто</th><th>Сума</th><th>Статус</th><th></th></tr></thead><tbody>${os.map(o=>`<tr data-st="${esc(o.st)}"><td>${new Date(o.t).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(o.id)}</td><td>${esc(o.n)}<small>${esc(o.tg||'')}</small></td><td>${esc(o.c||'')}</td><td>${fmt(o.sum||0)}<small>${o.q||1} шт.</small></td><td>${ST[o.st]||esc(o.st)}${o.ttn?`<small><a href="https://novaposhta.ua/tracking/?cargo_number=${esc(o.ttn)}" target="_blank" rel="noopener">ТТН ${esc(o.ttn)}</a></small>`:''}</td><td>${o.k?`<button class="odel" type="button" data-odel="${esc(o.k)}" aria-label="Видалити замовлення ${esc(o.id)}">Видалити</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note" id="oSum">Усього: ${os.length}. Нових: ${os.filter(o=>o.st==='new').length}, підтверджених: ${os.filter(o=>o.st==='ok').length}, відправлених: ${os.filter(o=>o.st==='sent').length}.</p>`:'<p class="note">Замовлень поки немає.</p>'}
  catch(err){L.innerHTML=`<p class="note">${esc(errText(err))}</p>`}finally{b.disabled=false}};
+/* admin: delete an order — first tap arms the button, second tap deletes */
+$('#oList').addEventListener('click',async e=>{const b=e.target.closest('[data-odel]');if(!b||b.disabled)return;
+ if(!b.classList.contains('sure')){$('#oList').querySelectorAll('.odel.sure').forEach(x=>{x.classList.remove('sure');x.textContent='Видалити'});b.classList.add('sure');b.textContent='Точно видалити?';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('sure');b.textContent='Видалити'},4000);return}
+ clearTimeout(b._t);b.disabled=true;b.textContent='Видаляю…';const tr=b.closest('tr');
+ try{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({del:{k:b.dataset.odel}})});const d=await r.json().catch(()=>({}));
+  if(!d.ok)throw{code:d.error==='auth'?'gh_auth':d.error==='no_kv'?'no_kv':'post_old'};
+  tr.classList.add('gone');setTimeout(()=>{tr.remove();const R=[...$('#oList').querySelectorAll('tbody tr')],n=k=>R.filter(x=>x.dataset.st===k).length,S=$('#oSum');if(!R.length)$('#oList').innerHTML='<p class="note">Замовлень поки немає.</p>';else if(S)S.textContent=`Усього: ${R.length}. Нових: ${n('new')}, підтверджених: ${n('ok')}, відправлених: ${n('sent')}.`},300);toast('Замовлення видалено')}
+ catch(err){b.disabled=false;b.classList.remove('sure');b.textContent='Видалити';toast(errText(err))}});
 /* announcement bar above the header, text from the admin */
 const ANN_DEF=[['Відправка Новою поштою по всій Україні · Примірка на пошті','#spi'],['Слідкуй за нами в Telegram','https://t.me/themasonclub']];
 let annList=[],annI=0,annTm=0;
