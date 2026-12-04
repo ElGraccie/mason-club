@@ -1556,7 +1556,8 @@ html[data-tone=glow] body>#drawer{background:#0f0e12!important}
 html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f0e12;border:1px solid rgba(255,255,255,.1)}
 
 /* ===== category tiles ===== */
-.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+.ctiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+@media(max-width:1000px){.ctiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ctile{position:relative;display:block;aspect-ratio:4/5;padding:0;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:radial-gradient(75% 55% at 50% 36%,rgba(214,120,160,.14),rgba(214,120,160,0) 72%),linear-gradient(180deg,#141217,#0c0b0e);color:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .45s var(--ease2,ease),border-color .3s,box-shadow .45s}
 .ctile .ctph{position:absolute;left:10%;right:10%;top:9%;bottom:30%;display:block}
 .ctile .ctph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.6));transition:transform .6s var(--ease2,ease)}
