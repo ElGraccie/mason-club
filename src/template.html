@@ -1589,18 +1589,61 @@ html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f
 .ctile.empty small{color:#7d7884}
 .ctile.empty b{opacity:.7}
 
-/* ===== customer account ===== */
-html[data-tone=glow] body>#accD{background:#0f0e12!important;z-index:81}
-.accb{flex:1;overflow:auto;padding:4px 22px 28px;overscroll-behavior:contain}
-.acci{display:grid;justify-items:start;gap:14px;padding:18px 0}
-.acci>svg{width:44px;height:44px;fill:none;stroke:#e9e6ec;stroke-width:1.4;stroke-linecap:round;padding:10px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-sizing:content-box}
-.acci h4{margin:4px 0 0;font:800 22px/1.15 var(--fd);letter-spacing:-.02em;text-transform:uppercase}
-.acci p{margin:0;color:#b8b3bf;font-size:14px;line-height:1.55}
-.acci .btn{width:100%;justify-content:center}
-.acci .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
-.acch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 0 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:16px}
-.acch small{display:block;color:#8d8894;font-size:12px}.acch b{font-size:16px}
+/* ===== customer account page ===== */
+#accp{display:none}
+html.accv #accp{display:block}
+html.accv[data-tone=glow] .hero,html.accv[data-tone=glow] body>div.sky2>:not(#accp),html.accv[data-tone=glow] #contact{display:none!important}
+#accp{padding:calc(96px + 34px) 0 clamp(56px,7vw,96px)}
+html.has-ann #accp{padding-top:calc(130px + 34px)}
+.acbc{display:flex;gap:10px;align-items:center;color:#8d8894;font-size:13.5px}
+.acbc a{color:#8d8894;text-decoration:none}.acbc a:hover{color:#fff}
+.acbc [aria-current]{color:#e9e6ec}
+.acH{margin:14px 0 clamp(22px,3vw,34px);font:800 clamp(30px,4.6vw,54px)/1.02 var(--fd);letter-spacing:-.03em;text-transform:uppercase}
+.acgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(16px,2vw,24px);align-items:start}
+.accard{border:1px solid rgba(255,255,255,.09);border-radius:20px;background:#131116;padding:clamp(20px,2.6vw,32px)}
+.acct{margin:0;font:800 21px/1.15 var(--fd);letter-spacing:-.02em;text-transform:uppercase}
+.acsub{margin:8px 0 22px;color:#a9a4b0;font-size:14px;line-height:1.5}
+.acf{display:grid;gap:8px;margin-bottom:16px;font-size:13px;font-weight:600;color:#cfcad5}
+.acf input,.acdata input{width:100%;box-sizing:border-box;height:52px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.13);background:#0d0c10;color:#fff;font:500 15.5px inherit;outline:none;transition:border-color .2s}
+.acf input:focus,.acdata input:focus{border-color:rgba(255,255,255,.55)}
+.accode{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.accode input{height:58px;padding:0;text-align:center;font:700 22px var(--fd);caret-color:var(--acc)}
+.accode.bad input{border-color:#ff8f8f;animation:acshk .35s}
+@keyframes acshk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.acgo{display:flex;width:100%;justify-content:center;min-height:56px;margin-top:6px;font-size:15px}
+.acgo[aria-disabled=true]{opacity:.5;pointer-events:none}
+.acmsg{margin:12px 0 0;min-height:1.4em}
+.acmsg a{color:#fff}
+.acben{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.acben li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:#131116;padding:20px}
+.acben i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#f3f1f5}
+.acben svg{width:25px;height:25px;fill:none;stroke:#0b0a0d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.acben b{display:block;margin:3px 0 5px;font-size:16px}
+.acben p{margin:0;color:#a9a4b0;font-size:13.5px;line-height:1.5}
+.acme{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.acav{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:#f3f1f5;color:#0b0a0d;font:800 20px var(--fd)}
+.acme b{display:block;font-size:17px}.acme small{color:#8d8894;font-size:13px}
+.acme .acchb{margin-left:auto}
 .acchb{display:flex;gap:16px}
+.ackart{display:flex;gap:12px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:14px;background:#1a181e;font-size:13.5px;line-height:1.45;color:#d6d2dc}
+.ackart.on{background:rgba(220,166,184,.12);color:#fff}
+.ackart svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.acsec{margin:26px 0 12px;font:800 14px var(--fd);letter-spacing:.02em;text-transform:uppercase;color:#e9e6ec}
+.acw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#1a181e;font-size:14px}
+.acw a{color:#fff;text-decoration:none}.acw small{color:#8d8894}
+.acwl{display:grid;gap:8px}
+.acdata{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acdata label{display:grid;gap:7px;font-size:12.5px;font-weight:600;color:#cfcad5}
+.acdata .note,.acdata .btn{grid-column:1/-1;margin:0}
+.acdata .btn{justify-self:start;min-height:44px}
+@media(max-width:900px){#accp{padding-top:calc(72px + 22px)}html.has-ann #accp{padding-top:calc(106px + 22px)}
+ .acgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.accard{padding:20px 16px;border-radius:18px}.accode{gap:6px}.accode input{height:52px;font-size:20px}
+ .acben li{grid-template-columns:44px 1fr;padding:16px;gap:14px}.acben i{width:44px;height:44px;border-radius:12px}
+ .acdata{grid-template-columns:1fr}.acme{flex-wrap:wrap}.acme .acchb{margin-left:66px}}
+.pvwatch{display:inline-flex;gap:8px;align-items:center;margin-top:12px;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:none;color:#fff;font:600 13px inherit;cursor:pointer}
+.pvwatch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.pvwatch.on{border-color:rgba(220,166,184,.5);color:var(--acc)}
 .acol{display:grid;gap:14px}
 .acload{height:150px;border-radius:14px;background:linear-gradient(90deg,#151319,#1c1a21,#151319);background-size:200% 100%;animation:acsh 1.2s linear infinite}
 @keyframes acsh{to{background-position:-200% 0}}
@@ -1636,7 +1679,7 @@ html[data-tone=glow] body>#accD{background:#0f0e12!important;z-index:81}
  .tabbar b{position:absolute;top:1px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#fff;color:#0b0a0d;font:700 10px/17px inherit;text-align:center;display:none}
  .tabbar b.on{display:block}
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#accD.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(.modal.on) .tabbar,body:has(#admM.on) .tabbar,body:has(.intro.x3:not(.gone)) .tabbar{transform:translateY(110%)}
+ html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(.modal.on) .tabbar,body:has(#admM.on) .tabbar,body:has(.intro.x3:not(.gone)) .tabbar{transform:translateY(110%)}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  .hd #srBtn,.hd #favBtn{display:none}
 }
@@ -1736,6 +1779,16 @@ word(1580,'тут',PK,52,50,false,260,true);
   <div class="ctiles" id="ctHome"></div></div>
 </section>
 
+<section class="accp" id="accp" aria-labelledby="accH" hidden>
+  <div class="wrap">
+    <nav class="acbc" aria-label="Ви тут"><a href="#top" id="accHome">Головна</a><span aria-hidden="true">/</span><span aria-current="page">Акаунт</span></nav>
+    <h2 class="acH" id="accH">Особистий кабінет</h2>
+    <div class="acgrid">
+      <div class="accard" id="accB" aria-live="polite"></div>
+      <ul class="acben" aria-label="Що дає кабінет"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/></svg></i><div><b>Картка клієнта −5%</b><p>Фізичну картку покладемо в першу посилку. З нею −5% на всі наступні замовлення.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h11v9H3zM14 10.5h4l3 3v3h-7"/><circle cx="7" cy="17.6" r="1.7"/><circle cx="17" cy="17.6" r="1.7"/></svg></i><div><b>Трекінг посилки</b><p>Статус замовлення й номер ТТН Нової Пошти з’являються тут одразу після відправки.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></i><div><b>Оформлення в 1 клік</b><p>Ім’я, телефон і відділення збережуться — наступного разу лише підтвердиш.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><div><b>Обране та сповіщення</b><p>Розмір розібрали? Натисни «Повідомити» — напишемо в Telegram, щойно він повернеться.</p></div></li></ul>
+    </div>
+  </div>
+</section>
 <section class="sec shut" id="drop">
   <div class="wrap">
     <div class="shead">
@@ -1862,7 +1915,7 @@ word(1580,'тут',PK,52,50,false,260,true);
       <h1 class="disp pvn" id="pvN"></h1>
       <div class="pvpr" id="pvPr"></div>
       <div class="pvsz-h"><span>Розмір</span><button class="lnk" type="button" data-size>Розмірна сітка</button></div>
-      <div class="pvsz" id="pvSz" role="radiogroup" aria-label="Розмір"></div><p class="pvlast" id="pvLast" hidden></p>
+      <div class="pvsz" id="pvSz" role="radiogroup" aria-label="Розмір"></div><p class="pvlast" id="pvLast" hidden></p><button class="pvwatch" id="pvWatch" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span></span></button>
       <button class="btn d pvadd" id="pvAdd" type="button">У кошик</button><p class="pvsold" id="pvSold" hidden>Усі розміри розібрали. Напиши менеджеру — можливо, привеземо ще.</p>
       <div class="pvm" id="pvM" hidden></div>
       <p class="pvd" id="pvD"></p>
@@ -1881,10 +1934,6 @@ word(1580,'тут',PK,52,50,false,260,true);
 </div>
 <div class="ov" id="ov"></div>
 <nav class="tabbar" id="tabbar" aria-label="Швидка навігація"><button type="button" data-tb="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>Головна</span></button><button type="button" data-tb="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span>Каталог</span></button><button type="button" data-tb="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Пошук</span></button><button type="button" data-tb="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span>Обране</span><b id="tbFav" aria-label="в обраному"></b></button><button type="button" data-tb="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Кошик</span><b id="tbCart" aria-label="у кошику"></b></button></nav>
-<aside class="drawer sky2 accd" id="accD" aria-label="Мій кабінет">
-  <div class="dh"><h3>Мій кабінет</h3><button class="ib" id="accX" aria-label="Закрити кабінет"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="accb" id="accB" aria-live="polite"></div>
-</aside>
 <aside class="drawer sky2" id="drawer" aria-label="Кошик">
   <div class="dh"><h3 id="dT">Кошик</h3><button class="ib" id="dclose" aria-label="Закрити кошик"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dv" id="dvCart">
@@ -2176,7 +2225,7 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t
 /* home page: when scrolling stops near the start of a block, glide to it (like the rails settle on an item) */
 (function(){const IDS=['top','best','newin','seen','rev'];let y0=scrollY,tm=0,auto=false,busy=0;
  const off=()=>(innerWidth<=900?72:96)+(document.documentElement.classList.contains('has-ann')?34:0);
- const blocked=()=>reduce||document.documentElement.dataset.tone!=='glow'||document.documentElement.classList.contains('catv')||document.documentElement.classList.contains('fs-open')||document.querySelector('.pvw.on,.drawer.on,.mnav.on,#admM.on,.srch.on,.modal.on');
+ const blocked=()=>reduce||document.documentElement.dataset.tone!=='glow'||document.documentElement.classList.contains('catv')||document.documentElement.classList.contains('accv')||document.documentElement.classList.contains('fs-open')||document.querySelector('.pvw.on,.drawer.on,.mnav.on,#admM.on,.srch.on,.modal.on');
  function settle(){if(auto){auto=false;y0=scrollY;return}if(blocked()||Date.now()-(window.__navT||0)<2500){y0=scrollY;return}
   const y=scrollY,dir=Math.sign(y-y0),lim=innerHeight*.32,o=off();let best=null,bd=1e9;
   IDS.forEach(id=>{const e=document.getElementById(id);if(!e||e.hidden||!e.offsetParent)return;const t=Math.max(0,Math.round(e.getBoundingClientRect().top+y-o)),d=t-y;
@@ -2250,7 +2299,7 @@ function renderHeroPicks(){const box=$('#sphP'),sph=$('#sph');if(!box||!sph)retu
  box.querySelectorAll('img').forEach(im=>{const f=()=>{try{const b=photoBox(im);im.classList.toggle('dkbg',!!(b&&b.dk))}catch(_){}};if(im.complete)f();else im.addEventListener('load',f,{once:true})})}
 /* the full catalogue: in «Вечір» it is its own page (header, filters, grid, footer); elsewhere it opens in place */
 const isGlowT=()=>document.documentElement.dataset.tone==='glow',catvOn=()=>document.documentElement.classList.contains('catv');
-function openCatalog(){const d=$('#drop');if(d&&d.classList.contains('shut')){d.classList.remove('shut');watch(d)}
+function openCatalog(){if(window.MAcc)MAcc.open(false);const d=$('#drop');if(d&&d.classList.contains('shut')){d.classList.remove('shut');watch(d)}
  if(isGlowT()&&!catvOn()){document.documentElement.classList.add('catv');pageIn($('#drop'));gridSig='';requestAnimationFrame(()=>animIn([...document.querySelectorAll('#grid .card:not(.hide)')].slice(0,16)));if(location.hash!=='#drop')history.pushState(null,'','#drop');scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}))}}
 function closeCatv(){if(!catvOn())return;document.documentElement.classList.remove('catv');pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}
 function goCatalog(){openCatalog();requestAnimationFrame(()=>{if(catvOn())scrollTo({top:0,behavior:'instant'});else scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})})}
@@ -2536,7 +2585,9 @@ function openProduct(id,push=true,src=null){const p=getP(id);if(!p)return;markSe
 }
 function renderSizes(){const p=pvCur;if(pvSize&&isSold(p,pvSize))pvSize=null;
  $('#pvSz').innerHTML=p.s.length?p.s.map(s=>{const x=isSold(p,s);return `<button type="button" role="radio" aria-checked="${s===pvSize}" class="${s===pvSize?'on':''}${x?' x':''}" data-ps="${esc(s)}"${x?' aria-disabled="true" title="Продано"':''}>${esc(s)}</button>`}).join(''):'<span class="note">Один розмір</span>';
- const all=soldAll(p),b=$('#pvAdd');b.disabled=all;b.textContent=all?'Продано':'У кошик';$('#pvSold').hidden=!all;const ls=lastSize(p);$('#pvLast').hidden=!ls||all;$('#pvLast').textContent=ls?`Лишився тільки розмір ${ls}`:''}
+ const all=soldAll(p),b=$('#pvAdd');b.disabled=all;b.textContent=all?'Продано':'У кошик';$('#pvSold').hidden=!all;const ls=lastSize(p);$('#pvLast').hidden=!ls||all;$('#pvLast').textContent=ls?`Лишився тільки розмір ${ls}`:'';
+ const ws=all?'*':(pvWant.startsWith(p.id+'|')&&isSold(p,pvWant.slice(p.id.length+1))?pvWant.slice(p.id.length+1):''),W=$('#pvWatch');W.hidden=!ws;
+ if(ws){const on=!!(window.MAcc&&MAcc.watching(p.id,ws));W.dataset.s=ws;W.classList.toggle('on',on);W.querySelector('span').textContent=on?'Чекаєш — напишемо в Telegram':ws==='*'?'Повідомити, коли з’явиться':`Повідомити, коли з’явиться ${ws}`}}
 function closeProduct(fromHash){if(!pvCur)return;setTimeout(renderSeen,450);pvCur=null;document.title=baseTitle;setLd(null);pvw.classList.remove('on');document.documentElement.classList.remove('pv-open');killFly();
  setTimeout(()=>{if(!pvCur)pvw.hidden=true},500);
  if(fromHash){pvPushed=false;return}
@@ -2552,7 +2603,9 @@ $('#pvShare').addEventListener('click',async()=>{const p=pvCur;if(!p)return;
  const data={title:`${p.n} — Mason Club`,text:`${p.n} — ${fmt(p.p)}`,url};
  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);toast('Посилання на товар скопійовано')}catch(_){prompt('Скопіюй посилання:',url)}});
-$('#pvSz').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;if(isSold(pvCur,b.dataset.ps)){toast(`Розмір ${b.dataset.ps} вже продано`);return}pvSize=b.dataset.ps;renderSizes()});
+$('#pvSz').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;if(isSold(pvCur,b.dataset.ps)){pvWant=pvCur.id+'|'+b.dataset.ps;renderSizes();toast(`Розмір ${b.dataset.ps} вже продано — можемо повідомити, коли з’явиться`);return}pvWant='';pvSize=b.dataset.ps;renderSizes()});
+var pvWant='';
+$('#pvWatch').addEventListener('click',()=>{const p=pvCur,s=$('#pvWatch').dataset.s;if(p&&s&&window.MAcc)MAcc.watch(p,s)});
 $('#pvAdd').onclick=()=>{const p=pvCur;if(!p||soldAll(p))return;
  const free=p.s.filter(s=>!isSold(p,s));
  if(!pvSize&&free.length>1){const z=$('#pvSz');z.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});z.classList.remove('shake');void z.offsetWidth;z.classList.add('shake');toast('Обери розмір');return}
@@ -2677,6 +2730,8 @@ pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())retur
   const firstBlob=photos[0]&&photos[0].blob||null,wantPost=onGH&&$('#fPost').checked;
   msg('Зберігаю…');const pid=await S.saveProduct(editId,data,add,prev?(prev.imgs||[]).filter(x=>!imgs.includes(x)):[]);
   const was=editId;resetForm(true);msg(done(was?'Збережено.':'Товар додано.'));
+  const back=prev?((prev.so||[]).filter(s=>!data.so.includes(s)&&data.s.includes(s))):[];
+  if(back.length&&onGH&&ghTok&&orderUrl)fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({notify:{id:pid||was,sizes:back,n:data.n}})}).then(r=>r.json()).then(d=>{if(d.ok&&d.sent)toast(`Написали ${d.sent} покупц${d.sent===1?'ю':'ям'}, що чекали ${back.join(', ')}`)}).catch(()=>{});
   if(wantPost){msg('Публікую в канал…');try{await postToChannel(data,pid,firstBlob);msg(done((was?'Збережено':'Товар додано')+' і опубліковано в каналі.'))}catch(err){msg((was?'Збережено. ':'Товар додано. ')+errText(err))}}
  }catch(err){msg(errText(err))}finally{busy=false;$('#fSave').disabled=false}
 });
@@ -2798,31 +2853,76 @@ function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без н
 
 renderShop();render();checkHash();
 
-/* ===== customer account: sign in through the shop's Telegram bot, then see own orders, status and TTN ===== */
-(()=>{const D=$('#accD'),B=$('#accB');if(!D||!B)return;
+/* ===== customer account page: sign in with a code from the shop's Telegram bot; orders, TTN, size alerts, saved checkout data ===== */
+(()=>{const PG=$('#accp'),B=$('#accB');if(!PG||!B)return;const H=document.documentElement;
  let acc=null;try{acc=JSON.parse(localStorage.getItem('mason_acc')||'null')}catch(_){}
- let code='',link='',timer=0,until=0,busyA=false;
+ let code='',link='',timer=0,until=0,busyA=false,sent=false,wait=0,watches=[];
  const save=v=>{acc=v;try{v?localStorage.setItem('mason_acc',JSON.stringify(v)):localStorage.removeItem('mason_acc')}catch(_){}};
+ const buyer=()=>{try{return JSON.parse(localStorage.getItem('mason_buyer')||'{}')||{}}catch(_){return {}}};
+ const setBuyer=o=>{try{localStorage.setItem('mason_buyer',JSON.stringify(Object.assign(buyer(),o)))}catch(_){}};
  const api=async b=>{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acc:b})});const d=await r.json().catch(()=>({}));d.status=r.status;return d};
  const stop=()=>{clearTimeout(timer);timer=0};
- const open=o=>{D.classList.toggle('on',o);$('#ov').classList.toggle('on',o||$('#drawer').classList.contains('on'));if(o){if(acc&&acc.t)orders();else login();setTimeout(()=>$('#accX').focus(),80)}else stop()};
- window.openAcc=open;
- const intro=`<div class="acci">${'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20c.9-3.8 3.8-6 7.4-6s6.5 2.2 7.4 6"/></svg>'}<h4>Твої замовлення в одному місці</h4><p>Статус, номер ТТН і де зараз посилка. Вхід — через наш бот у Telegram, за тим ніком, який ти вказуєш у замовленні. Без паролів.</p>`;
- async function login(){stop();
-  if(!orderUrl){B.innerHTML=intro+`<p class="note">Кабінет запрацює, щойно підключать обробник замовлень. Поки що статус підкаже менеджер у Telegram.</p></div>`;return}
-  B.innerHTML=intro+`<a class="btn d" id="accGo" href="#" target="_blank" rel="noopener" aria-disabled="true">Увійти через Telegram</a><p class="note" id="accMsg">Готую посилання…</p></div>`;
-  const go=$('#accGo'),m=$('#accMsg');
-  try{const d=await api({do:'start'});
+ const on=()=>H.classList.contains('accv');
+ function open(o){
+  if(o){if(typeof closeCatv==='function')closeCatv();const was=on();H.classList.add('accv');PG.hidden=false;
+   if(location.hash!=='#acc')history.pushState(null,'','#acc');scrollTo({top:0,behavior:'instant'});
+   if(!was){pageIn(PG);render()}}
+  else{if(!on())return;H.classList.remove('accv');PG.hidden=true;stop();pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}}
+ const render=()=>{if(acc&&acc.t)orders();else login()};
+ /* ---- signed out: name, phone, 6 boxes for the code ---- */
+ function login(){stop();sent=false;code='';
+  if(!orderUrl){if(wait++<10){B.innerHTML='<div class="acload"></div>';timer=setTimeout(login,500);return}
+   B.innerHTML='<h3 class="acct">Вхід або реєстрація</h3><p class="acsub">Кабінет запрацює, щойно підключать обробник замовлень. Поки що статус підкаже менеджер у Telegram.</p>';return}
+  const b=buyer();
+  B.innerHTML=`<h3 class="acct">Вхід або реєстрація</h3><p class="acsub">Без паролів і SMS: код прийде від нашого бота в Telegram. Входь з тим ніком, який вказуєш у замовленнях.</p>
+  <label class="acf">Ім’я та прізвище<input id="acN" autocomplete="name" maxlength="80" placeholder="Наприклад, Іван Петренко" value="${esc(b.coN||'')}"></label>
+  <label class="acf">Телефон<input id="acP" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+380 67 123 45 67" value="${esc(b.coP||'')}"></label>
+  <div class="acf"><span id="acCL">Код з Telegram</span><div class="accode" id="acCode" role="group" aria-labelledby="acCL">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Цифра ${i+1}"${i?'':' autocomplete="one-time-code"'}>`).join('')}</div></div>
+  <a class="btn d acgo" id="accGo" href="#" target="_blank" rel="noopener" aria-disabled="true">Отримати код у Telegram</a>
+  <p class="note acmsg" id="accMsg">Готую вхід…</p>`;
+  start()}
+ async function start(){const go=$('#accGo'),m=$('#accMsg');
+  try{const d=await api({do:'start'});if(!go.isConnected)return;
    if(!d.ok){m.textContent=d.error==='not_configured'?'Кабінет ще налаштовується. Поки що статус замовлення підкаже менеджер у Telegram.':'Не вдалося підготувати вхід. Спробуй трохи згодом.';return}
-   code=d.code;link=d.link;go.href=link;go.removeAttribute('aria-disabled');m.textContent='Відкриється бот Mason Club — натисни в ньому «Start».';
-   go.onclick=()=>{until=Date.now()+15*60*1000;m.textContent='Чекаю підтвердження з Telegram… Якщо бот відповідає не одразу, це може зайняти до хвилини.';stop();timer=setTimeout(poll,2500)}}
-  catch(_){m.textContent='Немає зв’язку. Перевір інтернет і відкрий кабінет ще раз.'}}
- async function poll(){if(!D.classList.contains('on')||!code)return;
+   code=d.code;link=d.link;go.href=link;go.removeAttribute('aria-disabled');m.textContent='Відкриється бот Mason Club — натисни в ньому «Start», і він надішле код.'}
+  catch(_){m.textContent='Немає зв’язку. Перевір інтернет і онови сторінку.'}}
+ const boxes=()=>[...B.querySelectorAll('#acCode input')];
+ const pinVal=()=>boxes().map(i=>i.value).join('');
+ function sentState(){const go=$('#accGo'),m=$('#accMsg');if(!go)return;sent=true;until=Date.now()+15*60*1000;
+  go.textContent='Увійти';m.innerHTML=`Введи 6 цифр з повідомлення бота. Не прийшло? <a href="${esc(link)}" target="_blank" rel="noopener">Відкрити бота ще раз</a>`;
+  stop();timer=setTimeout(poll,2500);setTimeout(()=>{const f=boxes()[0];if(f&&!pinVal())f.focus({preventScroll:true})},400)}
+ async function submitPin(){const pin=pinVal(),m=$('#accMsg'),C=$('#acCode');
+  if(!/^\d{6}$/.test(pin)){m.textContent='Введи всі 6 цифр коду з Telegram.';const f=boxes().find(i=>!i.value);if(f)f.focus();return}
+  if(busyA)return;busyA=true;$('#accGo').setAttribute('aria-disabled','true');
+  try{const d=await api({do:'pin',code,pin});
+   if(d.ok&&d.token){busyA=false;done(d);return}
+   if(d.error==='pin'){C.classList.remove('bad');void C.offsetWidth;C.classList.add('bad');boxes().forEach(i=>i.value='');boxes()[0].focus();m.textContent='Код не підходить. Перевір повідомлення від бота.'}
+   else if(d.wait)m.innerHTML=`Спершу відкрий бота й натисни «Start» — він надішле код. <a href="${esc(link)}" target="_blank" rel="noopener">Відкрити бота</a>`;
+   else if(d.error==='expired'){busyA=false;toast('Код застарів — отримай новий');login();return}
+   else m.textContent='Не вдалося увійти. Спробуй ще раз.'}
+  catch(_){m.textContent='Немає зв’язку. Перевір інтернет.'}
+  busyA=false;const g=$('#accGo');if(g)g.removeAttribute('aria-disabled')}
+ async function poll(){if(!on()||!code||acc)return;
   try{const d=await api({do:'poll',code});
-   if(d.ok&&d.token){save({t:d.token,nick:d.nick});toast('Ти в кабінеті як @'+d.nick);orders();return}
+   if(d.ok&&d.token){done(d);return}
    if(d.error==='expired'){login();return}}catch(_){}
-  if(Date.now()<until)timer=setTimeout(poll,2500);else{const m=$('#accMsg');if(m)m.textContent='Не дочекались підтвердження. Натисни «Увійти через Telegram» ще раз.'}}
- addEventListener('focus',()=>{if(timer&&D.classList.contains('on')){stop();poll()}});
+  if(Date.now()<until)timer=setTimeout(poll,2500)}
+ function done(d){stop();const n=($('#acN')||{}).value,p=($('#acP')||{}).value;
+  save({t:d.token,nick:d.nick});
+  setBuyer(Object.assign({coT:'@'+d.nick},n&&n.trim()?{coN:n.trim()}:{},p&&p.trim()?{coP:p.trim()}:{}));
+  toast('Ти в кабінеті як @'+d.nick);orders(true)}
+ addEventListener('focus',()=>{if(timer&&on()&&!acc){stop();poll()}});
+ B.addEventListener('input',e=>{const i=e.target.closest('#acCode input');if(!i)return;const L=boxes(),k=L.indexOf(i);
+  const v=i.value.replace(/\D/g,'');
+  if(v.length>1){v.slice(0,6-k).split('').forEach((c,j)=>{L[k+j].value=c});const nx=L[Math.min(5,k+v.length)];nx.focus()}
+  else{i.value=v;if(v&&k<5)L[k+1].focus()}
+  $('#acCode').classList.remove('bad');if(/^\d{6}$/.test(pinVal())){if(!sent&&code)sentState();submitPin()}});
+ B.addEventListener('keydown',e=>{const i=e.target.closest('#acCode input');if(!i)return;const L=boxes(),k=L.indexOf(i);
+  if(e.key==='Backspace'&&!i.value&&k>0){L[k-1].value='';L[k-1].focus();e.preventDefault()}
+  else if(e.key==='ArrowLeft'&&k>0)L[k-1].focus();else if(e.key==='ArrowRight'&&k<5)L[k+1].focus();else if(e.key==='Enter')submitPin()});
+ B.addEventListener('paste',e=>{const i=e.target.closest('#acCode input');if(!i)return;const v=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!v)return;e.preventDefault();
+  boxes().forEach((x,j)=>x.value=v[j]||'');boxes()[Math.min(5,v.length)].focus();if(v.length===6){if(!sent&&code)sentState();submitPin()}});
+ /* ---- signed in ---- */
  const ST={new:'Нове',ok:'Підтверджено',sent:'Відправлено',no:'Скасовано'};
  const ttnFmt=s=>String(s).replace(/(\d{4})(?=\d)/g,'$1 ');
  const date=ts=>{try{return new Date(ts).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}catch(_){return ''}};
@@ -2834,27 +2934,64 @@ renderShop();render();checkHash();
   ${o.ttn?`<div class="acttn"><div class="acttx"><small>ТТН Нової Пошти</small><b>${ttnFmt(o.ttn)}</b>${tr&&tr.status?`<p>${esc(tr.status)}${tr.date&&!/отрима|видан/i.test(tr.status)?` · очікується ${esc(tr.date.split(' ')[0])}`:''}</p>`:''}</div><div class="acbtns"><button class="btn o" type="button" data-copy="${esc(o.ttn)}">Скопіювати</button><a class="btn d" href="https://novaposhta.ua/tracking/?cargo_number=${encodeURIComponent(o.ttn)}" target="_blank" rel="noopener">Відстежити</a></div></div>`
    :st==='no'?'':`<p class="acwait">Номер ТТН з’явиться тут, щойно посилку відправлять.</p>`}
  </article>`}
- async function orders(){stop();if(busyA)return;busyA=true;
-  B.innerHTML=`<div class="acch"><div><small>Ти увійшов як</small><b>@${esc(acc.nick)}</b></div><div class="acchb"><button class="lnk" id="accRe" type="button">Оновити</button><button class="lnk" id="accOut" type="button">Вийти</button></div></div><div class="acol" id="accL"><div class="acload"></div><div class="acload"></div></div>`;
+ const KART='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/></svg>';
+ function wlist(){const W=$('#accW');if(!W)return;
+  W.innerHTML=watches.length?`<div class="acwl">${watches.map(w=>{const p=getP(w.id);return `<div class="acw"><span>${p?`<a href="#p-${esc(w.id)}">${esc(p.n)}</a>`:esc(w.n||'Річ')} <small>${w.s==='*'?'будь-який розмір':'розмір '+esc(w.s)}</small></span><button class="lnk" type="button" data-unw="${esc(w.id)}" data-s="${esc(w.s)}">Прибрати</button></div>`}).join('')}</div>`
+   :'<p class="note">Тут будуть розміри, яких ти чекаєш. Натисни на проданий розмір у товарі — і «Повідомити, коли з’явиться».</p>'}
+ async function orders(fresh){stop();if(busyA)return;busyA=true;const b=buyer(),nm=b.coN||'';
+  B.innerHTML=`<div class="acme"><span class="acav" aria-hidden="true">${esc((nm||acc.nick).trim().charAt(0).toUpperCase())}</span><div><b>${esc(nm||'@'+acc.nick)}</b><small>${nm?'@'+esc(acc.nick):'Telegram'}</small></div><div class="acchb"><button class="lnk" id="accRe" type="button">Оновити</button><button class="lnk" id="accOut" type="button">Вийти</button></div></div>
+  <div class="ackart" id="accK">${KART}<span>Картку клієнта −5% покладемо в першу посилку.</span></div>
+  <h4 class="acsec">Мої замовлення</h4><div class="acol" id="accL"><div class="acload"></div></div>
+  <h4 class="acsec">Чекаю розмір</h4><div id="accW"></div>
+  <h4 class="acsec">Дані для швидкого оформлення</h4>
+  <form class="acdata" id="accF" novalidate><label>Ім’я та прізвище<input id="adN" autocomplete="name" maxlength="80" value="${esc(nm)}" placeholder="Іван Петренко"></label><label>Телефон<input id="adP" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(b.coP||'')}" placeholder="+380 67 123 45 67"></label>
+  <p class="note">${b.coC?`Нова Пошта: ${esc(b.coC)}${b.coB?', '+esc(b.coB):''}. Змінити місто можна під час оформлення.`:'Місто й відділення збережуться після першого замовлення.'}</p><button class="btn o" type="submit">Зберегти</button></form>`;
+  wlist();
   try{const d=await api({do:'orders',token:acc.t});
    if(d.status===401||d.error==='auth'){save(null);busyA=false;login();return}
    const L=$('#accL');if(!L)return;
-   L.innerHTML=d.ok?(d.orders.length?d.orders.map(card).join(''):`<div class="acempty"><p>Замовлень на @${esc(acc.nick)} поки немає.</p><p class="note">Якщо замовляв з іншим ніком у Telegram — напиши нам, допоможемо знайти.</p><button class="btn d" type="button" id="accShop">До каталогу</button></div>`)
-    :`<p class="note">Не вдалося завантажити замовлення. Спробуй «Оновити».</p>`}
+   if(d.ok){watches=Array.isArray(d.watches)?d.watches:[];wlist();if(pvCur)renderSizes();
+    if(d.card){const K=$('#accK');K.classList.add('on');K.querySelector('span').textContent='Картка клієнта активна: −5% на це й наступні замовлення. Менеджер врахує знижку сам.'}}
+   L.innerHTML=d.ok?(d.orders.length?d.orders.map(card).join(''):`<div class="acempty"><p>Замовлень на @${esc(acc.nick)} поки немає.</p><p class="note">Замовляв з іншим ніком у Telegram? Напиши нам — допоможемо знайти.</p><button class="btn d" type="button" id="accShop">До каталогу</button></div>`)
+    :`<p class="note">Не вдалося завантажити замовлення. Спробуй «Оновити».</p>`;
+   if(fresh)pending()}
   catch(_){const L=$('#accL');if(L)L.innerHTML='<p class="note">Немає зв’язку. Перевір інтернет і натисни «Оновити».</p>'}
   finally{busyA=false}}
+ B.addEventListener('submit',e=>{if(e.target.id!=='accF')return;e.preventDefault();setBuyer({coN:$('#adN').value.trim(),coP:$('#adP').value.trim(),coT:'@'+acc.nick});toast('Збережено — підставимо в наступне замовлення');orders()});
  B.addEventListener('click',async e=>{
+  const go=e.target.closest('#accGo');if(go){if(sent){e.preventDefault();submitPin()}else if(code)sentState();else e.preventDefault();return}
   if(e.target.closest('#accRe')){orders();return}
   if(e.target.closest('#accShop')){open(false);showGrp('Все');return}
-  if(e.target.closest('#accOut')){const tk=acc&&acc.t;save(null);login();toast('Ти вийшов з кабінету');if(tk&&orderUrl)api({do:'logout',token:tk}).catch(()=>{});return}
+  if(e.target.closest('#accOut')){const tk=acc&&acc.t;save(null);watches=[];login();toast('Ти вийшов з кабінету');if(tk&&orderUrl)api({do:'logout',token:tk}).catch(()=>{});return}
+  const u=e.target.closest('[data-unw]');if(u){u.disabled=true;try{const d=await api({do:'unwatch',token:acc.t,id:u.dataset.unw,s:u.dataset.s});if(d.ok){watches=d.watches||[];wlist();toast('Прибрали')}}catch(_){toast('Немає зв’язку')}u.disabled=false;return}
   const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);toast('ТТН скопійовано')}catch(_){toast('ТТН: '+c.dataset.copy)}}});
- $('#accBtn').onclick=()=>open(true);$('#accX').onclick=()=>open(false);
- $('#ov').addEventListener('click',()=>{if(D.classList.contains('on'))open(false)});
- $('#mAcc').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const mc=$('#mclose');if(mc)mc.click();open(true)},true);
+ /* ---- size alerts from the product view ---- */
+ const PW='mason_pw';
+ async function watch(p,s){if(!orderUrl){toast('Сповіщення ще не підключені');return}
+  if(!acc||!acc.t){try{sessionStorage.setItem(PW,JSON.stringify({id:p.id,s,n:p.n}))}catch(_){}toast('Увійди через Telegram — і ми напишемо, щойно розмір з’явиться');
+   if(pvCur)closeProduct();setTimeout(()=>open(true),320);return}
+  const had=watches.some(w=>w.id===p.id&&w.s===s);
+  try{const d=await api({do:had?'unwatch':'watch',token:acc.t,id:p.id,s,n:p.n});
+   if(d.status===401||d.error==='auth'){save(null);return watch(p,s)}
+   if(d.ok){watches=d.watches||[];toast(had?'Більше не стежимо за цим розміром':s==='*'?'Напишемо в Telegram, щойно річ з’явиться':`Напишемо в Telegram, щойно ${s} з’явиться`)}
+   else toast(d.error==='too_many'?'Забагато сповіщень — прибери кілька в кабінеті':'Не вдалося. Спробуй ще раз')}
+  catch(_){toast('Немає зв’язку')}
+  if(pvCur)renderSizes();wlist()}
+ function pending(){let w=null;try{w=JSON.parse(sessionStorage.getItem(PW)||'null');sessionStorage.removeItem(PW)}catch(_){}
+  if(w&&w.id){const p=getP(w.id)||{id:w.id,n:w.n};if(!watches.some(x=>x.id===w.id&&x.s===w.s))watch(p,w.s)}}
+ window.MAcc={open,watch,watching:(id,s)=>watches.some(w=>w.id===id&&w.s===s)};
+ /* ---- entry points ---- */
+ $('#accBtn').onclick=()=>open(true);
  $('#cdAcc').onclick=()=>{openCart(false);open(true)};
- addEventListener('keydown',e=>{if(e.key==='Escape'&&D.classList.contains('on')){e.stopPropagation();open(false)}},true);
- if(location.hash==='#acc'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>open(true),300)}
-})();
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
+  if(a.id==='accHome'){e.preventDefault();document.querySelector('.hd .hb').click();return}
+  if(h==='#acc'){e.preventDefault();e.stopPropagation();const mc=$('#mclose');if(mc&&$('#mnav')&&$('#mnav').classList.contains('on'))mc.click();open(true);return}
+  if(h!=='#'&&!h.startsWith('#p-'))open(false)},true);
+ const sync=()=>{if(location.hash==='#acc')open(true);else if(!location.hash.startsWith('#p-'))open(false)};
+ addEventListener('hashchange',sync);addEventListener('popstate',sync);
+ if(acc&&acc.t){/* warm the watch list so product pages know what is already awaited */setTimeout(()=>{if(orderUrl&&!on())api({do:'orders',token:acc.t}).then(d=>{if(d.ok)watches=d.watches||[]}).catch(()=>{})},2500)}
+ if(location.hash==='#acc')open(true);
+})();;
 
 /* category tiles: the newest photo of each category, its name and how many models are in stock */
 function ctTile(c,ps,cat){const ph=ps.find(x=>okImg(x.img)),n=ps.filter(p=>!soldAll(p)).length,ic=GICON[c];
@@ -2885,7 +3022,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qa]');if(!
  add(b.dataset.qa,b.dataset.s);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),900)},true);
 /* phone tab bar */
 (()=>{const bar=$('#tabbar');if(!bar)return;
- const act=()=>{const cv=document.documentElement.classList.contains('catv');bar.querySelectorAll('[data-tb]').forEach(b=>b.classList.toggle('on',b.dataset.tb===(cv?'cat':'home')))};
+ const act=()=>{const H=document.documentElement,cv=H.classList.contains('catv'),av=H.classList.contains('accv');bar.querySelectorAll('[data-tb]').forEach(b=>b.classList.toggle('on',!av&&b.dataset.tb===(cv?'cat':'home')))};
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(!b)return;const k=b.dataset.tb;
   if(k==='home')document.querySelector('.hd .hb').click();
   else if(k==='cat'){if(pvCur)closeProduct();goCatalog()}
@@ -3000,7 +3137,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  if(useSmooth&&!isLite()){cur=scrollY;target=Math.max(0,Math.min(maxS,y));smoothing=true;wake()}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
 /* the header logo always brings you back to the very top of the home page: closes the product and the catalogue page first */
 document.querySelectorAll('.hd .hb').forEach(hb=>hb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
- if(pvCur)closeProduct();closeCatv();
+ if(pvCur)closeProduct();closeCatv();if(window.MAcc)MAcc.open(false);
  if(location.hash&&!location.hash.startsWith('#p-'))history.pushState(null,'',location.pathname+location.search);
  requestAnimationFrame(()=>{if(useSmooth&&!isLite()){cur=scrollY;target=0;smoothing=true;wake()}else scrollTo({top:0,behavior:reduce?'auto':'smooth'})})}));
 const ovEl=$('#ov'),veiled=()=>!!pvCur||srOpen()||ovEl.classList.contains('on')||sm.classList.contains('on');

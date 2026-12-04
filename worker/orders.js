@@ -8,7 +8,8 @@
  *  - веде журнал замовлень (для таблиці в адмінці), якщо підключене сховище KV;
  *  - публікує новий товар у канал за командою з адмінки;
  *  - підказує міста й відділення Нової Пошти, якщо браузер покупця не дістає до неї напряму;
- *  - кабінет покупця: вхід через цього ж бота в Telegram, список своїх замовлень зі статусом і ТТН (потрібне сховище KV).
+ *  - кабінет покупця: вхід через цього ж бота в Telegram (код або автопідтвердження), свої замовлення зі статусом і ТТН,
+ *    сповіщення в Telegram, коли проданий розмір знову з'явиться; позначка «картка клієнта −5%» на повторних замовленнях (потрібне сховище KV).
  *
  * Налаштування (Settings → Variables and Secrets / Bindings):
  *   BOT_TOKEN         Secret   ключ бота від @BotFather (обов'язково)
@@ -112,6 +113,7 @@ async function route(request, env, ctx, origin, allowed) {
         return await novaPoshta(o.np, env);
       }
       if (o.post) return await channelPost(o.post, request, env, ctx, ip);
+      if (o.notify) return await notifyBack(o.notify, request, env);
       if (o.acc) {
         if (!allowed) return json({ ok: false, error: 'origin' }, 403);
         if (tooMany(`acc:${ip}`, 90, 10 * 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
@@ -379,6 +381,7 @@ async function newOrder(o, request, env, ctx) {
   });
 
   const nick = /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tgNick) ? tgNick.replace(/^@/, '') : '';
+  const before = test ? 0 : await sentBefore(nick, env).catch(() => 0);
   const text = [
     test ? '<b>Тестове замовлення</b> — так виглядатимуть справжні.' : `<b>Нове замовлення ${esc(id)}</b>`,
     '',
@@ -393,6 +396,7 @@ async function newOrder(o, request, env, ctx) {
     ...(lines.length ? lines : ['—']),
     '',
     `<b>Разом:</b> ${money(total)} (за цінами сайту)`,
+    ...(before ? [`💳 <b>Картка клієнта −5%:</b> уже ${before} відправлен${before === 1 ? 'ня' : before < 5 ? 'ня' : 'ь'} цьому покупцю — постав знижку: ${money(Math.round(total * 0.95))}`] : []),
     'Передплата 100 ₴, решта при отриманні.',
   ].join('\n').slice(0, 4000);
 
@@ -495,8 +499,9 @@ async function botStart(msg, env) {
     await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: 'У твоєму Telegram немає імені користувача (@нік). Замовлення прив\'язуються саме до ніка, тож додай його: Налаштування → Ім\'я користувача. Потім відкрий кабінет на сайті ще раз.', reply_markup: site });
     return;
   }
-  await env.ORDERS.put(key, JSON.stringify({ st: 'ok', nick, uid: msg.from.id }), { expirationTtl: LOGIN_TTL });
-  await tg(env, 'sendMessage', { chat_id: msg.chat.id, text: `✅ Вхід підтверджено як @${nick}. Повертайся на сайт — кабінет уже відкривається.`, reply_markup: site });
+  const pin = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+  await env.ORDERS.put(key, JSON.stringify({ st: 'ok', nick, uid: msg.from.id, pin, tries: 0 }), { expirationTtl: LOGIN_TTL });
+  await tg(env, 'sendMessage', { chat_id: msg.chat.id, parse_mode: 'HTML', text: `Код для входу в кабінет: <b>${pin}</b>\n\nВведи його на сайті. Якщо сайт відкритий на цьому ж телефоні — просто повернись туди, вхід підтвердиться сам.\n\nТи входиш як @${nick}.`, reply_markup: site });
 }
 
 const ST_TEXT = { new: 'Нове', ok: 'Підтверджено', sent: 'Відправлено', no: 'Скасовано' };
@@ -510,12 +515,18 @@ async function account(a, env) {
     await env.ORDERS.put(`l:${code}`, JSON.stringify({ st: 'wait' }), { expirationTtl: LOGIN_TTL });
     return json({ ok: true, code, link: `https://t.me/${bot}?start=login_${code}`, bot });
   }
-  if (act === 'poll') {
+  if (act === 'poll' || act === 'pin') {
     const code = String(a.code || '');
     if (!/^[a-f0-9]{24}$/.test(code)) return json({ ok: false, error: 'code' }, 400);
     const v = await env.ORDERS.get(`l:${code}`, 'json');
     if (!v) return json({ ok: false, error: 'expired' });
     if (v.st !== 'ok') return json({ ok: false, wait: true });
+    if (act === 'pin' && String(a.pin || '') !== v.pin) {
+      v.tries = (v.tries || 0) + 1;
+      if (v.tries >= 5) { await env.ORDERS.delete(`l:${code}`); return json({ ok: false, error: 'expired' }); }
+      await env.ORDERS.put(`l:${code}`, JSON.stringify(v), { expirationTtl: LOGIN_TTL });
+      return json({ ok: false, error: 'pin' });
+    }
     const token = rnd(32);
     await env.ORDERS.put(`s:${token}`, JSON.stringify({ nick: v.nick, uid: v.uid }), { expirationTtl: SESSION_TTL });
     await env.ORDERS.delete(`l:${code}`);
@@ -524,9 +535,10 @@ async function account(a, env) {
   const token = String(a.token || '');
   if (!/^[a-f0-9]{64}$/.test(token)) return json({ ok: false, error: 'auth' }, 401);
   if (act === 'logout') { await env.ORDERS.delete(`s:${token}`); return json({ ok: true }); }
-  if (act !== 'orders') return json({ ok: false, error: 'do' }, 400);
   const s = await env.ORDERS.get(`s:${token}`, 'json');
   if (!s || !s.nick) return json({ ok: false, error: 'auth' }, 401);
+  if (act === 'watch' || act === 'unwatch') return await watchSize(act, a, s, env);
+  if (act !== 'orders') return json({ ok: false, error: 'do' }, 400);
   // свої замовлення: за ніком Telegram з метаданих журналу (до 1000 останніх записів)
   const mine = [];
   let cursor;
@@ -543,7 +555,68 @@ async function account(a, env) {
     items: (o.items || []).map((x) => ({ id: x.id, n: x.n, b: x.b, s: x.s, q: x.q, p: x.p })),
     track: o.ttn ? await npTrack(o.ttn, o.phone, env) : null,
   })));
-  return json({ ok: true, nick: s.nick, orders: out });
+  const watches = (await env.ORDERS.get(`wu:${s.uid}`, 'json')) || [];
+  const card = recs.some((o) => o.st === 'sent');
+  return json({ ok: true, nick: s.nick, orders: out, watches, card });
+}
+
+/* «повідомити, коли з'явиться»: список на товар (w:<id>) і на покупця (wu:<uid>) */
+const WATCH_TTL = 180 * 24 * 3600;
+async function watchSize(act, a, s, env) {
+  const id = str(a.id, 40), size = str(a.s, 12) || '*', name = str(a.n, 80);
+  if (!/^[\w-]{1,40}$/.test(id)) return json({ ok: false, error: 'id' }, 400);
+  let mine = (await env.ORDERS.get(`wu:${s.uid}`, 'json')) || [];
+  let list = (await env.ORDERS.get(`w:${id}`, 'json')) || [];
+  mine = mine.filter((x) => !(x.id === id && x.s === size));
+  list = list.filter((x) => !(x.u === s.uid && x.s === size));
+  if (act === 'watch') {
+    if (mine.length >= 30) return json({ ok: false, error: 'too_many' });
+    mine.unshift({ id, s: size, n: name, t: Date.now() });
+    list.push({ u: s.uid, s: size });
+  }
+  await env.ORDERS.put(`wu:${s.uid}`, JSON.stringify(mine.slice(0, 30)), { expirationTtl: WATCH_TTL });
+  if (list.length) await env.ORDERS.put(`w:${id}`, JSON.stringify(list.slice(-500)), { expirationTtl: WATCH_TTL });
+  else await env.ORDERS.delete(`w:${id}`);
+  return json({ ok: true, watches: mine });
+}
+
+/* адмінка повернула розміри в наявність → написати тим, хто чекав */
+async function notifyBack(q, request, env) {
+  if (!await isAdmin(request)) return json({ ok: false, error: 'auth' }, 401);
+  if (!env.ORDERS || !env.BOT_TOKEN) return json({ ok: false, error: 'not_configured' }, 503);
+  const id = str(q && q.id, 40), name = str(q && q.n, 80);
+  const sizes = (Array.isArray(q && q.sizes) ? q.sizes : []).map((x) => str(x, 12)).filter(Boolean);
+  if (!/^[\w-]{1,40}$/.test(id) || !sizes.length) return json({ ok: false, error: 'bad' }, 400);
+  const list = (await env.ORDERS.get(`w:${id}`, 'json')) || [];
+  const hit = list.filter((x) => x.s === '*' || sizes.includes(x.s)), keep = list.filter((x) => !hit.includes(x));
+  let sent = 0;
+  for (const x of hit) {
+    const r = await tg(env, 'sendMessage', {
+      chat_id: x.u, parse_mode: 'HTML',
+      text: `🔔 <b>${esc(name || 'Річ')}</b>${x.s && x.s !== '*' ? ` — розмір <b>${esc(x.s)}</b>` : ''} знову в наявності в Mason Club. Встигни забрати!`,
+      reply_markup: { inline_keyboard: [[{ text: 'Відкрити на сайті', url: `${SITE_URL}#p-${id}` }]] },
+    });
+    if (r && r.ok) sent++;
+    const mine = ((await env.ORDERS.get(`wu:${x.u}`, 'json')) || []).filter((w) => !(w.id === id && w.s === x.s));
+    await env.ORDERS.put(`wu:${x.u}`, JSON.stringify(mine), { expirationTtl: WATCH_TTL });
+  }
+  if (keep.length) await env.ORDERS.put(`w:${id}`, JSON.stringify(keep), { expirationTtl: WATCH_TTL });
+  else await env.ORDERS.delete(`w:${id}`);
+  return json({ ok: true, sent });
+}
+
+/* повторний покупець: уже є відправлені замовлення на цей нік → картка клієнта −5% */
+async function sentBefore(nick, env) {
+  if (!env.ORDERS || !nick) return 0;
+  const n = normNick(nick);
+  let cnt = 0, cursor;
+  for (let page = 0; page < 5; page++) {
+    const r = await env.ORDERS.list({ prefix: 'o:', limit: 200, cursor });
+    for (const k of r.keys) if (k.metadata && k.metadata.st === 'sent' && normNick(k.metadata.tg) === n) cnt++;
+    if (r.list_complete || !r.cursor) break;
+    cursor = r.cursor;
+  }
+  return cnt;
 }
 
 /* статус посилки з Нової Пошти (кеш 10 хвилин) */
