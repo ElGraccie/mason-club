@@ -1592,6 +1592,50 @@ html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f
 .ctile.empty small{color:#7d7884}
 .ctile.empty b{opacity:.7}
 
+/* ===== swipe page: like / skip one item at a time ===== */
+#swp{display:none}
+html.swv #swp{display:block}
+html.swv[data-tone=glow] .hero,html.swv[data-tone=glow] body>div.sky2>:not(#swp),html.swv[data-tone=glow] #contact{display:none!important}
+#swp{padding:calc(96px + 34px) 0 clamp(56px,7vw,96px)}
+html.has-ann #swp{padding-top:calc(130px + 34px)}
+.swsub{margin:-10px 0 26px;color:#a9a4b0;font-size:15px;line-height:1.5}
+.swdeck{position:relative;width:max(250px,min(380px,100%,calc((100svh - 420px)*.72)));aspect-ratio:3/4.15;margin:0 auto;touch-action:pan-y}
+.swc{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#131116;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.swc.drag{transition:none;cursor:grabbing}
+.swc.back{transform:scale(.94) translateY(16px);opacity:.6;pointer-events:none}
+.swc.back2{transform:scale(.88) translateY(32px);opacity:0;pointer-events:none}
+.swc .ph-img,.swc svg.g{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.swc:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(9,8,11,.92));pointer-events:none}
+.swinfo{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:end;padding:20px}
+.swinfo small{grid-column:1/-1;color:#a9a4b0;font-size:12.5px}
+.swinfo b{font-size:18px;line-height:1.2}
+.swinfo .pr{grid-column:1;font:700 16px var(--fd)}
+.swinfo button{grid-column:2;grid-row:2/4;align-self:end;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(9,8,11,.4);color:#fff;font:600 13px inherit;cursor:pointer;backdrop-filter:blur(6px)}
+.swst{position:absolute;top:22px;z-index:3;padding:6px 14px;border:3px solid;border-radius:10px;font:800 24px var(--fd);letter-spacing:.04em;opacity:0;pointer-events:none}
+.swst.y{left:20px;color:#9ef0b8;transform:rotate(-12deg)}
+.swst.n{right:20px;color:#ff9a9a;transform:rotate(12deg)}
+.swbar{display:flex;justify-content:center;align-items:center;gap:22px;margin:22px 0 0}
+.swbtn{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:#131116;color:#fff;cursor:pointer;transition:transform .15s,background .2s}
+.swbtn:active{transform:scale(.92)}
+.swbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swbtn.n{color:#ff9a9a}.swbtn.y{background:#f3f1f5;color:#0b0a0d;border-color:#f3f1f5}
+.swbtn.y svg{fill:currentColor;stroke:none}
+.swbtn.u{width:46px;height:46px;color:#a9a4b0}.swbtn.u svg{width:20px;height:20px}
+.swbtn:disabled{opacity:.35;pointer-events:none}
+.swn{min-width:58px;text-align:center;color:#8d8894;font-size:13px;font-variant-numeric:tabular-nums}
+.swend{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;padding:26px;border-radius:24px;border:1px dashed rgba(255,255,255,.16);background:#110f14}
+.swend h3{margin:0;font:800 26px var(--fd);text-transform:uppercase}
+.swend p{margin:0;color:#a9a4b0;font-size:14px;line-height:1.5}
+.swend .btn{justify-self:center}
+.swlh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:clamp(40px,6vw,64px) 0 16px}
+.swlh h3{margin:0;font:800 clamp(20px,2.4vw,28px) var(--fd);text-transform:uppercase}
+.swl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.swl .card.nw{width:auto;min-width:0}
+@media(max-width:900px){#swp{padding-top:calc(72px + 22px)}html.has-ann #swp{padding-top:calc(106px + 22px)}.swl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#swp .acH{margin-bottom:10px}.swsub{font-size:13.5px;margin:0 0 16px}.swdeck{width:max(240px,min(340px,100%,calc((100svh - 455px)*.72)))}.swbar{margin-top:14px}.swbtn{width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){.swc{transition:none}}
+.hd #accBtn .ibt{display:none}
+@media(min-width:1101px){.hd #accBtn{width:auto;gap:8px;padding:0 16px 0 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;grid-auto-flow:column;font:600 13px inherit}.hd #accBtn .ibt{display:inline}.hd #accBtn svg{width:19px;height:19px}}
 /* ===== customer account page ===== */
 #accp{display:none}
 html.accv #accp{display:block}
@@ -1742,21 +1786,21 @@ word(1580,'тут',PK,52,50,false,260,true);
 <header class="hd" id="hd">
   <div class="wrap">
     <nav class="nav" aria-label="Головне меню">
-      <a href="#drop">Всі товари</a><span class="ndw"><a href="#newin">Категорії</a><div class="navdd" id="navDD"></div></span><a href="#sale">Розпродаж</a><a href="#about">Про нас</a><a href="#faq">Питання</a><a href="#contact">Контакти</a>
+      <a href="#drop">Всі товари</a><span class="ndw"><a href="#newin">Категорії</a><div class="navdd" id="navDD"></div></span><a href="#sale">Розпродаж</a><a href="#swipe">Свайп</a><a href="#about">Про нас</a><a href="#faq">Питання</a><a href="#contact">Контакти</a>
     </nav>
     <button class="ib burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="hb" href="#top" aria-label="Mason Club — на початок"><img class="hlogo" src="__LOGO__" alt="Mason Club"></a>
     <div class="hact">
       <button class="admb" id="admBtn" hidden aria-label="Адмінка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4Z"/></svg><span>Адмінка</span></button>
       <button class="ib" id="srBtn" aria-label="Пошук товарів"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
-      <button class="ib" id="accBtn" aria-label="Мій кабінет" title="Мій кабінет"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20c.9-3.8 3.8-6 7.4-6s6.5 2.2 7.4 6"/></svg></button><button class="ib" id="favBtn" aria-label="Обране" title="Обране"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span class="cnt" id="fcnt">0</span></button>
+      <button class="ib" id="accBtn" aria-label="Мій кабінет" title="Мій кабінет"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.6 20c.9-3.8 3.8-6 7.4-6s6.5 2.2 7.4 6"/></svg><span class="ibt" id="accBtnT">Увійти</span></button><button class="ib" id="favBtn" aria-label="Обране" title="Обране"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span class="cnt" id="fcnt">0</span></button>
       <button class="ib" id="cartBtn" aria-label="Кошик"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
     </div>
   </div>
 </header>
 <div class="mnav" id="mnav">
   <button class="ib x" id="mclose" aria-label="Закрити меню"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <a class="disp" href="#drop">Всі товари</a><a class="disp" href="#best">Новинки</a><a class="disp" href="#newin">Категорії</a><a class="disp" href="#sale">Розпродаж</a><a class="disp" href="#acc" id="mAcc">Мій кабінет</a><a class="disp" href="#about">Про нас</a><a class="disp" href="#faq">Питання</a><a class="disp" href="#contact">Контакти</a>
+  <a class="disp" href="#drop">Всі товари</a><a class="disp" href="#best">Новинки</a><a class="disp" href="#newin">Категорії</a><a class="disp" href="#sale">Розпродаж</a><a class="disp" href="#swipe">Свайп</a><a class="disp" href="#acc" id="mAcc">Мій кабінет</a><a class="disp" href="#about">Про нас</a><a class="disp" href="#faq">Питання</a><a class="disp" href="#contact">Контакти</a>
 </div>
 
 <section class="hero" id="top">
@@ -1782,6 +1826,16 @@ word(1580,'тут',PK,52,50,false,260,true);
   <div class="ctiles" id="ctHome"></div></div>
 </section>
 
+<section class="swp" id="swp" aria-labelledby="swH" hidden>
+  <div class="wrap">
+    <nav class="acbc" aria-label="Ви тут"><a href="#top" class="swHome">Головна</a><span aria-hidden="true">/</span><span aria-current="page">Свайп</span></nav>
+    <h2 class="acH" id="swH">Обери свій стиль</h2>
+    <p class="swsub">Вправо — подобається, вліво — ні. Те, що сподобалось, потрапить в обране й буде першим у каталозі.</p>
+    <div class="swdeck" id="swD" aria-live="polite"></div>
+    <div class="swbar"><button class="swbtn n" id="swNo" type="button" aria-label="Не подобається"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="swn" id="swN"></span><button class="swbtn y" id="swYes" type="button" aria-label="Подобається"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.9A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.6c0 6-8 10.9-8 10.9Z"/></svg></button><button class="swbtn u" id="swUndo" type="button" aria-label="Повернути попередню річ" title="Повернути попередню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></div>
+    <div id="swLw" hidden><div class="swlh"><h3>Тобі сподобалось</h3><a class="lnk" href="#drop" id="swCat">У каталозі вони першими</a></div><div class="swl" id="swL"></div></div>
+  </div>
+</section>
 <section class="accp" id="accp" aria-labelledby="accH" hidden>
   <div class="wrap">
     <nav class="acbc" aria-label="Ви тут"><a href="#top" id="accHome">Головна</a><span aria-hidden="true">/</span><span aria-current="page">Акаунт</span></nav>
@@ -1895,7 +1949,7 @@ word(1580,'тут',PK,52,50,false,260,true);
     <div class="wrap">
       <div class="brand"><img src="__LOGO__" alt="Mason Club" style="width:170px"><p class="note" style="max-width:30ch">Стрітвір і люкс-речі з доставкою по Україні.</p></div>
       <div><h4>Каталог</h4><div id="ftCats"></div></div>
-      <div class="ftmenu"><h4>Меню</h4><a href="#drop">Всі товари</a><a href="#best">Новинки</a><a href="#newin">Категорії</a><a href="#sale">Розпродаж</a><a href="#about">Про нас</a><a href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener">TikTok</a></div>
+      <div class="ftmenu"><h4>Меню</h4><a href="#drop">Всі товари</a><a href="#best">Новинки</a><a href="#newin">Категорії</a><a href="#sale">Розпродаж</a><a href="#swipe">Свайп</a><a href="#about">Про нас</a><a href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener">TikTok</a></div>
       <div><h4>Інфо</h4><a href="#spi">Доставка й оплата</a><a href="#faq">Питання й відповіді</a><a href="#" data-size>Розмірна сітка</a><a href="#contact">Контакти</a></div>
       <div class="bot"><span>© 2026 Mason Club</span><span><button class="theme litebtn" id="liteBtn" type="button">Легкий режим</button></span><span><a class="ftsoc" href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener">TikTok @masonclub1</a><a class="ftsoc" href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener">Instagram @masonclubb</a></span></div>
     </div>
@@ -2228,7 +2282,7 @@ document.addEventListener('load',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t
 /* home page: when scrolling stops near the start of a block, glide to it (like the rails settle on an item) */
 (function(){const IDS=['top','best','newin','seen','rev'];let y0=scrollY,tm=0,auto=false,busy=0;
  const off=()=>(innerWidth<=900?72:96)+(document.documentElement.classList.contains('has-ann')?34:0);
- const blocked=()=>reduce||document.documentElement.dataset.tone!=='glow'||document.documentElement.classList.contains('catv')||document.documentElement.classList.contains('accv')||document.documentElement.classList.contains('fs-open')||document.querySelector('.pvw.on,.drawer.on,.mnav.on,#admM.on,.srch.on,.modal.on');
+ const blocked=()=>reduce||document.documentElement.dataset.tone!=='glow'||document.documentElement.classList.contains('catv')||document.documentElement.classList.contains('accv')||document.documentElement.classList.contains('swv')||document.documentElement.classList.contains('fs-open')||document.querySelector('.pvw.on,.drawer.on,.mnav.on,#admM.on,.srch.on,.modal.on');
  function settle(){if(auto){auto=false;y0=scrollY;return}if(blocked()||Date.now()-(window.__navT||0)<2500){y0=scrollY;return}
   const y=scrollY,dir=Math.sign(y-y0),lim=innerHeight*.32,o=off();let best=null,bd=1e9;
   IDS.forEach(id=>{const e=document.getElementById(id);if(!e||e.hidden||!e.offsetParent)return;const t=Math.max(0,Math.round(e.getBoundingClientRect().top+y-o)),d=t-y;
@@ -2302,7 +2356,7 @@ function renderHeroPicks(){const box=$('#sphP'),sph=$('#sph');if(!box||!sph)retu
  box.querySelectorAll('img').forEach(im=>{const f=()=>{try{const b=photoBox(im);im.classList.toggle('dkbg',!!(b&&b.dk))}catch(_){}};if(im.complete)f();else im.addEventListener('load',f,{once:true})})}
 /* the full catalogue: in «Вечір» it is its own page (header, filters, grid, footer); elsewhere it opens in place */
 const isGlowT=()=>document.documentElement.dataset.tone==='glow',catvOn=()=>document.documentElement.classList.contains('catv');
-function openCatalog(){if(window.MAcc)MAcc.open(false);const d=$('#drop');if(d&&d.classList.contains('shut')){d.classList.remove('shut');watch(d)}
+function openCatalog(){if(window.MAcc)MAcc.open(false);if(window.MSw)MSw.open(false);const d=$('#drop');if(d&&d.classList.contains('shut')){d.classList.remove('shut');watch(d)}
  if(isGlowT()&&!catvOn()){document.documentElement.classList.add('catv');pageIn($('#drop'));gridSig='';requestAnimationFrame(()=>animIn([...document.querySelectorAll('#grid .card:not(.hide)')].slice(0,16)));if(location.hash!=='#drop')history.pushState(null,'','#drop');scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}))}}
 function closeCatv(){if(!catvOn())return;document.documentElement.classList.remove('catv');pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}
 function goCatalog(){openCatalog();requestAnimationFrame(()=>{if(catvOn())scrollTo({top:0,behavior:'instant'});else scrollTo({top:$('#drop').getBoundingClientRect().top+scrollY-72,behavior:reduce?'auto':'smooth'})})}
@@ -2377,7 +2431,7 @@ $('#fOpen').onclick=()=>fsOpen(!$('#fside').classList.contains('open'));$('#fX')
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#fside').classList.contains('open'))fsOpen(false)});
 function applyFilter(){const qs=norm($('#cSr').value).split(' ').filter(Boolean),fb=$('#fBr').value,fs=$('#fSz').value,so=$('#fSort').value;let shown=0;const pMin=+$('#pMin').value.replace(/\D/g,'')||0,pMax=+$('#pMax').value.replace(/\D/g,'')||0;
  document.querySelectorAll('#grid .card').forEach(c=>{const p=getP(c.dataset.id),ok=!!p&&(!favOnly||isFav(p.id))&&(!saleOnly||isSale(p))&&(curGrp==='Все'||groupOf(p)===curGrp)&&(curCat==='Все'||c.dataset.c===curCat)&&(!qs.length||score(p,qs)>0)&&(!fb||p.b===fb)&&(!fs||(p.s.includes(fs)&&!isSold(p,fs)))&&(!sBr.size||sBr.has(p.b))&&(!sSz.size||[...sSz].some(z=>p.s.includes(z)&&!isSold(p,z)))&&(!sStk.size||sStk.has(soldAll(p)?'out':'in'))&&(!pMin||p.p>=pMin)&&(!pMax||p.p<=pMax);c.classList.toggle('hide',!ok);if(ok)shown++;
-  c.style.order=!p||so==='new'?'':String((so==='cheap'?p.p:1e7-p.p)+(soldAll(p)?2e7:0))});
+  c.style.order=!p?'':so==='new'?(window.MSw&&MSw.liked(p.id)&&!soldAll(p)?'-1':''):String((so==='cheap'?p.p:1e7-p.p)+(soldAll(p)?2e7:0))});
  $('#fClr').hidden=!(fb||fs||so!=='new');if(saleOnly&&!P.some(isSale))saleOnly=false;
  $('#cCount').textContent=P.length?`${shown} ${shown%10===1&&shown%100!==11?'товар':shown%10>=2&&shown%10<=4&&(shown%100<12||shown%100>14)?'товари':'товарів'}`:'';$('#fReset').hidden=!(sBr.size||sSz.size||sStk.size||pMin||pMax);$('#fSale').checked=saleOnly;$('#fFav').checked=favOnly;{const q=$('#cQ');if(document.activeElement!==q&&q.value!==$('#cSr').value)q.value=$('#cSr').value;const na=sBr.size+sSz.size+sStk.size+(pMin?1:0)+(pMax?1:0)+(saleOnly?1:0)+(favOnly?1:0)+(curCat!=='Все'?1:0);$('#fOn').hidden=!na;$('#fOn').textContent=na;$('#fDone').textContent=`Показати ${$('#cCount').textContent||''}`.trim()}document.querySelectorAll('#fCats .fc').forEach(x=>x.classList.toggle('on',x.dataset.fcat===curCat));
  gridIn();
@@ -2864,18 +2918,81 @@ function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без н
 
 renderShop();render();checkHash();
 
+/* ===== swipe page: one item at a time; right = like (goes to favourites and first in the catalogue), left = skip ===== */
+(()=>{const PG=$('#swp'),D=$('#swD');if(!PG||!D)return;const H=document.documentElement,K='mason_swipe';
+ let S={y:[],n:[]};try{const v=JSON.parse(localStorage.getItem(K)||'null');if(v&&Array.isArray(v.y)&&Array.isArray(v.n))S={y:v.y.slice(-300),n:v.n.slice(-300)}}catch(_){}
+ const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}};
+ let deck=[],pos=0,hist=[],busy=false;
+ const on=()=>H.classList.contains('swv');
+ const pool=()=>P.filter(p=>!soldAll(p)&&okImg(p.img)).sort(byNew);
+ function build(){const rated=new Set([...S.y,...S.n]);deck=pool().filter(p=>!rated.has(p.id));pos=0;hist=[]}
+ const left=()=>deck.length-pos;
+ function cardEl(p,cls){return `<article class="swc ${cls}" data-sw="${esc(p.id)}">${vis(p,'')}<span class="swst y" aria-hidden="true">ХОЧУ</span><span class="swst n" aria-hidden="true">НЕ МОЄ</span><div class="swinfo"><small>${esc(p.b||p.c||'')}</small><b>${esc(p.n)}</b><span class="pr">${p.op>p.p?`<s>${fmt(p.op)}</s> `:''}${fmt(p.p)}</span><button type="button" data-swo="${esc(p.id)}">Детальніше</button></div></article>`}
+ function draw(){const tot=deck.length,cur=deck.slice(pos,pos+3);
+  if(!P.length){D.innerHTML='<div class="swend"><div class="acload"></div></div>'}
+  else if(!cur.length){const liked=S.y.filter(id=>{const p=getP(id);return p&&!soldAll(p)}).length;
+   D.innerHTML=`<div class="swend"><h3>${tot?'Готово!':'Поки все'}</h3><p>${liked?`Тобі сподобалось ${liked} — вони вже першими в каталозі й в обраному.`:tot?'Нічого не сподобалось? Нові речі з’являються щотижня.':'Ти вже переглянув усі речі. Нові з’являються щотижня — заглядай.'}</p><button class="btn d" type="button" id="swGo">До каталогу</button>${S.y.length+S.n.length?'<button class="lnk" type="button" id="swAgain">Почати спочатку</button>':''}</div>`}
+  else D.innerHTML=cur.map((p,i)=>cardEl(p,i===0?'top':i===1?'back':'back2')).reverse().join('');
+  $('#swN').textContent=tot?`${Math.min(pos+1,tot)} / ${tot}`:'';
+  $('#swNo').disabled=$('#swYes').disabled=!cur.length;$('#swUndo').disabled=!hist.length;
+  liked()}
+ function liked(){const L=S.y.map(getP).filter(p=>p&&!soldAll(p)).reverse();$('#swLw').hidden=!L.length;$('#swL').innerHTML=L.slice(0,12).map(nwCard).join('')}
+ function decide(yes,fly){if(busy||!left())return;const p=deck[pos],c=D.querySelector('.swc.top');busy=true;
+  S.y=S.y.filter(x=>x!==p.id);S.n=S.n.filter(x=>x!==p.id);(yes?S.y:S.n).push(p.id);keep();hist.push({id:p.id,yes,fav:yes&&!isFav(p.id)});
+  if(yes&&!isFav(p.id))toggleFav(p.id);
+  const fin=()=>{pos++;busy=false;draw();if(typeof applyFilter==='function')applyFilter()};
+  if(!c||reduce){fin();return}
+  const dir=yes?1:-1;c.classList.remove('drag');c.querySelector(yes?'.swst.y':'.swst.n').style.opacity=1;
+  c.style.transform=`translate(${dir*(fly||innerWidth*.9)}px,${fly?0:-30}px) rotate(${dir*18}deg)`;c.style.opacity=0;
+  const nx=D.querySelector('.swc.back');if(nx){nx.classList.remove('back');nx.classList.add('top')}
+  setTimeout(fin,300)}
+ function undo(){const h=hist.pop();if(!h||busy)return;S.y=S.y.filter(x=>x!==h.id);S.n=S.n.filter(x=>x!==h.id);keep();if(h.fav&&isFav(h.id))toggleFav(h.id);pos=Math.max(0,pos-1);draw();if(typeof applyFilter==='function')applyFilter()}
+ /* drag */
+ let drag=null;
+ D.addEventListener('pointerdown',e=>{const c=e.target.closest('.swc.top');if(!c||e.target.closest('[data-swo]')||busy)return;drag={c,x:e.clientX,y:e.clientY,t:Date.now(),dx:0,id:e.pointerId,live:false}});
+ D.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.live){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.live=true;drag.c.classList.add('drag');try{drag.c.setPointerCapture(e.pointerId)}catch(_){}}
+  drag.dx=dx;drag.c.style.transform=`translate(${dx}px,${dy*.25}px) rotate(${dx/18}deg)`;
+  const k=Math.min(1,Math.abs(dx)/110);drag.c.querySelector('.swst.y').style.opacity=dx>0?k:0;drag.c.querySelector('.swst.n').style.opacity=dx<0?k:0});
+ const end=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.live)return;
+  const v=Math.abs(d.dx)/Math.max(1,Date.now()-d.t);
+  if(Math.abs(d.dx)>110||(v>.6&&Math.abs(d.dx)>40))decide(d.dx>0,innerWidth);
+  else{d.c.classList.remove('drag');d.c.style.transform='';d.c.querySelectorAll('.swst').forEach(s=>s.style.opacity=0)}};
+ D.addEventListener('pointerup',end);D.addEventListener('pointercancel',end);
+ D.addEventListener('click',e=>{const o=e.target.closest('[data-swo]');if(o){openProduct(o.dataset.swo,true,o.closest('.swc'));return}
+  if(e.target.closest('#swGo')){open(false);showGrp('Все');return}
+  if(e.target.closest('#swAgain')){S={y:S.y,n:[]};keep();build();if(!deck.length){S={y:[],n:[]};keep();build()}draw()}});
+ $('#swYes').onclick=()=>decide(true);$('#swNo').onclick=()=>decide(false);$('#swUndo').onclick=undo;
+ $('#swL').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))});
+ $('#swCat').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(false);showGrp('Все')});
+ addEventListener('keydown',e=>{if(!on()||e.target.closest('input,textarea,select')||document.querySelector('.pvw.on,.modal.on,.drawer.on'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();decide(true)}else if(e.key==='ArrowLeft'){e.preventDefault();decide(false)}else if((e.key==='z'&&(e.ctrlKey||e.metaKey))||e.key==='Backspace'){e.preventDefault();undo()}});
+ function open(o){
+  if(o){if(typeof closeCatv==='function')closeCatv();if(window.MAcc)MAcc.open(false);const was=on();H.classList.add('swv');PG.hidden=false;
+   if(location.hash!=='#swipe')history.pushState(null,'','#swipe');scrollTo({top:0,behavior:'instant'});if(!was){pageIn(PG);build();draw()}}
+  else{if(!on())return;H.classList.remove('swv');PG.hidden=true;pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}}
+ window.MSw={open,liked:id=>S.y.includes(id),refresh(){if(on()&&!deck.length){build();draw()}else if(on())liked()}};
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
+  if(a.classList.contains('swHome')){e.preventDefault();document.querySelector('.hd .hb').click();return}
+  if(h==='#swipe'){e.preventDefault();e.stopPropagation();const mc=$('#mclose');if(mc&&$('#mnav')&&$('#mnav').classList.contains('on'))mc.click();open(true);return}
+  if(h!=='#'&&h!=='#acc'&&!h.startsWith('#p-'))open(false)},true);
+ const sync=()=>{if(location.hash==='#swipe')open(true);else if(location.hash!=='#acc'&&!location.hash.startsWith('#p-'))open(false)};
+ addEventListener('hashchange',sync);addEventListener('popstate',sync);
+ if(location.hash==='#swipe')open(true);
+})();
 /* ===== customer account page: sign in with a code from the shop's Telegram bot; orders, TTN, size alerts, saved checkout data ===== */
 (()=>{const PG=$('#accp'),B=$('#accB');if(!PG||!B)return;const H=document.documentElement;
  let acc=null;try{acc=JSON.parse(localStorage.getItem('mason_acc')||'null')}catch(_){}
  let code='',link='',timer=0,until=0,busyA=false,sent=false,wait=0,watches=[];
- const save=v=>{acc=v;try{v?localStorage.setItem('mason_acc',JSON.stringify(v)):localStorage.removeItem('mason_acc')}catch(_){}};
+ const hdr=()=>{const s=$('#accBtnT');if(s)s.textContent=acc&&acc.t?'Кабінет':'Увійти'};
+ const save=v=>{acc=v;try{v?localStorage.setItem('mason_acc',JSON.stringify(v)):localStorage.removeItem('mason_acc')}catch(_){}hdr()};hdr();
  const buyer=()=>{try{return JSON.parse(localStorage.getItem('mason_buyer')||'{}')||{}}catch(_){return {}}};
  const setBuyer=o=>{try{localStorage.setItem('mason_buyer',JSON.stringify(Object.assign(buyer(),o)))}catch(_){}};
  const api=async b=>{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acc:b})});const d=await r.json().catch(()=>({}));d.status=r.status;return d};
  const stop=()=>{clearTimeout(timer);timer=0};
  const on=()=>H.classList.contains('accv');
  function open(o){
-  if(o){if(typeof closeCatv==='function')closeCatv();const was=on();H.classList.add('accv');PG.hidden=false;
+  if(o){if(typeof closeCatv==='function')closeCatv();if(window.MSw)MSw.open(false);const was=on();H.classList.add('accv');PG.hidden=false;
    if(location.hash!=='#acc')history.pushState(null,'','#acc');scrollTo({top:0,behavior:'instant'});
    if(!was){pageIn(PG);render()}}
   else{if(!on())return;H.classList.remove('accv');PG.hidden=true;stop();pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}}
@@ -2997,8 +3114,8 @@ renderShop();render();checkHash();
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
   if(a.id==='accHome'){e.preventDefault();document.querySelector('.hd .hb').click();return}
   if(h==='#acc'){e.preventDefault();e.stopPropagation();const mc=$('#mclose');if(mc&&$('#mnav')&&$('#mnav').classList.contains('on'))mc.click();open(true);return}
-  if(h!=='#'&&!h.startsWith('#p-'))open(false)},true);
- const sync=()=>{if(location.hash==='#acc')open(true);else if(!location.hash.startsWith('#p-'))open(false)};
+  if(h!=='#'&&h!=='#swipe'&&!h.startsWith('#p-'))open(false)},true);
+ const sync=()=>{if(location.hash==='#acc')open(true);else if(location.hash!=='#swipe'&&!location.hash.startsWith('#p-'))open(false)};
  addEventListener('hashchange',sync);addEventListener('popstate',sync);
  if(acc&&acc.t){/* warm the watch list so product pages know what is already awaited */setTimeout(()=>{if(orderUrl&&!on())api({do:'orders',token:acc.t}).then(d=>{if(d.ok)watches=d.watches||[]}).catch(()=>{})},2500)}
  if(location.hash==='#acc')open(true);
@@ -3085,7 +3202,7 @@ function cfBeacon(tok){if(cfOn||!liveGH||!/^[\w-]{10,80}$/.test(tok||''))return;
 /* live catalogue: Claude database inside the artifact, the repo's shop.json on GitHub Pages; samples stay until there is something */
 function setProducts(list,cached){
  if(!list.length&&cached&&!realMode)return;
- realMode=list.length>0;P=list.slice();soon=!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on'))renderAdminList()}
+ realMode=list.length>0;P=list.slice();soon=!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(window.MSw)MSw.refresh();if(admM.classList.contains('on'))renderAdminList()}
 function applySettings(v){v=v||{};siteSet=v;if(typeof renderReviews==='function')renderReviews();setAnn(v.ann,v.annLink);setHero(v);tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';try{localStorage.removeItem('mason_look')}catch(_){}}
 /* GitHub Pages: the admin signs in once per device with a GitHub key that can only change this repo */
 const ghM=$('#ghM'),ghMsg=t=>{$('#ghMsg').textContent=t};
@@ -3148,7 +3265,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  if(useSmooth&&!isLite()){cur=scrollY;target=Math.max(0,Math.min(maxS,y));smoothing=true;wake()}else scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
 /* the header logo always brings you back to the very top of the home page: closes the product and the catalogue page first */
 document.querySelectorAll('.hd .hb').forEach(hb=>hb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
- if(pvCur)closeProduct();closeCatv();if(window.MAcc)MAcc.open(false);
+ if(pvCur)closeProduct();closeCatv();if(window.MAcc)MAcc.open(false);if(window.MSw)MSw.open(false);
  if(location.hash&&!location.hash.startsWith('#p-'))history.pushState(null,'',location.pathname+location.search);
  requestAnimationFrame(()=>{if(useSmooth&&!isLite()){cur=scrollY;target=0;smoothing=true;wake()}else scrollTo({top:0,behavior:reduce?'auto':'smooth'})})}));
 const ovEl=$('#ov'),veiled=()=>!!pvCur||srOpen()||ovEl.classList.contains('on')||sm.classList.contains('on');
