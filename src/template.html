@@ -107,7 +107,6 @@ html .hero .btn.o:hover{border-color:#2a2352;background:rgba(255,255,255,.6)}
 .alt .tr{position:relative;width:2px;height:140px;border-radius:2px;background:rgba(29,26,51,.14)}
 
 .alt b{display:block;font-size:14px;color:#1d1a33;font-variant-numeric:tabular-nums;font-family:var(--fpr);font-weight:var(--fdpr)}
-.alt .lb{text-align:right;line-height:1.2;min-width:72px}
 
 /* the page below the hero keeps descending through the evening sky */
 .sky2{position:relative;overflow:hidden;color:var(--ink);background:var(--skybg);
@@ -122,16 +121,14 @@ html .hero .btn.o:hover{border-color:#2a2352;background:rgba(255,255,255,.6)}
 .sky2 .chip:hover,.sky2 .sz button:hover{border-color:var(--hover-b)}
 .sky2 .add{border-color:var(--add-b);background:var(--add-bg)}
 .sky2 .add:hover{background:var(--ink);border-color:var(--ink)}
-.sky2 .ph,.sky2 .lv{background:var(--phbg)}
+.sky2 .ph{background:var(--phbg)}
 .sky2 .ph.has-photo{background:var(--photobg)}
-.sky2 .ph svg.g,.sky2 .lv svg{filter:drop-shadow(0 14px 16px var(--gsh))}
+.sky2 .ph svg.g{filter:drop-shadow(0 14px 16px var(--gsh))}
 .sky2 .ph::after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),var(--sheen),transparent 60%)}
 .sky2 .tag{background:var(--tagbg);color:var(--ink)}
 .sky2 .tag.hot{background:var(--acc);color:#2a1a1a}
 .sky2 .look{background:var(--surf);border-color:var(--surf-b);box-shadow:var(--surf-sh)}
 
-.sky2 .lnav .ib{border-color:var(--navb)}
-.sky2 .dots button{background:var(--dot)}.sky2 .dots button.on{background:var(--ink)}
 .sky2 .pr s{color:var(--strike)}
 /* night: hero, Telegram block, intro */
 
@@ -183,28 +180,10 @@ body::after{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;bac
 .add:hover{background:var(--ink);color:#151933;border-color:var(--ink)}
 
 /* looks */
-.looks{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 6px;scroll-behavior:smooth;overscroll-behavior-x:contain}
-.looks::-webkit-scrollbar{display:none}
+
 .look{scroll-snap-align:start;border-radius:24px;overflow:hidden;background:rgba(241,238,243,.045);border:1px solid var(--line);min-width:0}
-.lv{position:relative;height:340px;overflow:hidden;background:linear-gradient(180deg,#2a2d58 0%,#3e3a69 60%,#6b5578 100%)}
-.lv .pc{position:absolute;left:-12%;right:-12%;bottom:-30%}
-.lv svg{position:absolute;filter:drop-shadow(0 14px 14px rgba(10,10,30,.45))}
+
 .look{display:flex;flex-direction:column}
-.lb{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
-.lb .row{margin-top:auto}
-.lb h3{margin:0 0 6px;font-size:22px}
-.lb ul{margin:0 0 14px;padding:0;list-style:none;color:var(--mute);font-size:15px}
-.lb li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
-.lb li span:last-child{white-space:nowrap;color:var(--ink)}
-.lnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:26px}
-.lnav .ib{border:1px solid rgba(241,238,243,.25);transition:background .3s,opacity .3s}
-.lnav .ib:disabled{opacity:.3;cursor:default}
-.dots{display:flex;gap:8px}
-.dots button{width:8px;height:8px;padding:0;border-radius:4px;background:rgba(241,238,243,.3);transition:width .5s var(--ease),background .3s}
-.dots button.on{width:26px;background:var(--ink)}
-.lnav[hidden]{display:none!important}
-@media(max-width:980px){.looks{grid-auto-columns:calc((100% - 18px)/2)}}
-@media(max-width:600px){.looks{grid-auto-columns:100%}}
 
 /* perks */
 
@@ -274,7 +253,7 @@ th{font-size:13px;color:var(--mute);font-weight:600;white-space:normal}
 .ph img.ph-img.g{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .card:hover .ph img.g{transform:scale(1.04)}
 .pr s{color:var(--mute);font-weight:500;margin-right:8px;font-size:.88em}
-.lv img.ph-img{position:absolute;object-fit:cover;border-radius:14px;box-shadow:0 14px 24px rgba(10,10,30,.4)}
+
 .mini img.ph-img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 /* admin */
 .admb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;margin-right:6px;border-radius:999px;border:1px dashed rgba(242,188,166,.55);color:var(--acc);font-weight:700;font-size:14px;align-self:center}
@@ -307,11 +286,7 @@ th{font-size:13px;color:var(--mute);font-weight:600;white-space:normal}
 .qpw{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:13px;color:var(--mute)}
 .qp{width:96px;min-height:34px;font:14px Manrope,system-ui,sans-serif;background:#0f1226;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:0 8px}
 .qp:focus{outline:none;border-color:var(--acc)}.qp.ok{border-color:#7fd1a4}
-.lkadm{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
-.lkadm h4{margin:0 0 12px;font-size:17px}
-.lkside .lk{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;font-weight:600}
-.lkside .lk small{display:block;color:var(--mute);font-weight:500}
-.lkside .lk.on{border-color:var(--acc);background:rgba(242,188,166,.08)}
+
 .lab{display:grid;gap:6px;font-size:14px;color:var(--mute);margin-bottom:12px}
 .lab input{min-height:44px;font:16px Manrope,system-ui,sans-serif;background:#0f1226;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 12px}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}
@@ -320,15 +295,14 @@ th{font-size:13px;color:var(--mute);font-weight:600;white-space:normal}
 .pick input{position:absolute;top:10px;right:10px;width:18px;height:18px;accent-color:#f2bca6}
 .pick .th{aspect-ratio:1;border-radius:10px;overflow:hidden;background:linear-gradient(#2a2d58,#5a4a72);display:grid;place-items:center}
 .pick .th svg{width:80%;height:80%}.pick .th img{width:100%;height:100%;object-fit:cover}
-.pick .num{position:absolute;top:10px;left:10px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#2a1a1a;font-size:12px;font-weight:800;display:grid;place-items:center}
-@media(max-width:820px){.lkadm{grid-template-columns:1fr}}
+
 .mb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:600}
 .mb:hover{border-color:rgba(241,238,243,.4)}.mb.del{color:#f2a6a6}
 @media(max-width:820px){.adm{grid-template-columns:1fr}.admb span{display:none}.admb{padding:0;width:40px;justify-content:center}}
 
 /* ---------- lively layer ---------- */
 /* colourful cards: every card is a different time of day */
-.sky2 .ph,.sky2 .lv{background:var(--tint,var(--phbg))}
+.sky2 .ph{background:var(--tint,var(--phbg))}
 
 /* day: soft coloured light instead of a flat sheet */
 .sky2{--skybg:radial-gradient(42% 26% at 92% 6%,rgba(255,170,140,.32),transparent 70%),radial-gradient(38% 24% at 4% 40%,rgba(150,190,255,.28),transparent 70%),radial-gradient(40% 22% at 96% 78%,rgba(205,165,255,.26),transparent 70%),linear-gradient(180deg,var(--sky0) 0%,#f8f5f6 35%,#f6f0f3 70%,#eedde5 100%)}
@@ -366,7 +340,7 @@ html .tg p{color:#555555}
 html .tg .btn.o{border-color:rgba(0,0,0,.3)}
 html .tg .hand{color:#e0583f}
 html .ft{background:#ffffff}
-html .sky2 .ph .pc,html .sky2 .lv .pc,html .tg .bank{display:none}
+html .sky2 .ph .pc,html .tg .bank{display:none}
 html .tg{padding-bottom:clamp(64px,8vw,112px)}
 
 /* ---------- product page ---------- */
@@ -540,7 +514,7 @@ html[data-style=archive] .sky2{--ink:#f2f2f2;--mute:#9b9b9b;--line:rgba(255,255,
  --skybg:radial-gradient(900px 600px at 82% 6%,rgba(255,255,255,.05),transparent 70%),radial-gradient(800px 600px at 8% 42%,rgba(255,255,255,.04),transparent 70%),radial-gradient(900px 700px at 86% 82%,rgba(255,255,255,.04),transparent 70%),#0d0d0d}
 html[data-style=archive] .sky2 .tag{color:#0b0b0b}
 html[data-style=archive] .sky2 .tag.hot{background:#0b0b0b;color:#f2f2f2;box-shadow:inset 0 0 0 1px #f2f2f2}
-html[data-style=archive] .sky2 .ph svg.g,html[data-style=archive] .sky2 .lv svg,html[data-style=archive] .gslide>svg{filter:grayscale(1) drop-shadow(0 16px 18px rgba(0,0,0,.65))}
+html[data-style=archive] .sky2 .ph svg.g,html[data-style=archive] .gslide>svg{filter:grayscale(1) drop-shadow(0 16px 18px rgba(0,0,0,.65))}
 html[data-style=archive] .gtin>svg,html[data-style=archive] .mini svg,html[data-style=archive] .th svg{filter:grayscale(1)}
 
 html[data-style=archive] .step b{background:#f2f2f2;color:#0b0b0b}
@@ -706,7 +680,7 @@ html[data-style=archive] body>.sky2{background:linear-gradient(180deg,#0b0b0b 0,
 /* archive: see-through panels so the blurred brand collage shows behind them */
 html[data-style=archive] body>.sky2{--glass:rgba(14,14,14,.42);--glass-b:rgba(255,255,255,.12);--surf:rgba(14,14,14,.42);--surf-b:rgba(255,255,255,.12);
  --t0:linear-gradient(180deg,rgba(40,40,40,.5),rgba(20,20,20,.55));--t1:linear-gradient(180deg,rgba(36,36,36,.5),rgba(18,18,18,.55));--t2:linear-gradient(180deg,rgba(44,44,44,.5),rgba(22,22,22,.55));--t3:linear-gradient(180deg,rgba(34,34,34,.5),rgba(18,18,18,.55));--t4:linear-gradient(180deg,rgba(42,42,42,.5),rgba(20,20,20,.55))}
-html[data-style=archive] body>.sky2 .ph .pc,html[data-style=archive] body>.sky2 .lv .pc{opacity:.35}
+html[data-style=archive] body>.sky2 .ph .pc{opacity:.35}
 /* light mode for slower computers: fewer constant effects, native scrolling */
 html.lite body::after{display:none}
 
@@ -723,8 +697,6 @@ html[data-style=archive] .litebtn{margin-left:0}
 .dq{font-size:13px;font-weight:600;opacity:.85;align-self:center}
 .prow .acts:has(.dq){flex-wrap:wrap;justify-content:flex-end}
 .prow.going{opacity:.45;pointer-events:none;transition:opacity .3s}
-.lkask{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
-.lkask[hidden]{display:none}
 
 /* catalogue: brand / size / sort */
 .tools2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-6px 0 22px}
@@ -803,7 +775,7 @@ html.has-ann .pvw,html.has-ann .srch{top:34px}
   .ft .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.ft .brand{grid-column:1/-1}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
   .ph{border-radius:16px}.nm{font-size:15px}.card .row{flex-direction:column;gap:2px}
-  .lv{height:290px}}
+  }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.split .ch{opacity:1;transform:none}.split{filter:none}.intro{display:none}}
 
 /* ---------- style «Вечір»: the dark archive base lit with warm colour, like a night street (Spirit) ---------- */
@@ -828,10 +800,9 @@ html[data-tone=glow] .sky2,html[data-tone=glow] body>.sky2{--photobg:#14131a;--m
  --t2:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0));
  --t3:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0));
  --t4:radial-gradient(closest-side,rgba(168,120,255,.58),rgba(140,96,240,.22) 55%,rgba(120,80,230,0))}
-html[data-tone=glow] .sky2 .ph svg.g,html[data-tone=glow] .sky2 .lv svg,html[data-tone=glow] .gslide>svg{filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
+html[data-tone=glow] .sky2 .ph svg.g,html[data-tone=glow] .gslide>svg{filter:drop-shadow(0 18px 22px rgba(0,0,0,.6))}
 html[data-tone=glow] .gtin>svg,html[data-tone=glow] .mini svg,html[data-tone=glow] .th svg{filter:none}
 html[data-tone=glow] body>.sky2 .ph .pc{display:none}
-html[data-tone=glow] body>.sky2 .lv .pc{opacity:.2}
 
 html[data-tone=glow] .step b{background:var(--sc,#f08a3c);color:#09080b}
 html[data-tone=glow] .step:nth-child(2){--sc:#ef5d60}html[data-tone=glow] .step:nth-child(3){--sc:#86c463}html[data-tone=glow] .step:nth-child(4){--sc:#4fbcb4}
@@ -927,8 +898,6 @@ html[data-tone=glow] .sky2 .ph.has-photo,html[data-tone=glow] .rc .ph.has-photo{
 html[data-tone=glow] .sky2 .ph.has-photo img,html[data-tone=glow] .rc .ph.has-photo img,html[data-tone=glow] .sky2 .ph .ph-alt{object-fit:contain}
 html[data-tone=glow] .card:hover .ph img.g{transform:scale(1.02)}
 html[data-tone=glow] .sky2 .ph::after{display:none}
-
-html[data-tone=glow] .sky2 .lv{background:var(--tint),rgba(18,18,18,.5)}
 
 html[data-tone=glow] .sky2 .ph.has-photo img.fit,html[data-tone=glow] .rc .ph.has-photo img.fit,html[data-tone=glow] .sky2 .ph img.ph-alt.fit{inset:auto;left:var(--fl);top:var(--ft);width:var(--fw);height:var(--fh);max-width:none;object-fit:fill}
 html[data-tone=glow] .ph img.dkbg,html[data-tone=glow] .gslide img.dkbg{mix-blend-mode:lighten}
@@ -1073,7 +1042,7 @@ html[data-tone=glow] .spi{display:block;padding:clamp(48px,6vw,80px) 0}
 .spi h3{font-family:var(--fd);font-weight:var(--fdw);text-transform:uppercase;font-size:15px;margin:0 0 10px;letter-spacing:.01em}
 .spi p{margin:0;color:#d6d2dc;line-height:1.5;font-size:15px}.spi a{text-decoration:underline;text-underline-offset:3px}
 /* sections Spirit doesn't have */
-html[data-tone=glow] #how,html[data-tone=glow] #looks{display:none!important}
+
 /* catalogue = its own page */
 html.catv[data-tone=glow] .hero,html.catv[data-tone=glow] body>div.sky2>:not(#drop),html.catv[data-tone=glow] #contact{display:none!important}
 html[data-tone=glow] .tg .bank{display:none!important}html[data-tone=glow] .tg{padding-bottom:clamp(56px,7vw,96px)}
@@ -1267,8 +1236,7 @@ html[data-tone=glow] body::after{display:none!important}
 #admM .lookadm>h4,#admM .ordadm>h4{font-size:16px;margin:34px 0 12px!important;padding-top:26px;border-top:1px solid rgba(255,255,255,.07)}
 #admM .lookadm>h4:first-child,#admM .ordadm>h4:first-child{margin-top:0!important;padding-top:0;border-top:0}
 #admM .lookadm .pf,#admM .ordadm .pf{max-width:560px}
-#admM .lkadm{grid-template-columns:240px minmax(0,1fr);gap:28px}
-#admM .lkside{background:#141414;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px}
+
 /* phones: sidebar becomes a top bar */
 @media(max-width:900px){
  #admM .mbox,#admM .mbox.wide{grid-template-columns:1fr;grid-template-rows:56px auto minmax(0,1fr)}
@@ -1283,7 +1251,7 @@ html[data-tone=glow] body::after{display:none!important}
  #admM .plist{grid-row:2}
  #admM .prow{grid-template-columns:54px minmax(0,1fr);}#admM .prow .th{width:54px;height:66px}
  #admM .prow .acts{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap}
- #admM .lkadm{grid-template-columns:1fr}}
+ }
 
 /* «Вечір»: soft coloured lights drifting on the black behind the page */
 .glowbg{display:none}
@@ -1556,6 +1524,7 @@ html[data-tone=glow] .card .tag.lastt{color:#fff}
 html[data-tone=glow] .card .fav{left:auto;right:8px;top:6px;background:none;border:0;box-shadow:none}
 html[data-tone=glow] .card.sold .ph img.g,html[data-tone=glow] .card.sold .ph svg.g{opacity:.45}
 html[data-tone=glow] .card.sold .nm,html[data-tone=glow] .card.sold .pr{color:#8d8894}
+html[data-tone=glow] .card.nw{align-items:stretch}
 /* second photo on hover */
 @media(hover:hover){html[data-tone=glow] .card:hover .ph img.g{transform:scale(1.03)}}
 /* quick add by size (computer only) */
@@ -1729,7 +1698,6 @@ word(1580,'тут',PK,52,50,false,260,true);
     <p class="favempty" id="favEmpty" hidden>В обраному поки нічого. Натисни ♡ на товарі, щоб зберегти його тут.</p>
       <div class="grid" id="grid"></div>
     <div class="gempty" id="gEmpty" hidden>Нічого не знайшли за цим запитом. <button class="lnk" id="gReset" type="button">Показати весь каталог</button></div>
-    <p class="note" id="sampleNote" style="margin-top:24px">Товари тут — приклад. Додай свої через адмінку, і приклади зникнуть.</p>
       </div>
     </div>
   </div>
@@ -1750,16 +1718,6 @@ word(1580,'тут',PK,52,50,false,260,true);
     <div><h3>Допоможемо з розміром</h3><p>Напиши менеджеру в Telegram <a href="https://t.me/masonclubb" target="_blank" rel="noopener">@masonclubb</a> — підкажемо розмір і заміри перед замовленням.</p></div>
     <div><h3>Доставка Новою поштою</h3><p>Відправляємо по всій Україні протягом 24 годин, за тарифами перевізника.</p></div>
     <div><h3>Примірка на пошті</h3><p>Оглянь і приміряй річ у відділенні. Передплата 100 ₴, решта — при отриманні.</p></div>
-  </div>
-</section>
-
-<section class="sec" id="looks" style="padding-top:0" hidden>
-  <div class="wrap">
-    <div class="shead">
-      <div class="ttl"><h2 class="disp split">Образи тижня</h2><span class="hand">бери цілим образом<svg class="arr" viewBox="0 0 60 44" aria-hidden="true"><path d="M5 6c16 1 32 9 39 28M44 34l-11-2M44 34l3-11"/></svg></span></div>
-    </div>
-    <div class="looks rv" id="looksRow" tabindex="0" aria-label="Образи тижня"></div>
-    <div class="lnav" id="lnav"><button class="ib" id="lp" aria-label="Попередній образ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="ldots"></div><button class="ib" id="ln" aria-label="Наступний образ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
@@ -1921,7 +1879,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 <div class="modal" id="admM" role="dialog" aria-modal="true" aria-labelledby="admT">
   <div class="mbox wide">
     <div class="dh"><h3 id="admT">Товари й ціни</h3><div class="dhr"><button class="mb" id="ghOut" type="button" hidden>Вийти</button><button class="ib" id="admX" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
-    <div class="atabs" role="tablist"><div class="asb"><img src="__LOGO__" alt=""><span>Адмінка</span></div><button class="chip on" data-at="prod" role="tab" aria-selected="true">Товари й ціни</button><button class="chip" data-at="looks" role="tab" aria-selected="false">Підбірка тижня</button><button class="chip" data-at="rev" role="tab" aria-selected="false">Відгуки</button><button class="chip" data-at="look" role="tab" aria-selected="false">Вигляд</button><button class="chip" data-at="orders" role="tab" aria-selected="false">Замовлення</button><p class="asbn">Зміни бачать усі відвідувачі приблизно за хвилину після збереження.</p></div>
+    <div class="atabs" role="tablist"><div class="asb"><img src="__LOGO__" alt=""><span>Адмінка</span></div><button class="chip on" data-at="prod" role="tab" aria-selected="true">Товари й ціни</button><button class="chip" data-at="rev" role="tab" aria-selected="false">Відгуки</button><button class="chip" data-at="look" role="tab" aria-selected="false">Вигляд</button><button class="chip" data-at="orders" role="tab" aria-selected="false">Замовлення</button><p class="asbn">Зміни бачать усі відвідувачі приблизно за хвилину після збереження.</p></div>
     <div class="mbody adm" data-ap="prod">
       <form id="pf" class="pf" novalidate>
         <h4 id="pfT">Новий товар</h4>
@@ -1977,17 +1935,6 @@ word(1580,'тут',PK,52,50,false,260,true);
         <p class="note fmsg" id="aMsg" role="status" aria-live="polite"></p>
       </div>
     </div>
-    <div class="mbody lkadm" data-ap="looks" hidden>
-      <div class="lkside"><h4>Образи</h4><div id="lkList"></div><button class="mb" id="lkNew" type="button">+ Новий образ</button></div>
-      <div class="lkedit">
-        <h4 id="lkT">Новий образ</h4>
-        <label class="lab">Назва образу<input id="lkName" maxlength="60" placeholder="напр. Вечір над містом" autocomplete="off"></label>
-        <p class="hint">Обери 2–3 речі. Перша буде великою на картці.</p>
-        <div class="pick" id="lkPick"></div>
-        <div class="pfb"><button class="btn d" id="lkSave" type="button">Зберегти образ</button><button class="btn o" id="lkDel" type="button" hidden>Видалити образ</button><span class="lkask" id="lkAsk" hidden><span class="dq">Видалити цей образ?</span><button class="btn o" id="lkYes" type="button">Так, видалити</button><button class="btn o" id="lkNo" type="button">Ні</button></span></div>
-        <p class="note fmsg" id="lkMsg" role="status" aria-live="polite"></p>
-      </div>
-    </div>
     <div class="mbody ordadm" data-ap="orders" hidden>
       <h4>Замовлення в Telegram</h4>
       <p class="note">Коли покупець натискає «Підтвердити замовлення», сайт сам надсилає замовлення менеджеру в Telegram через вашого бота. Поки адреси немає, у покупця відкривається чат з менеджером, а замовлення копіюється, щоб його вставити.</p>
@@ -2012,7 +1959,7 @@ word(1580,'тут',PK,52,50,false,260,true);
     </div>
   </div>
 </div>
-<datalist id="catList"></datalist><datalist id="brandList"></datalist><datalist id="lookList"></datalist>
+<datalist id="catList"></datalist><datalist id="brandList"></datalist>
 
 <div class="toast" id="toast"></div>
 
@@ -2029,22 +1976,9 @@ const G={
  cap:'<path d="M44 122Q44 58 100 56Q154 58 154 120Z"/><path d="M38 120Q100 112 186 128Q172 142 120 140L44 134Z" style="opacity:.85"/><path class="d" d="M100 56V120M70 64q-12 26-10 58M130 64q12 26 10 58"/><circle cx="100" cy="56" r="5"/>'
 };
 const svg=(k,c,cls='g',extra='')=>`<svg class="${cls}" viewBox="0 0 200 200" ${extra} aria-hidden="true"><g fill="${c}">${G[k]}</g><g fill="url(#shine)">${G[k].replace(/<path class="d"[^>]*>/g,'')}</g><style>.d{fill:none;stroke:rgba(26,21,48,.3);stroke-width:2.4;stroke-linecap:round}</style></svg>`;
-/* sample catalogue: shown only until the first real product is added in the admin panel */
-const SAMPLE=[
- {id:'s1',n:'Пуховик «Cumulus»',c:'Пуховики',p:3899,k:'puffer',col:'#f6f1f3',s:['S','M','L','XL'],t:'Новинка',look:'Вечір над містом'},
- {id:'s2',n:'Худі «Mason Cloud»',c:'Худі',p:2299,k:'hoodie',col:'#d9d2e6',s:['S','M','L','XL'],t:'Новинка',look:'Захід сонця'},
- {id:'s3',n:'Зіп-худі «Nimbus»',c:'Худі',p:2499,k:'zip',col:'#a9a4c9',s:['M','L','XL'],t:'',look:'Холодний фронт'},
- {id:'s4',n:'Лонгслів «Dusk»',c:'Худі',p:1499,op:1899,k:'long',col:'#efc9b9',s:['S','M','L'],t:'Знижка',look:'Захід сонця'},
- {id:'s5',n:'Карго «Altitude»',c:'Штани',p:1999,k:'pants',col:'#8d88b0',s:['S','M','L','XL'],t:'Новинка',look:'Вечір над містом'},
- {id:'s6',n:'Кросівки «Stratus»',c:'Взуття',p:3499,k:'sneaker',col:'#f6f1f3',s:['40','41','42','43','44'],t:'',look:'Вечір над містом'},
- {id:'s7',n:'Кепка «Club»',c:'Аксесуари',p:799,k:'cap',col:'#c9bfdc',s:['One'],t:'',look:'Холодний фронт'},
- {id:'s8',n:'Пуховик «Storm»',c:'Пуховики',p:4199,k:'puffer',col:'#6f6a96',s:['M','L'],t:'Останні',look:'Холодний фронт'}
-];
-const SB={s1:'Rick Owens',s2:'ERD',s3:'Vetements',s4:'Balenciaga',s5:'Rick Owens',s6:'Maison Margiela',s7:'Supreme',s8:'Stone Island'};
 const BRANDS0=['ERD','Supreme','Vetements','Rick Owens','Balenciaga','Maison Margiela','Essentials','Stone Island','Chrome Hearts','Acne Studios'];
-SAMPLE.forEach(s=>{s.b=SB[s.id];s.d='Тут буде опис товару: тканина, посадка, догляд і на кого розмір на фото. Опис додається в адмінці.'});
 const liveGH=!(window.claude&&typeof window.claude.use==='function')&&/^https?:$/.test(location.protocol);
-let P=liveGH?[]:SAMPLE.slice(),realMode=false,curCat='Все',soon=false;
+let P=[],realMode=false,curCat='Все',soon=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(+n||0).toLocaleString('uk-UA').replace(/ |,/g,' ')+' ₴';
 const getP=id=>P.find(p=>p.id===id);
@@ -2258,8 +2192,7 @@ function renderShop(){renderNew();if(typeof renderHeroPicks==='function')renderH
  <button class="add" data-open="${esc(p.id)}">${soldAll(p)?'Продано':'Обрати розмір'}</button>${!soldAll(p)&&p.s.length?`<div class="qa" role="group" aria-label="Швидко додати в кошик">${p.s.map(s=>isSold(p,s)?'':`<button type="button" data-qa="${esc(p.id)}" data-s="${esc(s)}" aria-label="Додати ${esc(p.n)}, розмір ${esc(s)}, в кошик">${esc(s)}</button>`).join('')}</div>`:''}</article>`).join('')||(soon?`<div class="soon"><b class="disp">Скоро дроп</b><p>Нові речі вже в дорозі. Підпишись на канал, щоб першим побачити дроп і встигнути забрати свій розмір.</p><a class="btn d" href="https://t.me/themasonclub" target="_blank" rel="noopener">Наш канал</a></div>`:'<div class="gload" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
  $('#drop').classList.toggle('is-soon',soon);
  applyFilter();
- $('#sampleNote').hidden=realMode||liveGH;
- renderLooks();favUI();watch(document);
+ favUI();watch(document);
 }
 function brandList(){const own=[...new Set(P.map(p=>p.b).filter(Boolean))];return own.length?own:BRANDS0}
 /* sales: products with an old price above the current one */
@@ -2453,37 +2386,6 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 const mn=$('#mnav');$('#burger').onclick=()=>mn.classList.add('on');$('#mclose').onclick=()=>mn.classList.remove('on');
 mn.addEventListener('click',e=>{if(e.target.closest('a'))mn.classList.remove('on')});
 
-/* looks: products that share the same "Образ" name form one look */
-const POS=['left:6%;top:6%;width:50%;height:62%','left:58%;top:4%;width:34%;height:32%','left:58%;top:36%;width:34%;height:32%'];
-const lr=$('#looksRow'),ldots=$('#ldots'),lnav=$('#lnav');
-function renderLooks(){
- const g=new Map();P.forEach(p=>{const l=(p.look||'').trim();if(!l)return;if(!g.has(l))g.set(l,[]);g.get(l).push(p)});
- const L=[...g].filter(([,ps])=>ps.length>=2).map(([n,ps])=>[n,ps.slice().sort((a,b)=>(a.lookPos??9)-(b.lookPos??9))]);
- $('#looks').hidden=!L.length;
- lr.innerHTML=L.map(([name,all],li)=>{const ps=all.slice(0,3),sum=ps.reduce((a,b)=>a+b.p,0);
-  return `<article class="look"><div class="lv" style="--tint:var(--t${(li+1)%5})">${ps.map((p,i)=>vis(p,'',POS[i])).join('')}</div>
-  <div class="lb"><h3>${esc(name)}</h3><ul>${ps.map(p=>`<li><button class="ln" data-open="${esc(p.id)}">${esc(p.n)}</button><span>${fmt(p.p)}</span></li>`).join('')}</ul>
-  <div class="row" style="align-items:center"><span class="pr">${fmt(sum)}</span><button class="btn d" style="min-height:44px" data-look="${esc(ps.map(p=>p.id).join(','))}">Весь образ у кошик</button></div></div></article>`}).join('');
- lr.scrollLeft=0;requestAnimationFrame(lookNav);
-}
-lr.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openProduct(o.dataset.open);return}const b=e.target.closest('[data-look]');if(!b)return;
- let skip=0;b.dataset.look.split(',').forEach(i=>{const p=getP(i);if(!p)return;if(soldAll(p)){skip++;return}const free=p.s.filter(s=>!isSold(p,s)),s=free[Math.min(1,free.length-1)]||'—',f=cart.find(x=>x.id===p.id&&x.s===s);
-  f?f.q++:cart.push({id:p.id,s,q:1})});save();render(true);toast(skip?'Образ додано в кошик, крім проданих речей':'Образ додано в кошик');});
-/* pages = how many whole-card positions the row can scroll to */
-const cardW=()=>{const c=lr.querySelector('.look');return c?c.getBoundingClientRect().width+18:1};
-const lPages=()=>{const n=lr.children.length,per=Math.max(1,Math.round((lr.clientWidth+18)/cardW()));return Math.max(1,n-per+1)};
-const lIndex=()=>Math.round(lr.scrollLeft/cardW());
-function lookNav(){const pages=lPages(),i=Math.min(pages-1,lIndex());
- lnav.hidden=pages<2;
- if(ldots.children.length!==pages)ldots.innerHTML=Array.from({length:pages},(_,k)=>`<button aria-label="Образ ${k+1}" data-go="${k}"></button>`).join('');
- [...ldots.children].forEach((d,k)=>d.classList.toggle('on',k===i));$('#lp').disabled=i<=0;$('#ln').disabled=i>=pages-1}
-const lgo=i=>lr.scrollTo({left:Math.max(0,Math.min(lPages()-1,i))*cardW(),behavior:reduce?'auto':'smooth'});
-$('#lp').onclick=()=>lgo(lIndex()-1);$('#ln').onclick=()=>lgo(lIndex()+1);
-ldots.addEventListener('click',e=>{const d=e.target.closest('[data-go]');if(d)lgo(+d.dataset.go)});
-let lnRaf=0;lr.addEventListener('scroll',()=>{if(!lnRaf)lnRaf=requestAnimationFrame(()=>{lnRaf=0;lookNav()})},{passive:true});
-addEventListener('resize',lookNav);
-lr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#ln').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#lp').click()}});
-
 /* ===== product page: gallery, sizes, description, related; #p-<id> links straight to it ===== */
 const pvw=$('#pvw'),gm=$('#gMain'),baseTitle=document.title;
 function setLd(p){let el=document.getElementById('ldp');if(!p){if(el)el.remove();return}if(!el){el=document.createElement('script');el.type='application/ld+json';el.id='ldp';document.head.appendChild(el)}
@@ -2594,7 +2496,7 @@ const SYN={hoodie:'худі',hoody:'худі',худи:'худі',zip:'зіп',p
 const norm=s=>String(s||'').toLowerCase().replace(/[«»"'’`ʼ.,!?()\-–—/]/g,' ').replace(/ё/g,'е').replace(/ы/g,'и').replace(/э/g,'е').replace(/ъ/g,'').replace(/\s+/g,' ').trim();
 const translit=w=>/^[a-z]+$/.test(w)?w.replace(/sch/g,'щ').replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/zh/g,'ж').replace(/kh/g,'х').replace(/ts/g,'ц').replace(/yu/g,'ю').replace(/ya/g,'я').replace(/ye/g,'є').replace(/yi/g,'ї').split('').map(c=>LAT[c]||c).join(''):w;
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>i);for(let j=1;j<=b.length;j++){let pr=d[0];d[0]=j;for(let i=1;i<=a.length;i++){const tmp=d[i];d[i]=Math.min(d[i]+1,d[i-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=tmp}}return d[a.length]}
-function score(p,qs){const name=norm(p.n+' '+(p.b||'')),hay=norm([p.n,p.b,p.c,p.t,p.d,p.look,(p.s||[]).join(' ')].join(' ')),words=hay.split(' ');let sc=0;
+function score(p,qs){const name=norm(p.n+' '+(p.b||'')),hay=norm([p.n,p.b,p.c,p.t,p.d,(p.s||[]).join(' ')].join(' ')),words=hay.split(' ');let sc=0;
  for(const q0 of qs){const vars=[...new Set([q0,SYN[q0],translit(q0),SYN[translit(q0)]].filter(Boolean))];let best=0;
   for(const q of vars){if(name.includes(q))best=Math.max(best,name.startsWith(q)||name.includes(' '+q)?5:4);else if(hay.includes(q))best=Math.max(best,2);
    else if(q.length>=4&&words.some(w=>w.length>=3&&(lev(q,w.slice(0,q.length+1))<=1||lev(q,w)<=(q.length>6?2:1))))best=Math.max(best,1)}
@@ -2639,9 +2541,9 @@ function renderAdminList(){
  const list=realMode?P:[];
  $('#pCount').textContent=list.length?`(${list.length})`:'';
  $('#pList').innerHTML=list.length?list.map(p=>`<div class="prow"><div class="th">${vis(p,'')}</div>
-  <div><b>${esc(p.n)}</b><small>${esc(p.c)}${p.look?' · образ «'+esc(p.look)+'»':''}</small><span class="soq" title="Натисни розмір, щоб позначити проданим">${(p.s.length?p.s:['*']).map(k=>`<button type="button" class="${p.so.includes(k)?'x':''}" data-soq="${esc(p.id)}" data-k="${esc(k)}" aria-pressed="${p.so.includes(k)}">${k==='*'?'Є/немає':esc(k)}</button>`).join('')}</span><span class="qpw"><input class="qp" type="number" min="1" step="1" inputmode="numeric" value="${p.p}" data-qp="${esc(p.id)}" aria-label="Ціна ${esc(p.n)}"> ₴</span></div>
+  <div><b>${esc(p.n)}</b><small>${esc(p.c)}</small><span class="soq" title="Натисни розмір, щоб позначити проданим">${(p.s.length?p.s:['*']).map(k=>`<button type="button" class="${p.so.includes(k)?'x':''}" data-soq="${esc(p.id)}" data-k="${esc(k)}" aria-pressed="${p.so.includes(k)}">${k==='*'?'Є/немає':esc(k)}</button>`).join('')}</span><span class="qpw"><input class="qp" type="number" min="1" step="1" inputmode="numeric" value="${p.p}" data-qp="${esc(p.id)}" aria-label="Ціна ${esc(p.n)}"> ₴</span></div>
   <div class="acts"><button class="mb" data-ed="${esc(p.id)}">Змінити</button>${onGH?`<button class="mb" data-post="${esc(p.id)}">У канал</button>`:''}<button class="mb del" data-del="${esc(p.id)}">Видалити</button></div></div>`).join('')
-  :`<p class="note">Поки що на сайті показані приклади. Додай перший товар — приклади зникнуть, і на сайті будуть лише твої.</p><button class="btn o" id="impS" type="button" style="margin-top:12px">Перенести приклади в адмінку, щоб редагувати</button>`;
+  :`<p class="note">Товарів ще немає. Натисни «Новий товар», щоб додати перший.</p>`;
  const uniq=a=>[...new Set(a.filter(Boolean))];
  $('#brandList').innerHTML=uniq([...P.map(p=>p.b),...BRANDS0]).map(c=>`<option value="${esc(c)}">`).join('');
  $('#catList').innerHTML=uniq([...P.map(p=>p.c),'Худі','Пуховики','Штани','Футболки','Взуття','Аксесуари']).map(c=>`<option value="${esc(c)}">`).join('');
@@ -2689,7 +2591,7 @@ pf.addEventListener('submit',async e=>{e.preventDefault();if(busy||!S.ok())retur
    if(!ph.id){const r=await S.upload(ph.blob);ph.id=r.id;ph.entry=r.entry}if(ph.entry)add.push(ph.entry);imgs.push(ph.id)}
   const data={n,b:$('#fB').value.trim().slice(0,40),p,op:Math.round(+$('#fOP').value)||0,c,t:$('#fT').value,
    s:$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),so:fSold.slice(),m:Object.fromEntries([['l','#fML'],['w','#fMW'],['sl','#fMS'],['ws','#fMT']].map(([k,s])=>[k,Math.round(+$(s).value)||0]).filter(([,v])=>v>0&&v<400)),look:prev?prev.look||'':'',
-   k:$('#fK').value,col:okCol($('#fCol').value),img:imgs[0]||'',imgs,d:$('#fD').value.trim().slice(0,1200),lookPos:prev?prev.lookPos??9:9,created:prev&&prev.created?prev.created:Date.now()};
+   k:$('#fK').value,col:okCol($('#fCol').value),img:imgs[0]||'',imgs,d:$('#fD').value.trim().slice(0,1200),created:prev&&prev.created?prev.created:Date.now()};
   const firstBlob=photos[0]&&photos[0].blob||null,wantPost=onGH&&$('#fPost').checked;
   msg('Зберігаю…');const pid=await S.saveProduct(editId,data,add,prev?(prev.imgs||[]).filter(x=>!imgs.includes(x)):[]);
   const was=editId;resetForm(true);msg(done(was?'Збережено.':'Товар додано.'));
@@ -2715,14 +2617,10 @@ $('#pList').addEventListener('change',async e=>{const q=e.target.closest('[data-
  if(v===p.p)return;q.disabled=true;
  try{await S.patch([[p.id,{p:v}]],`Ціна: ${p.n} — ${v} ₴`);q.classList.add('ok');msg(done(`Ціну «${p.n}» оновлено: ${fmt(v)}.`))}catch(err){q.value=p.p;msg(errText(err))}finally{q.disabled=false}});
 $('#pList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.qp')){e.preventDefault();e.target.blur()}});
-/* copy the sample catalogue into the database so it becomes editable */
-$('#pList').addEventListener('click',async e=>{if(!e.target.closest('#impS')||!S.ok()||busy)return;busy=true;e.target.disabled=true;msg('Переношу приклади…');
- try{const now=Date.now();await S.addMany(SAMPLE.map((s,i)=>({n:s.n,p:s.p,op:s.op||0,c:s.c,t:s.t||'',s:s.s,look:s.look||'',lookPos:9,b:s.b||'',d:s.d||'',imgs:[],k:s.k,col:s.col,img:'',created:now-i*1000})),'Приклади товарів');
-  msg(done('Готово — тепер усі товари можна змінювати.'))}catch(err){msg(errText(err))}finally{busy=false}});
 /* admin tabs */
 admM.querySelector('.atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;
  admM.querySelectorAll('[data-at]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('#admT').textContent=b.textContent;admM.querySelector('.mbox').scrollTop=0;admM.querySelectorAll('.mbody').forEach(m=>m.scrollTop=0);
- admM.querySelectorAll('[data-ap]').forEach(x=>x.hidden=x.dataset.ap!==b.dataset.at);if(b.dataset.at==='looks')renderLookAdmin();if(b.dataset.at==='rev')renderRevAdmin();if(b.dataset.at==='look'){$('#aT').value=siteSet.ann||'';$('#hT').value=siteSet.heroT||'';$('#hDel').hidden=!okImg(siteSet.heroImg||'')&&!okImg(siteSet.heroImgM||'');$('#hMsg').textContent='';$('#aL').value=siteSet.annLink||''}if(b.dataset.at==='orders'){$('#oUrl').value=siteSet.orderUrl||'';$('#oTs').value=siteSet.tsKey||'';$('#oCf').value=siteSet.cfToken||'';$('#oMsg').textContent=''}});
+ admM.querySelectorAll('[data-ap]').forEach(x=>x.hidden=x.dataset.ap!==b.dataset.at);if(b.dataset.at==='rev')renderRevAdmin();if(b.dataset.at==='look'){$('#aT').value=siteSet.ann||'';$('#hT').value=siteSet.heroT||'';$('#hDel').hidden=!okImg(siteSet.heroImg||'')&&!okImg(siteSet.heroImgM||'');$('#hMsg').textContent='';$('#aL').value=siteSet.annLink||''}if(b.dataset.at==='orders'){$('#oUrl').value=siteSet.orderUrl||'';$('#oTs').value=siteSet.tsKey||'';$('#oCf').value=siteSet.cfToken||'';$('#oMsg').textContent=''}});
 /* admin: which sizes are sold out */
 let fSold=[];
 function renderSoldPick(){const s=$('#fS').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),keys=s.length?s:['*'];fSold=fSold.filter(x=>keys.includes(x));
@@ -2811,37 +2709,6 @@ $('#oTest').onclick=async()=>{const u=$('#oUrl').value.trim();if(!/^https:\/\/\S
   const d=await r.json().catch(()=>({}));
   oMsg(d.ok?'Готово — перевір Telegram менеджера.':d.error==='captcha'?'Обробник вимагає перевірку Turnstile: тестове з адмінки працює тільки на GitHub-сайті після входу.':d.error==='not_configured'?'Обробник ще не налаштований: додай BOT_TOKEN і CHAT_ID.':d.error==='telegram'?'Telegram не прийняв повідомлення: перевір CHAT_ID і чи натиснув менеджер Start у боті.':'Обробник відповів помилкою — перевір адресу.')}
  catch(_){oMsg('Не вдалося з’єднатися з обробником — перевір адресу.')}finally{b.disabled=false}};
-/* weekly looks editor: a look is the products that carry its name */
-let lkEdit=null,lkSel=[];const lkMsg=t=>{$('#lkMsg').textContent=t};
-function lookGroups(){const g=new Map();(realMode?P:[]).forEach(p=>{const l=(p.look||'').trim();if(!l)return;if(!g.has(l))g.set(l,[]);g.get(l).push(p)});return g}
-function renderLookAdmin(){
- const g=lookGroups();
- $('#lkList').innerHTML=[...g].map(([n,ps])=>`<button class="lk${n===lkEdit?' on':''}" data-lk="${esc(n)}">${esc(n)}<small>${ps.length} ${ps.length<2?'річ — замало для показу':'речі'}</small></button>`).join('')||'<p class="note">Образів ще немає.</p>';
- if(!realMode){$('#lkPick').innerHTML='<p class="note">Спершу додай свої товари у вкладці «Товари й ціни».</p>';$('#lkSave').disabled=true;return}
- $('#lkSave').disabled=false;
- $('#lkPick').innerHTML=P.map(p=>{const k=lkSel.indexOf(p.id);return `<label><input type="checkbox" data-pk="${esc(p.id)}"${k>-1?' checked':''}>${k>-1?`<span class="num">${k+1}</span>`:''}<span class="th">${vis(p,'')}</span><span>${esc(p.n)}</span></label>`}).join('');
-}
-function openLook(name){lkEdit=name;$('#lkAsk').hidden=true;$('#lkDel').dataset.sure='';lkSel=name?P.filter(p=>p.look===name).map(p=>p.id).slice(0,3):[];
- $('#lkName').value=name||'';$('#lkT').textContent=name?'Образ: '+name:'Новий образ';$('#lkDel').hidden=!name;lkMsg('');renderLookAdmin()}
-$('#lkList').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(b)openLook(b.dataset.lk)});
-$('#lkNew').onclick=()=>{openLook(null);$('#lkName').focus()};
-$('#lkPick').addEventListener('change',e=>{const c=e.target.closest('[data-pk]');if(!c)return;const id=c.dataset.pk;
- if(c.checked){if(lkSel.length>=3){c.checked=false;lkMsg('Максимум 3 речі в образі.');return}lkSel.push(id)}else lkSel=lkSel.filter(x=>x!==id);lkMsg('');renderLookAdmin()});
-$('#lkSave').onclick=async()=>{if(busy||!S.ok())return;const name=$('#lkName').value.trim();
- if(!name){lkMsg('Напиши назву образу.');return}if(lkSel.length<2){lkMsg('Обери хоча б 2 речі.');return}
- const clash=P.some(p=>p.look===name)&&name!==lkEdit;if(clash){lkMsg('Образ з такою назвою вже є — обери іншу назву.');return}
- const ch=[];P.forEach(p=>{const want=lkSel.includes(p.id)?name:((p.look===lkEdit&&lkEdit)?'':p.look);if((want||'')!==(p.look||''))ch.push([p.id,want])});
- /* keep the picked order: first picked is shown large */
- busy=true;$('#lkSave').disabled=true;lkMsg('Зберігаю…');
- try{const m=new Map(ch.map(([id,look])=>[id,{look}]));lkSel.forEach((id,i)=>{if(getP(id))m.set(id,{...(m.get(id)||{}),lookPos:i})});
-  await S.patch([...m],'Образ: '+name);
-  lkEdit=name;$('#lkT').textContent='Образ: '+name;$('#lkDel').hidden=false;lkMsg(done('Образ збережено.'))}catch(err){lkMsg(errText(err))}finally{busy=false;$('#lkSave').disabled=false}};
-$('#lkDel').onclick=async()=>{if(busy||!S.ok()||!lkEdit)return;const b=$('#lkDel');
- if(b.dataset.sure!=='1'){b.dataset.sure='1';b.hidden=true;$('#lkAsk').hidden=false;return}
- $('#lkAsk').hidden=true;b.hidden=false;b.dataset.sure='';b.disabled=true;lkMsg('Видаляю образ…');
- busy=true;try{await S.patch(P.filter(p=>p.look===lkEdit).map(p=>[p.id,{look:''}]),'Образ прибрано: '+lkEdit);lkMsg(done('Образ прибрано, речі лишились у каталозі.'));openLook(null)}catch(err){lkMsg(errText(err))}finally{busy=false;b.disabled=false}};
-$('#lkYes').onclick=()=>$('#lkDel').onclick();
-$('#lkNo').onclick=()=>{$('#lkAsk').hidden=true;const b=$('#lkDel');b.hidden=false;b.dataset.sure=''};
 /* look tab: preview fonts live, save font + night setting for everyone */
 function fromDoc(d){const v=d.data()||{};return{id:d.id,n:String(v.n||'Без назви').slice(0,80),c:String(v.c||'Інше').slice(0,40),b:String(v.b||'').slice(0,40),p:Math.max(0,+v.p||0),op:Math.max(0,+v.op||0),
  s:Array.isArray(v.s)?v.s.map(String).filter(Boolean).slice(0,12):[],so:Array.isArray(v.so)?v.so.map(String).slice(0,13):[],t:String(v.t||'').slice(0,20),look:String(v.look||'').slice(0,60),lookPos:Number.isFinite(+v.lookPos)?+v.lookPos:9,
@@ -2906,7 +2773,7 @@ function cfBeacon(tok){if(cfOn||!liveGH||!/^[\w-]{10,80}$/.test(tok||''))return;
 /* live catalogue: Claude database inside the artifact, the repo's shop.json on GitHub Pages; samples stay until there is something */
 function setProducts(list,cached){
  if(!list.length&&cached&&!realMode)return;
- realMode=list.length>0;P=realMode?list:(liveGH?[]:SAMPLE.slice());soon=liveGH&&!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on')){renderAdminList();if(!admM.querySelector('[data-ap="looks"]').hidden)renderLookAdmin()}}
+ realMode=list.length>0;P=list.slice();soon=!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(admM.classList.contains('on'))renderAdminList()}
 function applySettings(v){v=v||{};siteSet=v;if(typeof renderReviews==='function')renderReviews();setAnn(v.ann,v.annLink);setHero(v);tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';try{localStorage.removeItem('mason_look')}catch(_){}}
 /* GitHub Pages: the admin signs in once per device with a GitHub key that can only change this repo */
 const ghM=$('#ghM'),ghMsg=t=>{$('#ghMsg').textContent=t};
