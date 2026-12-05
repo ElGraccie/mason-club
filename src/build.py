@@ -5,7 +5,7 @@ import base64,re,sys
 LINKED=not (len(sys.argv)>1 and sys.argv[1]=='single')
 t=open('src/template.html',encoding='utf-8').read()
 def uri(f): return 'assets/'+f if LINKED else 'data:image/webp;base64,'+base64.b64encode(open('assets/'+f,'rb').read()).decode()
-A={'GR':'grain.webp','LOGO':'logo.webp','LOGOH':'logo_hero.webp','CARD':'card.webp'}
+A={'GR':'grain.webp','LOGO':'logo.webp','LOGOH':'logo_hero.webp','CARD':'card.webp','CARDB':'card_b.webp'}
 ICONS={'FAV16':'fav16.png','FAV32':'fav32.png','FAV48':'fav48.png','FAV64':'fav64.png','FAV180':'fav180.png','FAV192':'fav192.png'}
 t=re.sub(r'href="__(FAV\w+)__"',lambda m:'href="'+('assets/'+ICONS[m.group(1)]+'?v=4' if LINKED else 'data:image/png;base64,'+base64.b64encode(open('assets/'+ICONS[m.group(1)],'rb').read()).decode())+'"',t)
 t=re.sub(r'src="__(\w+)__"',r'data-a="\1"',t)
