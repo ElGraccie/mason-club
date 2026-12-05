@@ -1663,6 +1663,11 @@ html.has-ann #accp{padding-top:calc(130px + 34px)}
 .acgo[aria-disabled=true]{opacity:.5;pointer-events:none}
 .acmsg{margin:12px 0 0;min-height:1.4em}
 .acmsg a{color:#fff}
+.acside{display:grid;gap:12px}
+.ackfig{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:760/479;background:#09080b;box-shadow:0 30px 60px -34px #000,0 0 0 1px rgba(255,255,255,.08)}
+.ackfig img{display:block;width:100%;height:100%}
+.acknk{position:absolute;right:4%;top:6%;padding:6px 11px;border-radius:999px;background:rgba(9,8,11,.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12.5px;font-weight:600;color:#fff}
+.acknk[hidden]{display:none}
 .acben{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .acben li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:#131116;padding:20px}
 .acben i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#f3f1f5}
@@ -1844,7 +1849,7 @@ word(1580,'тут',PK,52,50,false,260,true);
     <h2 class="acH" id="accH">Особистий кабінет</h2>
     <div class="acgrid">
       <div class="accard" id="accB" aria-live="polite"></div>
-      <ul class="acben" aria-label="Що дає кабінет"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/></svg></i><div><b>Картка клієнта −5%</b><p>Фізичну картку покладемо в першу посилку. З нею −5% на всі наступні замовлення.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h11v9H3zM14 10.5h4l3 3v3h-7"/><circle cx="7" cy="17.6" r="1.7"/><circle cx="17" cy="17.6" r="1.7"/></svg></i><div><b>Трекінг посилки</b><p>Статус замовлення й номер ТТН Нової Пошти з’являються тут одразу після відправки.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></i><div><b>Оформлення в 1 клік</b><p>Ім’я, телефон і відділення збережуться — наступного разу лише підтвердиш.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><div><b>Обране та сповіщення</b><p>Розмір розібрали? Натисни «Повідомити» — напишемо в Telegram, щойно він повернеться.</p></div></li></ul>
+      <div class="acside"><figure class="ackfig"><img data-a="CARD" alt="Картка клієнта Mason Club: −5% на кожне наступне замовлення" width="760" height="479" loading="lazy"><figcaption class="acknk" id="accKN" hidden></figcaption></figure><ul class="acben" aria-label="Що дає кабінет"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/></svg></i><div><b>Картка клієнта −5%</b><p>Фізичну картку покладемо в першу посилку. З нею −5% на всі наступні замовлення.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h11v9H3zM14 10.5h4l3 3v3h-7"/><circle cx="7" cy="17.6" r="1.7"/><circle cx="17" cy="17.6" r="1.7"/></svg></i><div><b>Трекінг посилки</b><p>Статус замовлення й номер ТТН Нової Пошти з’являються тут одразу після відправки.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></i><div><b>Оформлення в 1 клік</b><p>Ім’я, телефон і відділення збережуться — наступного разу лише підтвердиш.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><div><b>Обране та сповіщення</b><p>Розмір розібрали? Натисни «Повідомити» — напишемо в Telegram, щойно він повернеться.</p></div></li></ul></div>
     </div>
   </div>
 </section>
@@ -2148,7 +2153,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 
 <script>
 {
-const A={GR:"assets/grain.webp",LOGO:"assets/logo.webp",LOGOH:"assets/logo_hero.webp"};
+const A={GR:"assets/grain.webp",LOGO:"assets/logo.webp",LOGOH:"assets/logo_hero.webp",CARD:"assets/card.webp"};
 const $=s=>document.querySelector(s);
 const G={
  hoodie:'<path d="M70 40Q100 18 130 40L160 55 185 122 164 130 150 96V176H50V96L36 130 15 122 40 55Z"/><path class="d" d="M78 42Q100 74 122 42M92 58v26M108 58v26M70 136h60l-6 24H76Z"/>',
@@ -3001,7 +3006,7 @@ renderShop();render();checkHash();
   else{if(!on())return;H.classList.remove('accv');PG.hidden=true;stop();pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}}
  const render=()=>{if(acc&&acc.t)orders();else login()};
  /* ---- signed out: name, phone, 6 boxes for the code ---- */
- function login(){stop();sent=false;code='';
+ function login(){stop();sent=false;code='';$('#accKN').hidden=true;
   if(!orderUrl){if(wait++<10){B.innerHTML='<div class="acload"></div>';timer=setTimeout(login,500);return}
    B.innerHTML='<h3 class="acct">Вхід або реєстрація</h3><p class="acsub">Кабінет запрацює, щойно підключать обробник замовлень. Поки що статус підкаже менеджер у Telegram.</p>';return}
   const b=buyer();
@@ -3069,7 +3074,7 @@ renderShop();render();checkHash();
  function wlist(){const W=$('#accW');if(!W)return;
   W.innerHTML=watches.length?`<div class="acwl">${watches.map(w=>{const p=getP(w.id);return `<div class="acw"><span>${p?`<a href="#p-${esc(w.id)}">${esc(p.n)}</a>`:esc(w.n||'Річ')} <small>${w.s==='*'?'будь-який розмір':'розмір '+esc(w.s)}</small></span><button class="lnk" type="button" data-unw="${esc(w.id)}" data-s="${esc(w.s)}">Прибрати</button></div>`}).join('')}</div>`
    :'<p class="note">Тут будуть розміри, яких ти чекаєш. Натисни на проданий розмір у товарі — і «Повідомити, коли з’явиться».</p>'}
- async function orders(fresh){stop();if(busyA)return;busyA=true;const b=buyer(),nm=b.coN||'';
+ async function orders(fresh){stop();if(busyA)return;busyA=true;const b=buyer(),nm=b.coN||'';const kn=$('#accKN');kn.textContent='@'+acc.nick;kn.hidden=false;
   B.innerHTML=`<div class="acme"><span class="acav" aria-hidden="true">${esc((nm||acc.nick).trim().charAt(0).toUpperCase())}</span><div><b>${esc(nm||'@'+acc.nick)}</b><small>${nm?'@'+esc(acc.nick):'Telegram'}</small></div><div class="acchb"><button class="lnk" id="accRe" type="button">Оновити</button><button class="lnk" id="accOut" type="button">Вийти</button></div></div>
   <div class="ackart" id="accK">${KART}<span>Картку клієнта −5% покладемо в першу посилку.</span></div>
   <h4 class="acsec">Мої замовлення</h4><div class="acol" id="accL"><div class="acload"></div></div>
