@@ -1598,10 +1598,13 @@ html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f
 @keyframes vcSway{0%{rotate:-2deg;translate:0 0}50%{translate:0 -8px}100%{rotate:2deg;translate:0 0}}
 .vc{position:relative;width:100%;aspect-ratio:85.6/54;cursor:pointer;transform-style:preserve-3d;transition:transform .35s ease-out;outline:none;-webkit-tap-highlight-color:transparent}
 .vc:focus-visible .vc-f,.vc:focus-visible .vc-b{box-shadow:0 0 0 2px #fff,0 34px 70px -28px rgba(0,0,0,.95)}
-.vc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.vc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.45,0,.55,1)}
 .vc.flip .vc-in{transform:rotateY(180deg)}
 .vc-f,.vc-b{position:absolute;inset:0;border-radius:4.4%/7%;overflow:hidden;background:#09080b;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 34px 70px -28px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1)}
 .vc-b{transform:rotateY(180deg)}
+/* swap the faces exactly when the card is edge-on, so no browser can show the front mirrored */
+.vc-f{transition:opacity 0s .4s,visibility 0s .4s}.vc-b{opacity:0;visibility:hidden;transition:opacity 0s .4s,visibility 0s .4s}
+.vc.flip .vc-f{opacity:0;visibility:hidden}.vc.flip .vc-b{opacity:1;visibility:visible}
 .vc-f img,.vc-b img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-select:none}
 .vc-f:before,.vc-f:after,.vc-b:after{content:"";position:absolute;inset:0;pointer-events:none}
 .vc-f:before{background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.18) 48%,rgba(255,226,236,.08) 52%,transparent 62%);background-size:300% 100%;background-position:150% 0;animation:vcShine 6s ease-in-out infinite;mix-blend-mode:screen}
@@ -1613,7 +1616,7 @@ html[data-tone=glow] #ghM .mbox,html[data-tone=glow] #sizeM .mbox{background:#0f
 .vc-qr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .vc-hint{margin:16px 0 0;text-align:center;color:#8d8894;font-size:12.5px}
 .vc-f .acknk{z-index:2}
-@media(prefers-reduced-motion:reduce){.vcs,.vc-f:before{animation:none}.vc-in{transition-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.vcs,.vc-f:before{animation:none}.vc-in{transition-duration:.01s}.vc-f,.vc-b{transition-delay:0s}}
 .club .clubg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,52px);border:1px solid rgba(255,255,255,.09);border-radius:28px;background:radial-gradient(70% 90% at 88% 10%,rgba(220,166,184,.13),transparent 60%),#121015}
 .club h2{margin:0 0 14px}
 .club p.cl{margin:0 0 18px;max-width:46ch;color:#cfcad5;font-size:15.5px;line-height:1.55}
