@@ -874,11 +874,12 @@ html[data-tone=glow] .rc .ph{border-radius:4px}
 .intro.x3.gone{visibility:hidden}
 .intro .ilw{position:relative;display:grid;place-items:center}
 .intro .ilb{display:none}
-.intro.x3 .ilw{transform-style:preserve-3d;transform:perspective(1000px) rotateY(-360deg) scale(.72);animation:introLogo3 2.8s cubic-bezier(.2,.7,.25,1) 1s forwards;will-change:transform}
+.intro.x3 .ilw{transform:scale(.86);animation:introLogo3 2.8s cubic-bezier(.2,.7,.25,1) 1s forwards;will-change:transform}
 .intro.x3 .il{opacity:0;transform:none;animation:ilFade .5s ease 1s forwards;filter:none;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @keyframes ilFade{to{opacity:1}}
-.intro.x3 .ilb{display:block;position:absolute;inset:0;transform:rotateY(180deg);animation:ilFade .5s ease 1s forwards}
-@keyframes introLogo3{0%{transform:perspective(1000px) rotateY(-360deg) scale(.72)}100%{transform:perspective(1000px) rotateY(0deg) scale(1)}}
+.intro.x3 .ilb{display:none}
+/* the logo no longer spins: it fades in and grows a little */
+@keyframes introLogo3{0%{transform:scale(.86)}100%{transform:scale(1)}}
 /* no altitude meter, no item counter by the logo */
 .alt{display:none!important}
 .hero .stk{display:none!important}
@@ -1879,7 +1880,7 @@ word(1580,'тут',PK,52,50,false,260,true);
     <h2 class="acH" id="accH">Особистий кабінет</h2>
     <div class="acgrid">
       <div class="accard" id="accB" aria-live="polite"></div>
-      <div class="acside"><figure class="ackfig"><div class="lcw"><div class="vcs"><div class="vc" role="button" tabindex="0" aria-pressed="false" aria-label="Картка клієнта Mason Club −5%. Натисни, щоб перевернути"><div class="vc-in"><div class="vc-f"><img src="__CARD__" alt="" width="1040" height="656" loading="lazy" decoding="async"><span class="acknk" id="accKN" hidden></span></div><div class="vc-b"><img src="__CARDB__" alt="" width="1040" height="656" loading="lazy" decoding="async"><a class="vc-qr t" href="https://t.me/themasonclub" target="_blank" rel="noopener" tabindex="-1" aria-label="Telegram-канал Mason Club"></a><a class="vc-qr k" href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener" tabindex="-1" aria-label="TikTok Mason Club"></a></div></div></div></div></div><p class="vc-hint">Сама повертається боком з QR — або натисни, щоб перевернути</p></figure><ul class="acben" aria-label="Що дає кабінет"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/></svg></i><div><b>Картка клієнта −5%</b><p>Фізичну картку покладемо в першу посилку. З нею −5% на всі наступні замовлення.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h11v9H3zM14 10.5h4l3 3v3h-7"/><circle cx="7" cy="17.6" r="1.7"/><circle cx="17" cy="17.6" r="1.7"/></svg></i><div><b>Трекінг посилки</b><p>Статус замовлення й номер ТТН Нової Пошти з’являються тут одразу після відправки.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></i><div><b>Оформлення в 1 клік</b><p>Ім’я, телефон і відділення збережуться — наступного разу лише підтвердиш.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><div><b>Обране та сповіщення</b><p>Розмір розібрали? Натисни «Повідомити» — напишемо в Telegram, щойно він повернеться.</p></div></li></ul></div>
+      <div class="acside"><figure class="ackfig"><div class="lcw"><div class="vcs"><div class="vc" role="button" tabindex="0" aria-pressed="false" aria-label="Картка клієнта Mason Club −5%. Натисни, щоб перевернути"><div class="vc-in"><div class="vc-f"><img src="__CARD__" alt="" width="1040" height="656" loading="lazy" decoding="async"></div><div class="vc-b"><img src="__CARDB__" alt="" width="1040" height="656" loading="lazy" decoding="async"><a class="vc-qr t" href="https://t.me/themasonclub" target="_blank" rel="noopener" tabindex="-1" aria-label="Telegram-канал Mason Club"></a><a class="vc-qr k" href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener" tabindex="-1" aria-label="TikTok Mason Club"></a></div></div></div></div></div><p class="vc-hint">Сама повертається боком з QR — або натисни, щоб перевернути</p></figure><ul class="acben" aria-label="Що дає кабінет"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/></svg></i><div><b>Картка клієнта −5%</b><p>Фізичну картку покладемо в першу посилку. З нею −5% на всі наступні замовлення.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h11v9H3zM14 10.5h4l3 3v3h-7"/><circle cx="7" cy="17.6" r="1.7"/><circle cx="17" cy="17.6" r="1.7"/></svg></i><div><b>Трекінг посилки</b><p>Статус замовлення й номер ТТН Нової Пошти з’являються тут одразу після відправки.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></i><div><b>Оформлення в 1 клік</b><p>Ім’я, телефон і відділення збережуться — наступного разу лише підтвердиш.</p></div></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></i><div><b>Обране та сповіщення</b><p>Розмір розібрали? Натисни «Повідомити» — напишемо в Telegram, щойно він повернеться.</p></div></li></ul></div>
     </div>
   </div>
 </section>
@@ -3060,7 +3061,7 @@ document.querySelectorAll('.vc').forEach(c=>{
   else{if(!on())return;H.classList.remove('accv');PG.hidden=true;stop();pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}}
  const render=()=>{if(acc&&acc.t)orders();else login()};
  /* ---- signed out: name, phone, 6 boxes for the code ---- */
- function login(){stop();sent=false;code='';$('#accKN').hidden=true;
+ function login(){stop();sent=false;code='';
   if(!orderUrl){if(wait++<10){B.innerHTML='<div class="acload"></div>';timer=setTimeout(login,500);return}
    B.innerHTML='<h3 class="acct">Вхід або реєстрація</h3><p class="acsub">Кабінет запрацює, щойно підключать обробник замовлень. Поки що статус підкаже менеджер у Telegram.</p>';return}
   const b=buyer();
@@ -3128,7 +3129,7 @@ document.querySelectorAll('.vc').forEach(c=>{
  function wlist(){const W=$('#accW');if(!W)return;
   W.innerHTML=watches.length?`<div class="acwl">${watches.map(w=>{const p=getP(w.id);return `<div class="acw"><span>${p?`<a href="#p-${esc(w.id)}">${esc(p.n)}</a>`:esc(w.n||'Річ')} <small>${w.s==='*'?'будь-який розмір':'розмір '+esc(w.s)}</small></span><button class="lnk" type="button" data-unw="${esc(w.id)}" data-s="${esc(w.s)}">Прибрати</button></div>`}).join('')}</div>`
    :'<p class="note">Тут будуть розміри, яких ти чекаєш. Натисни на проданий розмір у товарі — і «Повідомити, коли з’явиться».</p>'}
- async function orders(fresh){stop();if(busyA)return;busyA=true;const b=buyer(),nm=b.coN||'';const kn=$('#accKN');kn.textContent='@'+acc.nick;kn.hidden=false;
+ async function orders(fresh){stop();if(busyA)return;busyA=true;const b=buyer(),nm=b.coN||'';
   B.innerHTML=`<div class="acme"><span class="acav" aria-hidden="true">${esc((nm||acc.nick).trim().charAt(0).toUpperCase())}</span><div><b>${esc(nm||'@'+acc.nick)}</b><small>${nm?'@'+esc(acc.nick):'Telegram'}</small></div><div class="acchb"><button class="lnk" id="accRe" type="button">Оновити</button><button class="lnk" id="accOut" type="button">Вийти</button></div></div>
   <div class="ackart" id="accK">${KART}<span>Картку клієнта −5% покладемо в першу посилку.</span></div>
   <h4 class="acsec">Мої замовлення</h4><div class="acol" id="accL"><div class="acload"></div></div>

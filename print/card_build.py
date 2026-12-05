@@ -38,7 +38,6 @@ body{{font-family:"DM Sans","Inter",sans-serif;-webkit-print-color-adjust:exact;
  <div class="txt"><div class="lab">Картка клієнта</div><div class="big">−5%</div><div class="sub">на кожне наступне<br>замовлення в Mason Club</div></div></div>
 <div class="card b" id="back"><div class="grain"></div><img class="wm" src="logo.webp" alt=""><div class="pc">−5%</div>
  <div class="info"><b>Як це працює</b>Замовляй з того ж ніку в Telegram — менеджер сам врахує знижку.<br><br>Скануй QR, щоб першим бачити дропи.</div>
- <div class="nick"><span>Твій нік у Telegram</span>@</div>
  <div class="qrs"><div class="q"><div class="t">{tg}</div><div class="l">{TG}Telegram</div><small>@themasonclub</small></div>
  <div class="q"><div class="t">{tt}</div><div class="l">{TT}TikTok</div><small>@masonclub1</small></div></div></div>
 </body></html>'''
