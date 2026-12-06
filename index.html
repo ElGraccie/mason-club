@@ -1754,6 +1754,7 @@ html.has-ann #accp{padding-top:calc(130px + 34px)}
 .acwait{margin:0;font-size:13px;color:#9c97a3}
 .acempty{display:grid;gap:10px;justify-items:start;padding:10px 0}
 .acempty p{margin:0}
+.copriv{margin:8px 0 0;font-size:11.5px;line-height:1.45;color:#8d8894}
 #cdAcc{margin-top:10px}
 @media(max-width:700px){.hd #accBtn{display:grid}}
 /* ===== phone tab bar ===== */
@@ -1944,7 +1945,7 @@ word(1580,'тут',PK,52,50,false,260,true);
   <div class="wrap spig">
     <div><h3>Допоможемо з розміром</h3><p>Напиши менеджеру в Telegram <a href="https://t.me/masonclubb" target="_blank" rel="noopener">@masonclubb</a> — підкажемо розмір і заміри перед замовленням.</p></div>
     <div><h3>Доставка Новою поштою</h3><p>Відправляємо по всій Україні протягом 24 годин, за тарифами перевізника.</p></div>
-    <div><h3>Примірка на пошті</h3><p>Оглянь і приміряй річ у відділенні. Передплата 100 ₴, решта — при отриманні.</p></div>
+    <div><h3>Примірка на пошті</h3><p>Оглянь і приміряй річ у відділенні. Передплата 100 ₴ і решта при отриманні — або повна оплата одразу. Не підійшло — відмовся від посилки на пошті, тоді не повертається лише вартість доставки.</p></div>
   </div>
 </section>
 
@@ -1960,8 +1961,9 @@ word(1580,'тут',PK,52,50,false,260,true);
       <details><summary>Це оригінал?</summary><p>Ні, ми продаємо люкс-репліки. Перед замовленням менеджер скине живі фото й відео саме твоєї речі, щоб ти бачив усі деталі.</p></details>
       <details><summary>Коли відправите?</summary><p>Протягом 24 годин після підтвердження замовлення. Новою Поштою по Україні посилка йде 1–2 дні.</p></details>
       <details><summary>Хто платить за доставку?</summary><p>Покупець, за тарифами Нової Пошти — оплачуєш при отриманні разом із рештою суми.</p></details>
-      <details><summary>Як оплатити?</summary><p>Передплата 100 ₴, решту оплачуєш при отриманні у відділенні.</p></details>
-      <details><summary>Можна приміряти перед оплатою?</summary><p>Так, оглядаєш і міряєш річ у відділенні Нової Пошти до оплати. Якщо не підійшла — можна відмовитися від посилки на пошті.</p></details>
+      <details><summary>Як оплатити?</summary><p>Як зручно: передплата 100 ₴ і решта при отриманні у відділенні або повна оплата одразу після підтвердження замовлення.</p></details>
+      <details><summary>Можна приміряти перед оплатою?</summary><p>Так, оглядаєш і міряєш річ у відділенні Нової Пошти до оплати. Якщо не підійшла — можна відмовитися від посилки на пошті; вартість доставки в такому разі не повертається.</p></details>
+      <details><summary>Як повернути річ, якщо оплатив повністю?</summary><p>Річ не підійшла чи не сподобалась — напиши менеджеру в Telegram, і ми повернемо гроші за неї. Не повертається лише вартість доставки.</p></details>
       <details><summary>Можна побачити живі фото?</summary><p>Так, менеджер скине живі фото й відео речі в Telegram перед замовленням.</p></details>
       <details><summary>Як дізнаватися про новинки?</summary><p>Підпишись на наш Telegram-канал — там з’являються нові речі.</p></details>
     </div>
@@ -2025,7 +2027,7 @@ word(1580,'тут',PK,52,50,false,260,true);
       <button class="btn d pvadd" id="pvAdd" type="button">У кошик</button><p class="pvsold" id="pvSold" hidden>Усі розміри розібрали. Напиши менеджеру — можливо, привеземо ще.</p>
       <div class="pvm" id="pvM" hidden></div>
       <p class="pvd" id="pvD"></p>
-      <ul class="pvperks"><li>Доставка Новою Поштою за 1–2 дні</li><li>Передплата 100 ₴, решта при отриманні</li><li>Примірка у відділенні перед оплатою</li><li class="pvq">Питання щодо розміру — <a href="https://t.me/masonclubb" target="_blank" rel="noopener">напиши в Telegram</a></li></ul>
+      <ul class="pvperks"><li>Доставка Новою Поштою за 1–2 дні</li><li>Передплата 100 ₴ і решта при отриманні або повна оплата</li><li>Примірка у відділенні перед оплатою</li><li class="pvq">Питання щодо розміру — <a href="https://t.me/masonclubb" target="_blank" rel="noopener">напиши в Telegram</a></li></ul>
     </div>
   </div>
   <div class="pvrel" id="pvRelW"><h2 class="disp">Може сподобатись</h2><div class="relg" id="pvRel"></div></div>
@@ -2044,7 +2046,7 @@ word(1580,'тут',PK,52,50,false,260,true);
   <div class="dh"><h3 id="dT">Кошик</h3><button class="ib" id="dclose" aria-label="Закрити кошик"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dv" id="dvCart">
     <div class="dl" id="dl"></div>
-    <div class="df"><div class="row"><span>Разом</span><b class="pr" id="tot">0 ₴</b></div><button class="btn d" id="checkout" type="button">Оформити замовлення</button><p class="note dfn">Передплата 100 ₴, решта — при отриманні на пошті.</p></div>
+    <div class="df"><div class="row"><span>Разом</span><b class="pr" id="tot">0 ₴</b></div><button class="btn d" id="checkout" type="button">Оформити замовлення</button><p class="note dfn">Передплата 100 ₴ і решта при отриманні на пошті — або повна оплата одразу.</p></div>
   </div>
   <form class="dv co" id="coForm" novalidate hidden>
     <div class="cob">
@@ -2060,7 +2062,7 @@ word(1580,'тут',PK,52,50,false,260,true);
       <div class="cosum" id="coSum"></div>
       <div class="cots" id="coTs"></div>
     </div>
-    <div class="df"><button class="btn d" id="coGo" type="submit">Підтвердити замовлення</button><p class="note dfn" id="coMsg" role="status" aria-live="polite"></p>
+    <div class="df"><button class="btn d" id="coGo" type="submit">Підтвердити замовлення</button><p class="note dfn" id="coMsg" role="status" aria-live="polite"></p><p class="note copriv">Ім’я, телефон і адресу використовуємо лише для доставки й зв’язку щодо цього замовлення і нікому не передаємо, крім Нової Пошти.</p>
       <div class="cofail" id="coFail" hidden><p>Не вдалося надіслати автоматично. Надішли замовлення менеджеру в Telegram — ми вже скопіювали його, просто встав у чат.</p><a class="btn o" id="coTg" href="https://t.me/masonclubb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3-15.2c.2-1-.8-1.8-1.9-1.4Z"/><path d="m7.6 14.1 9.6-6.4-7.3 7.6"/></svg>Надіслати в Telegram</a></div>
     </div>
   </form>
