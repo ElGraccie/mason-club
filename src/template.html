@@ -1769,6 +1769,44 @@ html.has-ann #accp{padding-top:calc(130px + 34px)}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  .hd #srBtn,.hd #favBtn{display:none}
 }
+
+/* ===== polish pass (unslop): quiet chrome, the photos and the client card carry the colour ===== */
+/* colour: no rose washes or glows behind content; the light behind product photos is neutral, like a studio lamp */
+html[data-tone=glow] .glowbg i{display:none}
+html[data-tone=glow] .intro{background:#09080b}
+html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{background:radial-gradient(closest-side at 50% 54%,rgba(236,234,240,.13) 0%,rgba(236,234,240,.05) 46%,rgba(236,234,240,0) 100%)}
+html[data-tone=glow] .gmain{background:radial-gradient(closest-side at 50% 54%,rgba(236,234,240,.12) 0%,rgba(236,234,240,.04) 46%,rgba(236,234,240,0) 100%)}
+.ctile{background:linear-gradient(180deg,#141217,#0e0d10)}
+.club .clubg{background:#121015}
+.ackfig{background:#131116}
+.clubl li:before{width:6px;height:6px;background:#8d8894;box-shadow:none}
+/* signature: one small rose dot, only next to things that are really in stock */
+.ctile small.in{display:flex;align-items:center;gap:8px}
+.ctile small.in:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--acc)}
+/* type: small labels in sentence case; the big display headings keep the brand caps */
+html[data-tone=glow] .nav{text-transform:none;font-size:clamp(13px,.95vw,15px);letter-spacing:0}
+.spi h3,html[data-tone=glow] .ft h4,.acsec{text-transform:none;letter-spacing:0}
+html[data-tone=glow] .card .brd{text-transform:none;letter-spacing:.01em;font-size:12px}
+html[data-tone=glow] .card .tag{text-transform:none;letter-spacing:.01em}
+/* info strip: four facts standing still instead of a looping ticker */
+html[data-tone=glow] .spinfo{overflow-x:auto;scrollbar-width:none}
+html[data-tone=glow] .spinfo::-webkit-scrollbar{display:none}
+html[data-tone=glow] .spmq{animation:none!important;transform:none!important;width:auto;min-width:max-content;justify-content:center;margin:0 auto;gap:0}
+html[data-tone=glow] .spmq span{padding:0 clamp(16px,2.4vw,40px);font-family:inherit;font-weight:500;font-size:13px;color:#cfcad5}
+html[data-tone=glow] .spmq span+span{border-left:1px solid rgba(255,255,255,.1)}
+/* hero: the line and the button sit together at the lower left, on the dark part of the photo */
+html[data-tone=glow] .sphc{align-items:flex-start;text-align:left;width:min(1440px,100%);margin:0 auto;padding:0 clamp(20px,4vw,56px) clamp(36px,7vh,72px);box-sizing:border-box}
+html[data-tone=glow] .sphc .btn{margin-top:20px}
+html[data-tone=glow] .sph1{margin:0;max-width:16ch}
+/* spacing: one rhythm between sections, no dead band around the client card */
+html[data-tone=glow] #club{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(32px,4vw,48px)}
+html[data-tone=glow] #spi{padding-top:clamp(32px,4vw,48px)}
+html[data-tone=glow] .tg{padding-top:clamp(24px,3vw,40px)}
+/* contact: one main action, one second, the rest are quiet links */
+.tg .hsoc{display:flex;justify-content:center;gap:24px;margin-top:20px}
+.tg .hsoc a{display:inline-flex;align-items:center;gap:8px;color:#a9a4b0;font-size:14px;text-decoration:none;transition:color .2s}
+.tg .hsoc a:hover{color:#fff}
+.tg .hsoc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1974,7 +2012,7 @@ word(1580,'тут',PK,52,50,false,260,true);
       <div class="art"><img class="lg" src="__LOGOH__" alt="Mason Club" loading="lazy"></div>
       <div>
         <h2 class="disp split">Про Mason Club</h2>
-        <p>Стрітвір, який хочеться носити щодня. Відповідаємо самі, без ботів, скидаємо живі фото й відео, відправляємо Новою Поштою по всій Україні.</p>
+        <p>Стрітвір, який хочеться носити щодня. Відповідаємо самі, скидаємо живі фото й відео, відправляємо Новою Поштою по всій Україні.</p>
       </div>
     </div>
   </div>
@@ -1984,10 +2022,11 @@ word(1580,'тут',PK,52,50,false,260,true);
 
 <section class="sec tg" id="contact">
   <div class="wrap in">
-    <span class="hand hand-c">відповідаємо самі, без ботів</span>
+    <span class="hand hand-c">відповідає жива людина</span>
     <h2 class="disp split">Пиши нам у Telegram</h2>
     <p class="rv">Підберемо розмір, скинемо живі фото й відео, оформимо замовлення за пару хвилин.</p>
-    <div class="hbtns rv"><a class="btn d" href="https://t.me/masonclubb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3-15.2c.2-1-.8-1.8-1.9-1.4Z"/><path d="m7.6 14.1 9.6-6.4-7.3 7.6"/></svg>Написати менеджеру</a><a class="btn o" href="https://t.me/themasonclub" target="_blank" rel="noopener">Наш канал</a><a class="btn o" href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>TikTok</a><a class="btn o" href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a></div>
+    <div class="hbtns rv"><a class="btn d" href="https://t.me/masonclubb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3-15.2c.2-1-.8-1.8-1.9-1.4Z"/><path d="m7.6 14.1 9.6-6.4-7.3 7.6"/></svg>Написати менеджеру</a><a class="btn o" href="https://t.me/themasonclub" target="_blank" rel="noopener">Наш канал</a></div>
+    <div class="hsoc rv"><a href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/></svg>TikTok</a><a href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a></div>
   </div>
   <div class="bank" id="bank2">
   </div>
@@ -2365,7 +2404,7 @@ function renderNew(){const H=homeP();
  const top=catsByCount(H).slice(0,2);$('#spl').hidden=top.length<2;
  $('#splG').innerHTML=top.map(c=>{const ps=H.filter(p=>p.c===c).sort(byNew),p=ps.find(x=>okImg(x.img))||ps[0];return `<button class="splt" type="button" data-cat="${esc(c)}" style="--tint:var(--t1)"><span class="ph${okImg(p.img)?' has-photo':''}">${vis(p,'g')}</span><b class="disp">${esc(c)}</b><span class="btn d">Дивитися ${esc(c.toLowerCase())}</span></button>`}).join('');
  renderSeen();$('#navDD').innerHTML=GROUPS.map(g=>`<a href="#drop" data-ddg="${esc(g)}">${esc(g)}</a>`).join('');
- const items=['Відправка Новою поштою по Україні','Відправка протягом 24 годин','Примірка на пошті перед оплатою','Підтримка в Telegram: @masonclubb'].map(t=>`<span>${t}</span>`).join('');$('#spMq').innerHTML=items+items}
+ const items=['Відправка протягом 24 годин','Примірка на пошті перед оплатою','Передплата 100 ₴ або повна оплата','Підтримка в Telegram @masonclubb'].map(t=>`<span>${t}</span>`).join('');$('#spMq').innerHTML=items}
 const RAILS=[['#bestG','#bestPrev','#bestNext'],['#seenG','#seenPrev','#seenNext'],['#revG','#revPrev','#revNext']].map(([t,p,n])=>({t:$(t),p:$(p),n:$(n)}));
 function railNav(r){const m=r.t.scrollWidth-r.t.clientWidth;r.p.disabled=r.t.scrollLeft<6;r.n.disabled=r.t.scrollLeft>m-6}
 function nwNav(){RAILS.forEach(railNav)}
@@ -3188,7 +3227,7 @@ document.querySelectorAll('.vc').forEach(c=>{
 
 /* category tiles: the newest photo of each category, its name and how many models are in stock */
 function ctTile(c,ps,cat){const ph=ps.find(x=>okImg(x.img)),n=ps.filter(p=>!soldAll(p)).length,ic=GICON[c];
- return `<button type="button" class="ctile${n?'':' empty'}" data-ct="${esc(c)}"${cat?' aria-pressed="false"':''}><span class="ctph">${ph?`<img src="${blobUrl(ph.img)}" alt="" loading="lazy" decoding="async">`:ic?`<svg class="ctic" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`:''}</span><span class="ctarr">${ARR}</span><span class="cttx"><b>${c==='Все'?'Усі речі':esc(c)}</b><small>${n?`${n} ${plMod(n)} в наявності`:'Скоро в наявності'}</small></span></button>`}
+ return `<button type="button" class="ctile${n?'':' empty'}" data-ct="${esc(c)}"${cat?' aria-pressed="false"':''}><span class="ctph">${ph?`<img src="${blobUrl(ph.img)}" alt="" loading="lazy" decoding="async">`:ic?`<svg class="ctic" viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`:''}</span><span class="ctarr">${ARR}</span><span class="cttx"><b>${c==='Все'?'Усі речі':esc(c)}</b><small${n?' class="in"':''}>${n?`${n} ${plMod(n)} в наявності`:'Скоро в наявності'}</small></span></button>`}
 function renderCatTiles(){const cats=GROUPS,all=P.slice().sort(byNew),k=all.map(p=>p.id+p.img+groupOf(p)+(soldAll(p)?1:0)).join();
  const h=$('#ctHome'),g=$('#ctCat');if(!h||!g||h.dataset.k===k){syncCatTiles();return}h.dataset.k=k;
  h.innerHTML=cats.map(c=>ctTile(c,all.filter(p=>groupOf(p)===c))).join('');
