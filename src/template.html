@@ -1426,7 +1426,7 @@ html[data-tone=glow] .faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
 /* about: the flower logo on black instead of the old blue glow */
 html[data-tone=glow] .about .art{background:#050407;padding:0;overflow:hidden}
 html[data-tone=glow] .about .art img{max-width:none;width:100%;height:100%;object-fit:cover}
-.sph.wait .sphlogo,.sph.wait .sphp{visibility:hidden!important}
+.sph.wait:not(.brand) .sphlogo,.sph.wait .sphp{visibility:hidden!important}
 /* fewer blocks: no Spirit-style double tiles */
 html[data-tone=glow] .spl{display:none!important}
 
@@ -1822,6 +1822,63 @@ html[data-tone=glow] .tg h2,html[data-tone=glow] .tg p,html[data-tone=glow] .tg 
 html[data-tone=glow] .tg p{color:#e2dde6}
 html[data-tone=glow] .tg .btn.o{background:rgba(9,8,11,.35);border-color:rgba(255,255,255,.4)}
 html[data-tone=glow] .tg .btn.o:hover{background:rgba(9,8,11,.55);border-color:#fff}
+
+/* ===== redesign v3: contrast, not murk ===== */
+html[data-tone=glow]{--paper:#e9e7e4;--ink:#0a0a0b}
+html[data-tone=glow] body{background:#0a0a0b}
+/* the whole-page liquid and its smudges are gone; chrome lives in the hero and in the Telegram block only */
+html[data-tone=glow] .glowbg{display:none!important}
+/* --- hero: the brand mark on moving silver chrome, the line and two actions on the left --- */
+html[data-tone=glow] .sph.brand{display:flex;align-items:center;background:#060607;min-height:calc(100svh - 130px)}
+html.has-ann[data-tone=glow] .sph.brand{min-height:calc(100svh - 164px)}
+html[data-tone=glow] .sph.brand .sphimg,html[data-tone=glow] .sph.brand .sphp{display:none!important}
+html[data-tone=glow] .sph.brand::before{display:none}
+html[data-tone=glow] .sph.brand::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,6,7,.92) 0%,rgba(6,6,7,.62) 34%,rgba(6,6,7,0) 62%),linear-gradient(180deg,rgba(6,6,7,0) 70%,#0a0a0b 100%)}
+html[data-tone=glow] .sph.brand .lqc{z-index:0}
+html[data-tone=glow] .sph.brand .sphlogo{display:block!important;position:absolute;z-index:1;left:auto;right:clamp(-20px,3vw,80px);top:50%;width:min(700px,52vw,82svh);transform:translateY(-50%);filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));mix-blend-mode:normal;visibility:visible}
+html[data-tone=glow] .sph.brand .sphc{position:relative;z-index:2;align-items:flex-start;text-align:left;width:min(1440px,100%);margin:0 auto;padding:0 clamp(20px,4vw,56px);box-sizing:border-box}
+html[data-tone=glow] .sph.brand .sph1{max-width:9.5ch;font-size:clamp(40px,6vw,92px);line-height:.95;letter-spacing:-.02em;text-shadow:none}
+html[data-tone=glow] .sph.brand .sphsub{margin:22px 0 0;max-width:34ch;font-size:clamp(15px,1.15vw,17px);line-height:1.5;color:#c9c6cd}
+html[data-tone=glow] .sph.brand .sphbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+html[data-tone=glow] .sph.brand .sphbtns .btn{margin:0}
+html[data-tone=glow] .sph.brand .sphbtns .btn.o{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+html[data-tone=glow] .sph.brand .sphbtns .btn.o:hover{border-color:#fff}
+@media(max-width:900px){
+ html[data-tone=glow] .sph.brand{flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:calc(100svh - 72px - 64px)}
+ html.has-ann[data-tone=glow] .sph.brand{min-height:calc(100svh - 106px - 64px)}
+ html[data-tone=glow] .sph.brand .sphlogo{position:relative;right:auto;top:auto;transform:none;width:min(92vw,52svh);margin:clamp(8px,3svh,28px) auto 0}
+ html[data-tone=glow] .sph.brand::after{background:linear-gradient(180deg,rgba(6,6,7,0) 40%,rgba(6,6,7,.85) 72%,#0a0a0b 100%)}
+ html[data-tone=glow] .sph.brand .sphc{padding-bottom:28px;margin-top:auto}
+ html[data-tone=glow] .sph.brand .sph1{font-size:clamp(34px,10vw,48px);max-width:none}
+ html[data-tone=glow] .sph.brand .sphsub{margin-top:14px;font-size:15px}
+ html[data-tone=glow] .sph.brand .sphbtns{margin-top:20px;width:100%}
+ html[data-tone=glow] .sph.brand .sphbtns{flex-wrap:nowrap;gap:10px}
+ html[data-tone=glow] .sph.brand .sphbtns .btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding-left:12px;padding-right:12px;font-size:14px}
+}
+/* --- products on a light studio stage, like a real fashion store --- */
+html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{display:none!important}
+html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{background:var(--paper)!important;border-radius:6px;border:0;box-shadow:none}
+html[data-tone=glow] .sky2 .card .ph img.g,html[data-tone=glow] .rc .ph img.g{filter:drop-shadow(0 16px 16px rgba(0,0,0,.22)) drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+html[data-tone=glow] .sky2 .card .ph:hover img.g{transform:scale(1.03)}
+html[data-tone=glow] .card .brd{margin-top:14px;color:#8e8b92}
+html[data-tone=glow] #grid .card .nm,html[data-tone=glow] .nwtrack .card .nm{font-family:inherit;font-weight:500;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.3}
+html[data-tone=glow] .card .pr,html[data-tone=glow] .card .cp{font-weight:600;font-size:15px}
+/* --- categories: the same light stage; empty ones wait in the catalogue, not on the home page --- */
+html[data-tone=glow] .ctile.empty .cttx b{color:#55525a;-webkit-text-fill-color:#55525a}
+html[data-tone=glow] .ctile{background:var(--paper);border:0;border-radius:6px}
+html[data-tone=glow] .ctile .ctph img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.22))}
+html[data-tone=glow] .ctile .cttx b{color:#0a0a0b;background:none;-webkit-text-fill-color:#0a0a0b}
+html[data-tone=glow] .ctile .cttx small{color:#55525a}
+html[data-tone=glow] .ctile .ctarr{color:#0a0a0b;border-color:rgba(10,10,11,.2);background:rgba(255,255,255,.5)}
+html[data-tone=glow] .ctile .ctic{stroke:#0a0a0b;opacity:.55}
+html[data-tone=glow] .ctile.on,html[data-tone=glow] .ctile[aria-pressed=true]{outline:2px solid #0a0a0b;outline-offset:-2px}
+/* --- flat sections: no boxes inside boxes --- */
+html[data-tone=glow] .club .clubg{background:none;border:0;padding:0;border-radius:0}
+html[data-tone=glow] .clubl li{background:none;padding:10px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
+html[data-tone=glow] .about.glassbox{background:none;border:0;box-shadow:none;padding:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-tone=glow] .about .art{border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:#111}
+html[data-tone=glow] .about .art img{width:100%;height:100%;object-fit:cover}
+html[data-tone=glow] .about p{font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:#d6d3da;max-width:40ch}
 </style>
 </head>
 <body>
@@ -1896,7 +1953,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 </div>
 
 <section class="hero" id="top">
-  <div class="sph nophoto wait" id="sph"><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOH__" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a></div></div>
+  <div class="sph nophoto wait brand" id="sph"><canvas class="lqc" id="lqHero" aria-hidden="true"></canvas><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOH__" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><p class="sphsub">Стрітвір і брендові речі з доставкою Новою Поштою. Приміряй на пошті, оплачуй, коли підійшло.</p><div class="sphbtns"><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a><a class="btn o" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати в Telegram</a></div></div></div>
 </section>
 <script>/* hero: show the last known photo at once, instead of a flash of the placeholder while the shop data loads */
 (function(){var S=document.getElementById('sph');if(!S)return;var c=null;try{c=JSON.parse(localStorage.getItem('mason_hero')||'null')}catch(e){}
@@ -2024,7 +2081,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 <section class="sec" id="about" style="padding-top:0">
   <div class="wrap">
     <div class="about glassbox">
-      <div class="art"><img class="lg" src="__LOGOH__" alt="Mason Club" loading="lazy"></div>
+      <div class="art"><img class="lg" id="aboutImg" src="__LOGOH__" alt="Речі Mason Club" loading="lazy"></div>
       <div>
         <h2 class="disp split">Про Mason Club</h2>
         <p>Стрітвір, який хочеться носити щодня. Відповідаємо самі, скидаємо живі фото й відео, відправляємо Новою Поштою по всій Україні.</p>
@@ -2446,7 +2503,7 @@ function setHero(v){v=v||{};const im=$('#sphImg'),imM=$('#sphImgM'),ok=okImg(v.h
  $('#sph').classList.toggle('nophoto',!ok&&!okM);$('#sph').classList.toggle('hasm',okM);
  im.hidden=!(ok||okM);if(ok||okM){const u=blobUrl(ok?v.heroImg:v.heroImgM);if(im.getAttribute('src')!==u)im.src=u}
  imM.hidden=!okM;if(okM){const u=blobUrl(v.heroImgM);if(imM.getAttribute('src')!==u)imM.src=u}
- $('#sph').classList.remove('wait');try{localStorage.setItem('mason_hero',JSON.stringify({u:ok?blobUrl(v.heroImg):okM?blobUrl(v.heroImgM):'',um:okM?blobUrl(v.heroImgM):'',t:v.heroT||''}))}catch(_){}
+ {const ai=$('#aboutImg');if(ai&&(ok||okM)){const u=blobUrl(ok?v.heroImg:v.heroImgM);if(ai.getAttribute('src')!==u)ai.src=u}}$('#sph').classList.remove('wait');try{localStorage.setItem('mason_hero',JSON.stringify({u:ok?blobUrl(v.heroImg):okM?blobUrl(v.heroImgM):'',um:okM?blobUrl(v.heroImgM):'',t:v.heroT||''}))}catch(_){}
  renderHeroPicks()}
 /* no hero photo yet: three real pieces (different categories, newest in the middle) on rose light */
 function renderHeroPicks(){const box=$('#sphP'),sph=$('#sph');if(!box||!sph)return;
@@ -3443,9 +3500,9 @@ function liquid(cv,o){
  go()}
 function start(){
  /* page background: almost black, slow wide folds of dark chrome with a hint of rose */
- liquid(document.getElementById('lqBg'),{fixed:true,q:.4,k:.36,s:.45,f:.85,sp:.03,t:40,c:['#070609','#171119','#4a2636']});
+ var hero=document.getElementById('sph');liquid(document.getElementById('lqHero'),{watch:hero,q:.5,k:.6,s:.6,f:1.0,sp:.04,t:24,c:['#050506','#1a1a1f','#a3a3ae']});
  /* Telegram block: brighter chrome with the logo's pink roses */
- var tg=document.getElementById('contact');liquid(document.getElementById('lqTg'),{watch:tg,q:.55,k:.75,s:.6,f:1.05,sp:.045,t:12,c:['#0a090c','#2e1220','#b45a7d']})}
+ var tg=document.getElementById('contact');liquid(document.getElementById('lqTg'),{watch:tg,q:.55,k:.75,s:.6,f:1.05,sp:.045,t:12,c:['#070708','#1c1b20','#9d9ca8']})}
 if(document.readyState==='complete')setTimeout(start,300);else addEventListener('load',function(){setTimeout(start,300)});
 })();</script>
 </body>
