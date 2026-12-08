@@ -11,13 +11,13 @@
 <meta property="og:title" content="Mason Club | стрітвір-одяг з доставкою по Україні">
 <meta property="og:description" content="Стрітвір-одяг з доставкою Новою Поштою по Україні. Передплата 100 ₴, примірка на пошті.">
 <meta property="og:url" content="https://elgraccie.github.io/mason-club/">
-<meta property="og:image" content="https://elgraccie.github.io/mason-club/assets/og.jpg?v=2">
+<meta property="og:image" content="https://elgraccie.github.io/mason-club/assets/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="uk_UA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Mason Club","url":"https://elgraccie.github.io/mason-club/","logo":"https://elgraccie.github.io/mason-club/assets/logo.png?v=2","image":"https://elgraccie.github.io/mason-club/assets/og.jpg?v=2","description":"Магазин стрітвір-одягу з доставкою Новою Поштою по Україні","sameAs":["https://t.me/themasonclub","https://www.tiktok.com/@masonclub1","https://www.instagram.com/masonclubb/"],"areaServed":"UA","currenciesAccepted":"UAH"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Mason Club","url":"https://elgraccie.github.io/mason-club/","logo":"https://elgraccie.github.io/mason-club/assets/logo.png?v=3","image":"https://elgraccie.github.io/mason-club/assets/og.jpg?v=3","description":"Магазин стрітвір-одягу з доставкою Новою Поштою по Україні","sameAs":["https://t.me/themasonclub","https://www.tiktok.com/@masonclub1","https://www.instagram.com/masonclubb/"],"areaServed":"UA","currenciesAccepted":"UAH"}</script>
 <title>Mason Club | стрітвір-одяг з доставкою по Україні</title>
 <link rel="icon" type="image/png" sizes="16x16" href="__FAV16__">
 <link rel="icon" type="image/png" sizes="32x32" href="__FAV32__">
@@ -2105,6 +2105,15 @@ html[data-tone=glow] .sri:hover,html[data-tone=glow] .sri.on{background:#f4f4f4!
 html[data-tone=glow] .drawer .btn.d:hover{background:var(--lt-red)!important;border-color:var(--lt-red)!important}
 html[data-tone=glow] .acl li:hover,html[data-tone=glow] .acl li.on{background:#f4f4f4!important}
 }
+/* the owner's clean wordmark everywhere: black on white, white on the black footer and admin bar */
+html[data-tone=glow] .hd .hlogo{height:46px!important;width:auto}
+@media(max-width:900px){html[data-tone=glow] .hd .hlogo{height:37px!important}}
+html[data-tone=glow] .ft .brand img{filter:invert(1)!important}
+html[data-tone=glow] #admM .asb img{filter:invert(1)!important}
+/* silver card: QR links sit over the two QR tiles on the back */
+.vc-qr{top:47.5%!important;height:46%!important;width:22.2%!important}
+.vc-qr.t{left:47.4%!important}
+.vc-qr.k{left:72.9%!important}
 </style>
 </head>
 <body>
@@ -2115,7 +2124,7 @@ html[data-tone=glow] .acl li:hover,html[data-tone=glow] .acl li.on{background:#f
 </svg>
 
 <div class="intro" aria-hidden="true">
-  <div class="ilw"><img class="il" src="__LOGO__" alt=""><img class="il ilb" src="__LOGO__" alt=""></div>
+  <div class="ilw"><img class="il" src="__LOGOB__" alt=""><img class="il ilb" src="__LOGOB__" alt=""></div>
 </div>
 <script>/* intro: the logo turns once like a coin, then flies into the header (first visit per tab session) */
 (function(){var I=document.querySelector('.intro');if(!I)return;
@@ -2164,7 +2173,7 @@ word(1580,'тут',PK,52,50,false,260,true);
       <a href="#drop">Всі товари</a><span class="ndw"><a href="#newin">Категорії</a><div class="navdd" id="navDD"></div></span><a href="#sale">Розпродаж</a><a href="#swipe">Свайп</a><a href="#about">Про нас</a><a href="#faq">Питання</a><a href="#contact">Контакти</a>
     </nav>
     <button class="ib burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="hb" href="#top" aria-label="Mason Club — на початок"><img class="hlogo" src="__LOGO__" alt="Mason Club"></a>
+    <a class="hb" href="#top" aria-label="Mason Club — на початок"><img class="hlogo" src="__LOGOB__" alt="Mason Club"></a>
     <div class="hact">
       <button class="admb" id="admBtn" hidden aria-label="Адмінка"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4Z"/></svg><span>Адмінка</span></button>
       <button class="ib" id="srBtn" aria-label="Пошук товарів"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
@@ -2334,7 +2343,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 <footer class="ft">
   <div class="in">
     <div class="wrap">
-      <div class="brand"><img src="__LOGO__" alt="Mason Club" style="width:170px"><p class="note" style="max-width:30ch">Стрітвір і люкс-речі з доставкою по Україні.</p></div>
+      <div class="brand"><img src="__LOGOB__" alt="Mason Club" style="width:170px"><p class="note" style="max-width:30ch">Стрітвір і люкс-речі з доставкою по Україні.</p></div>
       <div><h4>Каталог</h4><div id="ftCats"></div></div>
       <div class="ftmenu"><h4>Меню</h4><a href="#drop">Всі товари</a><a href="#best">Новинки</a><a href="#newin">Категорії</a><a href="#sale">Розпродаж</a><a href="#swipe">Свайп</a><a href="#about">Про нас</a><a href="https://www.instagram.com/masonclubb/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@masonclub1" target="_blank" rel="noopener">TikTok</a></div>
       <div><h4>Інфо</h4><a href="#spi">Доставка й оплата</a><a href="#faq">Питання й відповіді</a><a href="#" data-size>Розмірна сітка</a><a href="#contact">Контакти</a></div>
@@ -2446,7 +2455,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 <div class="modal" id="admM" role="dialog" aria-modal="true" aria-labelledby="admT">
   <div class="mbox wide">
     <div class="dh"><h3 id="admT">Товари й ціни</h3><div class="dhr"><button class="mb" id="ghOut" type="button" hidden>Вийти</button><button class="ib" id="admX" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
-    <div class="atabs" role="tablist"><div class="asb"><img src="__LOGO__" alt=""><span>Адмінка</span></div><button class="chip on" data-at="prod" role="tab" aria-selected="true">Товари й ціни</button><button class="chip" data-at="rev" role="tab" aria-selected="false">Відгуки</button><button class="chip" data-at="look" role="tab" aria-selected="false">Вигляд</button><button class="chip" data-at="orders" role="tab" aria-selected="false">Замовлення</button><p class="asbn">Зміни бачать усі відвідувачі приблизно за хвилину після збереження.</p></div>
+    <div class="atabs" role="tablist"><div class="asb"><img src="__LOGOB__" alt=""><span>Адмінка</span></div><button class="chip on" data-at="prod" role="tab" aria-selected="true">Товари й ціни</button><button class="chip" data-at="rev" role="tab" aria-selected="false">Відгуки</button><button class="chip" data-at="look" role="tab" aria-selected="false">Вигляд</button><button class="chip" data-at="orders" role="tab" aria-selected="false">Замовлення</button><p class="asbn">Зміни бачать усі відвідувачі приблизно за хвилину після збереження.</p></div>
     <div class="mbody adm" data-ap="prod">
       <form id="pf" class="pf" novalidate>
         <h4 id="pfT">Новий товар</h4>
