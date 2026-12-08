@@ -1777,7 +1777,7 @@ html.has-ann #accp{padding-top:calc(130px + 34px)}
 html[data-tone=glow] .glowbg i{display:none}
 html[data-tone=glow] .intro{background:#09080b}
 html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{background:radial-gradient(closest-side at 50% 54%,rgba(236,234,240,.13) 0%,rgba(236,234,240,.05) 46%,rgba(236,234,240,0) 100%)}
-html[data-tone=glow] .gmain{background:radial-gradient(62% 58% at 50% 54%,rgba(236,96,150,.5) 0%,rgba(150,112,255,.16) 55%,rgba(0,0,0,0) 78%),#0d0c10!important;border-radius:18px}
+html[data-tone=glow] .gmain{background:transparent!important;border-radius:0}
 .ctile{background:linear-gradient(180deg,#141217,#0e0d10)}
 .club .clubg{background:#121015}
 .ackfig{background:#131116}
@@ -1866,9 +1866,8 @@ html[data-tone=glow] .sky2 .card:nth-child(5n+2){--gl:rgba(150,112,255,.62)}
 html[data-tone=glow] .sky2 .card:nth-child(5n+3){--gl:rgba(96,160,255,.55)}
 html[data-tone=glow] .sky2 .card:nth-child(5n+4){--gl:rgba(255,168,92,.5)}
 html[data-tone=glow] .sky2 .card:nth-child(5n+5){--gl:rgba(220,220,235,.4)}
-html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{background:radial-gradient(78% 70% at 50% 58%,var(--gl,rgba(236,96,150,.42)) 0%,rgba(0,0,0,0) 74%),linear-gradient(180deg,#17161b,#0f0e12)!important;border-radius:14px;border:1px solid rgba(255,255,255,.07);box-shadow:none;transition:border-color .25s}
-html[data-tone=glow] .sky2 .card:hover .ph{border-color:rgba(255,255,255,.22)}
-html[data-tone=glow] .sky2 .card .ph img.g,html[data-tone=glow] .rc .ph img.g{filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
+html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{background:transparent!important;border-radius:0;border:0!important;box-shadow:none!important;outline:0}
+html[data-tone=glow] .sky2 .card .ph img.g,html[data-tone=glow] .rc .ph img.g{filter:none}
 html[data-tone=glow] .sky2 .card .ph:hover img.g{transform:scale(1.04)}
 /* badges: real pills, like a shop */
 html[data-tone=glow] .sky2 .card .tag{left:12px;top:12px;padding:6px 10px!important;border-radius:999px!important;font-size:11.5px;font-weight:700;letter-spacing:.02em;text-transform:none;background:#fff!important;color:#0a0a0b!important}
@@ -1887,14 +1886,12 @@ html[data-tone=glow] .sky2 .card .add{display:flex!important;justify-content:cen
 html[data-tone=glow] .sky2 .card .add:hover{background:#fff;color:#0a0a0b;border-color:#fff}
 html[data-tone=glow] .sky2 .card.sold .add{opacity:.5}
 html[data-tone=glow] .sky2 .card .qa{display:none!important}
-/* --- categories: dark tiles with the same coloured glow --- */
-html[data-tone=glow] .ctile{--gl:rgba(236,96,150,.40);background:radial-gradient(60% 55% at 50% 40%,var(--gl) 0%,rgba(0,0,0,0) 72%),linear-gradient(180deg,#17161b,#0f0e12);border:1px solid rgba(255,255,255,.07);border-radius:14px}
-html[data-tone=glow] .ctile:nth-child(4n+2){--gl:rgba(150,112,255,.40)}
-html[data-tone=glow] .ctile:nth-child(4n+3){--gl:rgba(96,160,255,.36)}
-html[data-tone=glow] .ctile:nth-child(4n+4){--gl:rgba(255,168,92,.32)}
-html[data-tone=glow] .ctile.empty{--gl:rgba(255,255,255,.06)}
-html[data-tone=glow] .ctile:hover{border-color:rgba(255,255,255,.22)}
-html[data-tone=glow] .ctile .ctph img{filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))}
+/* --- categories: no box and no colour, the piece and the name on the page --- */
+html[data-tone=glow] .ctile{background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important}
+html[data-tone=glow] .ctile::before,html[data-tone=glow] .ctile::after{display:none!important}
+html[data-tone=glow] .ctile .ctph img{filter:none}
+html[data-tone=glow] .ctile .ctarr{display:none!important}
+html[data-tone=glow] .ctile:hover .ctph img{transform:scale(1.04)}
 /* --- flat sections: no boxes inside boxes --- */
 html[data-tone=glow] .club .clubg{background:none;border:0;padding:0;border-radius:0}
 html[data-tone=glow] .clubl li{background:none;padding:10px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
