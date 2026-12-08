@@ -2179,6 +2179,13 @@ html[data-tone=glow] .tg a:focus-visible,html[data-tone=glow] .ft a:focus-visibl
  html[data-tone=glow] .ft a{display:flex;align-items:center;min-height:44px}
  html[data-tone=glow] .ann .annb{width:44px!important;height:44px!important}
  html[data-tone=glow] .ann #annT{display:inline-flex;align-items:center;min-height:44px}}
+/* type: Unbounded only for headings and the menu, everything else in Manrope so it fits on a phone */
+html[data-tone=glow] body,html[data-tone=glow] :is(p,li,small,label,summary,td,th,input,select,textarea,button,.btn,.chip,.tabbar,.tabbar *,.card,.card *,.sri,.sri *,.co,.co *,.drawer,.acl,.toast,.fside,.ft a,.ft p){font-family:Manrope,system-ui,sans-serif!important;letter-spacing:0}
+html[data-tone=glow] :is(h1,h2,h3,h4,.disp,.sph1,.hd .nav a,.navdd a,.mnav a,.ann,.ann *,.spinfo span,.spmq span,.tag,.vc-hint,.ctile .cttx b){font-family:var(--fd)!important}
+html[data-tone=glow] .btn{font-weight:700!important}
+html[data-tone=glow] .sph.brand .sphsub{font-size:clamp(15px,1.15vw,17px)!important;line-height:1.5}
+@media(max-width:420px){html[data-tone=glow] .ann #annT,html[data-tone=glow] .ann #annT *{font-size:12.5px!important}}
+@media(max-width:380px){html[data-tone=glow] .sph.brand .sphbtns{flex-direction:column}html[data-tone=glow] .sph.brand .sphbtns .btn{width:100%}}
 </style>
 </head>
 <body>
