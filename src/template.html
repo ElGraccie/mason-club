@@ -1855,23 +1855,14 @@ html[data-tone=glow] .sph.brand .sphbtns .btn.o:hover{border-color:#fff}
  html[data-tone=glow] .sph.brand .sphbtns{flex-wrap:nowrap;gap:10px}
  html[data-tone=glow] .sph.brand .sphbtns .btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding-left:12px;padding-right:12px;font-size:14px}
 }
-/* --- products on a light studio stage, like a real fashion store --- */
+/* --- products: dark stage with a soft spotlight under the piece --- */
 html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{display:none!important}
-html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{background:var(--paper)!important;border-radius:6px;border:0;box-shadow:none}
-html[data-tone=glow] .sky2 .card .ph img.g,html[data-tone=glow] .rc .ph img.g{filter:drop-shadow(0 16px 16px rgba(0,0,0,.22)) drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{background:radial-gradient(70% 60% at 50% 46%,#26252a 0%,#17161a 55%,#111013 100%)!important;border-radius:10px;border:1px solid rgba(255,255,255,.06);box-shadow:none}
+html[data-tone=glow] .sky2 .card .ph img.g,html[data-tone=glow] .rc .ph img.g{filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
 html[data-tone=glow] .sky2 .card .ph:hover img.g{transform:scale(1.03)}
 html[data-tone=glow] .card .brd{margin-top:14px;color:#8e8b92}
 html[data-tone=glow] #grid .card .nm,html[data-tone=glow] .nwtrack .card .nm{font-family:inherit;font-weight:500;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.3}
 html[data-tone=glow] .card .pr,html[data-tone=glow] .card .cp{font-weight:600;font-size:15px}
-/* --- categories: the same light stage; empty ones wait in the catalogue, not on the home page --- */
-html[data-tone=glow] .ctile.empty .cttx b{color:#55525a;-webkit-text-fill-color:#55525a}
-html[data-tone=glow] .ctile{background:var(--paper);border:0;border-radius:6px}
-html[data-tone=glow] .ctile .ctph img{filter:drop-shadow(0 16px 16px rgba(0,0,0,.22))}
-html[data-tone=glow] .ctile .cttx b{color:#0a0a0b;background:none;-webkit-text-fill-color:#0a0a0b}
-html[data-tone=glow] .ctile .cttx small{color:#55525a}
-html[data-tone=glow] .ctile .ctarr{color:#0a0a0b;border-color:rgba(10,10,11,.2);background:rgba(255,255,255,.5)}
-html[data-tone=glow] .ctile .ctic{stroke:#0a0a0b;opacity:.55}
-html[data-tone=glow] .ctile.on,html[data-tone=glow] .ctile[aria-pressed=true]{outline:2px solid #0a0a0b;outline-offset:-2px}
 /* --- flat sections: no boxes inside boxes --- */
 html[data-tone=glow] .club .clubg{background:none;border:0;padding:0;border-radius:0}
 html[data-tone=glow] .clubl li{background:none;padding:10px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
