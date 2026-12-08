@@ -2111,7 +2111,44 @@ html[data-tone=glow] .acl li:hover,html[data-tone=glow] .acl li.on{background:#f
 html[data-tone=glow] .hd .hlogo{height:46px!important;width:auto}
 @media(max-width:900px){html[data-tone=glow] .hd .hlogo{height:37px!important}}
 html[data-tone=glow] .ft .brand img{filter:invert(1)!important}
-html[data-tone=glow] #admM .asb img{filter:invert(1)!important}
+/* admin in the store's look: white, ink, square, black buttons */
+html[data-tone=glow] #admM{background:rgba(0,0,0,.32)!important}
+html[data-tone=glow] #admM .mbox.wide{--ink:#111;--mute:#5d5d62;--line:#e4e4e4;--acbg:#fff;background:#fff!important;color:#111!important;color-scheme:light;border:0!important}
+html[data-tone=glow] #admM .mbox.wide *:not(.btn):not(.btn *):not(.chip.on):not(.chip.on *):not(svg):not(svg *):not(.st):not(.tag):not(.pct){color:#111}
+html[data-tone=glow] #admM .mbox.wide :is(small,.hint,.note,.asbn,.muted,th):not(.btn *){color:#5d5d62!important}
+html[data-tone=glow] #admM input::placeholder,html[data-tone=glow] #admM textarea::placeholder{color:#8a8a8e!important;opacity:1}
+html[data-tone=glow] #admM .dh{background:#fff!important;border-color:#ececec!important}
+html[data-tone=glow] #admM .atabs{background:#f5f5f5!important;border-color:#ececec!important}
+html[data-tone=glow] #admM .asb img{filter:none!important}
+html[data-tone=glow] .hd .admb{color:#111!important;background:#fff!important;border:1px solid #d6d6d6!important}
+html[data-tone=glow] .hd .admb *{color:#111!important}
+html[data-tone=glow] #admM .asb span{color:#111!important;-webkit-text-fill-color:#111!important}
+html[data-tone=glow] #admM .atabs .chip{background:transparent!important;border:0!important;border-radius:0!important;color:#111!important}
+html[data-tone=glow] #admM .atabs .chip:hover{background:#ebebeb!important}
+html[data-tone=glow] #admM .atabs .chip:not(.on){border:0!important;background:transparent!important}
+html[data-tone=glow] #admM input[type=file]{background:#fff!important;color:#5d5d62!important;border:1px dashed #b5b5b8!important;border-radius:0!important;padding:8px!important}
+html[data-tone=glow] #admM input[type=file]::file-selector-button{background:#111;color:#fff;border:0;border-radius:0;padding:8px 14px;margin-right:12px;font:inherit;font-weight:600;cursor:pointer}
+html[data-tone=glow] #admM .atabs .chip.on{background:#111!important;color:#fff!important}
+html[data-tone=glow] #admM .chip{border-radius:0!important}
+html[data-tone=glow] #admM .chip:not(.on){background:#fff!important;border:1px solid #d6d6d6!important;color:#111!important}
+html[data-tone=glow] #admM .chip.on:not(.atabs .chip){background:#111!important;border-color:#111!important;color:#fff!important}
+html[data-tone=glow] #admM .mbody,html[data-tone=glow] #admM .adm{background:#fff!important}
+html[data-tone=glow] #admM .pf,html[data-tone=glow] #admM form{background:#f7f7f7!important;border:1px solid #ececec!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+html[data-tone=glow] #admM :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background:#fff!important;color:#111!important;border:1px solid #d6d6d6!important;border-radius:0!important}
+html[data-tone=glow] #admM :is(input,select,textarea):focus{border-color:#111!important;outline:0}
+html[data-tone=glow] #admM input[type=checkbox],html[data-tone=glow] #admM input[type=radio]{accent-color:#111}
+html[data-tone=glow] #admM .drop{background:#fff!important;border:1px dashed #b5b5b8!important;border-radius:0!important}
+html[data-tone=glow] #admM .btn{border-radius:0!important}
+html[data-tone=glow] #admM .btn.d{background:#111!important;color:#fff!important;border-color:#111!important}
+html[data-tone=glow] #admM .btn.d *{color:#fff!important}
+html[data-tone=glow] #admM .btn.o,html[data-tone=glow] #admM .mb{background:#fff!important;color:#111!important;border:1px solid #111!important;border-radius:0!important}
+html[data-tone=glow] #admM .ib{color:#111!important}
+html[data-tone=glow] #admM .prow,html[data-tone=glow] #admM .rrow,html[data-tone=glow] #admM tr{border-color:#ececec!important;background:transparent!important}
+html[data-tone=glow] #admM .prow:hover{background:#f7f7f7!important}
+html[data-tone=glow] #admM .th,html[data-tone=glow] #admM .photos > *{background:#f2f2f2!important;border-radius:0!important}
+html[data-tone=glow] #admM table{background:#fff!important}
+html[data-tone=glow] #admM details,html[data-tone=glow] #admM .card,html[data-tone=glow] #admM .box,html[data-tone=glow] #admM .lk{background:#fff!important;border-color:#e4e4e4!important}
+@media(hover:hover){html[data-tone=glow] #admM .btn.d:hover{background:var(--lt-red)!important;border-color:var(--lt-red)!important}}
 /* silver card: QR links sit over the two QR tiles on the back */
 .vc-qr{top:47.5%!important;height:46%!important;width:22.2%!important}
 .vc-qr.t{left:47.4%!important}
@@ -2525,7 +2562,7 @@ word(1580,'тут',PK,52,50,false,260,true);
     <div class="mbody lookadm" data-ap="look" hidden>
       <h4>Головний екран</h4>
       <div class="pf">
-        <label>Заголовок<input id="hT" maxlength="60" placeholder="Нові речі вже в наявності"></label>
+        <label>Заголовок<input id="hT" maxlength="60" placeholder="Стрітвір і брендовий одяг"></label>
         <label>Фото для комп’ютера <small>горизонтальне, найкраще 1920×1080</small><input id="hF" type="file" accept="image/*"></label>
         <label>Фото для телефону <small>необов’язково · вертикальне, найкраще 1080×1350; якщо немає — телефон покаже фото для комп’ютера</small><input id="hFM" type="file" accept="image/*"></label>
         <p class="hint" style="margin:0">Поки фото немає, на головному показуються три речі з каталогу.</p>
