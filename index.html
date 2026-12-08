@@ -1777,7 +1777,7 @@ html.has-ann #accp{padding-top:calc(130px + 34px)}
 html[data-tone=glow] .glowbg i{display:none}
 html[data-tone=glow] .intro{background:#09080b}
 html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{background:radial-gradient(closest-side at 50% 54%,rgba(236,234,240,.13) 0%,rgba(236,234,240,.05) 46%,rgba(236,234,240,0) 100%)}
-html[data-tone=glow] .gmain{background:radial-gradient(closest-side at 50% 54%,rgba(236,234,240,.12) 0%,rgba(236,234,240,.04) 46%,rgba(236,234,240,0) 100%)}
+html[data-tone=glow] .gmain{background:radial-gradient(62% 58% at 50% 54%,rgba(236,96,150,.5) 0%,rgba(150,112,255,.16) 55%,rgba(0,0,0,0) 78%),#0d0c10!important;border-radius:18px}
 .ctile{background:linear-gradient(180deg,#141217,#0e0d10)}
 .club .clubg{background:#121015}
 .ackfig{background:#131116}
@@ -1836,7 +1836,9 @@ html.has-ann[data-tone=glow] .sph.brand{min-height:calc(100svh - 164px)}
 html[data-tone=glow] .sph.brand .sphimg,html[data-tone=glow] .sph.brand .sphp{display:none!important}
 html[data-tone=glow] .sph.brand::before{display:none}
 html[data-tone=glow] .sph.brand::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,6,7,.92) 0%,rgba(6,6,7,.62) 34%,rgba(6,6,7,0) 62%),linear-gradient(180deg,rgba(6,6,7,0) 70%,#0a0a0b 100%)}
-html[data-tone=glow] .sph.brand .lqc{z-index:0}
+html[data-tone=glow] .sph.brand .lqc{z-index:0;opacity:.75}
+html[data-tone=glow] .sph.brand .sphglow{position:absolute;z-index:0;right:clamp(-120px,-2vw,40px);top:50%;width:min(900px,70vw);aspect-ratio:1;transform:translateY(-50%);background:radial-gradient(closest-side,rgba(236,96,150,.62) 0%,rgba(236,96,150,.34) 42%,rgba(150,112,255,.18) 68%,rgba(0,0,0,0) 100%);filter:blur(10px);pointer-events:none}
+@media(max-width:900px){html[data-tone=glow] .sph.brand .sphglow{right:50%;top:34%;width:120vw;transform:translate(50%,-50%)}}
 html[data-tone=glow] .sph.brand .sphlogo{display:block!important;position:absolute;z-index:1;left:auto;right:clamp(-20px,3vw,80px);top:50%;width:min(700px,52vw,82svh);transform:translateY(-50%);filter:drop-shadow(0 40px 60px rgba(0,0,0,.6));mix-blend-mode:normal;visibility:visible}
 html[data-tone=glow] .sph.brand .sphc{position:relative;z-index:2;align-items:flex-start;text-align:left;width:min(1440px,100%);margin:0 auto;padding:0 clamp(20px,4vw,56px);box-sizing:border-box}
 html[data-tone=glow] .sph.brand .sph1{max-width:9.5ch;font-size:clamp(40px,6vw,92px);line-height:.95;letter-spacing:-.02em;text-shadow:none}
@@ -1857,14 +1859,42 @@ html[data-tone=glow] .sph.brand .sphbtns .btn.o:hover{border-color:#fff}
  html[data-tone=glow] .sph.brand .sphbtns{flex-wrap:nowrap;gap:10px}
  html[data-tone=glow] .sph.brand .sphbtns .btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding-left:12px;padding-right:12px;font-size:14px}
 }
-/* --- products: dark stage with a soft spotlight under the piece --- */
+/* --- products (v4): dark stage, a coloured glow behind every piece (rose, lilac, ice, amber, silver in turn) --- */
 html[data-tone=glow] .sky2 .card::before,html[data-tone=glow] .rc::before{display:none!important}
-html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{background:radial-gradient(70% 60% at 50% 46%,#26252a 0%,#17161a 55%,#111013 100%)!important;border-radius:10px;border:1px solid rgba(255,255,255,.06);box-shadow:none}
-html[data-tone=glow] .sky2 .card .ph img.g,html[data-tone=glow] .rc .ph img.g{filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
-html[data-tone=glow] .sky2 .card .ph:hover img.g{transform:scale(1.03)}
-html[data-tone=glow] .card .brd{margin-top:14px;color:#8e8b92}
-html[data-tone=glow] #grid .card .nm,html[data-tone=glow] .nwtrack .card .nm{font-family:inherit;font-weight:500;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.3}
-html[data-tone=glow] .card .pr,html[data-tone=glow] .card .cp{font-weight:600;font-size:15px}
+html[data-tone=glow] .sky2 .card{--gl:rgba(236,96,150,.62)}
+html[data-tone=glow] .sky2 .card:nth-child(5n+2){--gl:rgba(150,112,255,.62)}
+html[data-tone=glow] .sky2 .card:nth-child(5n+3){--gl:rgba(96,160,255,.55)}
+html[data-tone=glow] .sky2 .card:nth-child(5n+4){--gl:rgba(255,168,92,.5)}
+html[data-tone=glow] .sky2 .card:nth-child(5n+5){--gl:rgba(220,220,235,.4)}
+html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .rc .ph{background:radial-gradient(78% 70% at 50% 58%,var(--gl,rgba(236,96,150,.42)) 0%,rgba(0,0,0,0) 74%),linear-gradient(180deg,#17161b,#0f0e12)!important;border-radius:14px;border:1px solid rgba(255,255,255,.07);box-shadow:none;transition:border-color .25s}
+html[data-tone=glow] .sky2 .card:hover .ph{border-color:rgba(255,255,255,.22)}
+html[data-tone=glow] .sky2 .card .ph img.g,html[data-tone=glow] .rc .ph img.g{filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
+html[data-tone=glow] .sky2 .card .ph:hover img.g{transform:scale(1.04)}
+/* badges: real pills, like a shop */
+html[data-tone=glow] .sky2 .card .tag{left:12px;top:12px;padding:6px 10px!important;border-radius:999px!important;font-size:11.5px;font-weight:700;letter-spacing:.02em;text-transform:none;background:#fff!important;color:#0a0a0b!important}
+html[data-tone=glow] .sky2 .card .tag.salet{background:#ff4f8b!important;color:#fff!important}
+html[data-tone=glow] .sky2 .card .tag.lastt{background:#ffc94d!important;color:#0a0a0b!important}
+html[data-tone=glow] .sky2 .card .tag.sold{background:#2a292e!important;color:#bdb9c2!important}
+/* text under the photo: brand, name, a price that reads first, sizes, a button */
+html[data-tone=glow] .sky2 .card .brd{display:block!important;margin:14px 0 2px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8e8b92}
+html[data-tone=glow] #grid .card .nm,html[data-tone=glow] .nwtrack .card .nm{font-family:inherit;font-weight:500;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.3;min-height:0;text-align:left}
+html[data-tone=glow] .sky2 .card .pr,html[data-tone=glow] .sky2 .card .cp{margin-top:6px;font-family:var(--fd);font-weight:700;font-size:17px;color:#fff;justify-content:flex-start}
+html[data-tone=glow] .sky2 .card .pr .pct{padding:2px 7px;border-radius:999px;background:#ff4f8b;color:#fff;font-family:inherit;font-size:11px}
+html[data-tone=glow] .sky2 .card .szs{display:flex!important;gap:6px;margin-top:10px;font-size:12px;font-weight:600;color:#d9d6dd}
+html[data-tone=glow] .sky2 .card .szs span{min-width:30px;padding:4px 7px;border:1px solid rgba(255,255,255,.16);border-radius:7px;text-align:center}
+html[data-tone=glow] .sky2 .card .szs span.x{opacity:.35;text-decoration:line-through}
+html[data-tone=glow] .sky2 .card .add{display:flex!important;justify-content:center;align-items:center;width:100%;height:42px;margin-top:12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+html[data-tone=glow] .sky2 .card .add:hover{background:#fff;color:#0a0a0b;border-color:#fff}
+html[data-tone=glow] .sky2 .card.sold .add{opacity:.5}
+html[data-tone=glow] .sky2 .card .qa{display:none!important}
+/* --- categories: dark tiles with the same coloured glow --- */
+html[data-tone=glow] .ctile{--gl:rgba(236,96,150,.40);background:radial-gradient(60% 55% at 50% 40%,var(--gl) 0%,rgba(0,0,0,0) 72%),linear-gradient(180deg,#17161b,#0f0e12);border:1px solid rgba(255,255,255,.07);border-radius:14px}
+html[data-tone=glow] .ctile:nth-child(4n+2){--gl:rgba(150,112,255,.40)}
+html[data-tone=glow] .ctile:nth-child(4n+3){--gl:rgba(96,160,255,.36)}
+html[data-tone=glow] .ctile:nth-child(4n+4){--gl:rgba(255,168,92,.32)}
+html[data-tone=glow] .ctile.empty{--gl:rgba(255,255,255,.06)}
+html[data-tone=glow] .ctile:hover{border-color:rgba(255,255,255,.22)}
+html[data-tone=glow] .ctile .ctph img{filter:drop-shadow(0 18px 18px rgba(0,0,0,.6))}
 /* --- flat sections: no boxes inside boxes --- */
 html[data-tone=glow] .club .clubg{background:none;border:0;padding:0;border-radius:0}
 html[data-tone=glow] .clubl li{background:none;padding:10px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -1946,7 +1976,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 </div>
 
 <section class="hero" id="top">
-  <div class="sph nophoto wait brand" id="sph"><canvas class="lqc" id="lqHero" aria-hidden="true"></canvas><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" data-a="LOGOH" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><p class="sphsub">Стрітвір і брендові речі з доставкою Новою Поштою. Приміряй на пошті, оплачуй, коли підійшло.</p><div class="sphbtns"><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a><a class="btn o" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати в Telegram</a></div></div></div>
+  <div class="sph nophoto wait brand" id="sph"><canvas class="lqc" id="lqHero" aria-hidden="true"></canvas><div class="sphglow" aria-hidden="true"></div><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" data-a="LOGOH" alt=""><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><p class="sphsub">Стрітвір і брендові речі з доставкою Новою Поштою. Приміряй на пошті, оплачуй, коли підійшло.</p><div class="sphbtns"><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a><a class="btn o" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати в Telegram</a></div></div></div>
 </section>
 <script>/* hero: show the last known photo at once, instead of a flash of the placeholder while the shop data loads */
 (function(){var S=document.getElementById('sph');if(!S)return;var c=null;try{c=JSON.parse(localStorage.getItem('mason_hero')||'null')}catch(e){}
@@ -2457,12 +2487,12 @@ function pageIn(el){if(reduce||!el)return;el.classList.remove('pagein');void el.
 /* Spirit-like home: «Новинки» row, «Категорії» rail with chips + arrows, two big category tiles */
 var nwSec=$('#newin');
 const homeP=()=>{const ph=P.filter(p=>okImg(p.img));return document.documentElement.dataset.tone==='glow'&&ph.length?ph:P};
-function nwBadge(p){return soldAll(p)?'<span class="tag sold">Розпродано</span>':isSale(p)?'<span class="tag salet">Акція</span>':isLast(p)?'<span class="tag lastt">Останній</span>':''}
+function nwBadge(p){return soldAll(p)?'<span class="tag sold">Розпродано</span>':isSale(p)?'<span class="tag salet">Акція</span>':isLast(p)?'<span class="tag lastt">Останній</span>':p.t?`<span class="tag">${esc(p.t)}</span>`:''}
 const isLast=p=>!!p&&!soldAll(p)&&p.s.length>0&&p.s.filter(z=>!isSold(p,z)).length===1;
 let seenIds=[];try{seenIds=JSON.parse(localStorage.getItem('mason_seen')||'[]').filter(x=>typeof x==='string').slice(0,16)}catch(_){}
 function markSeen(id){seenIds=[id,...seenIds.filter(x=>x!==id)].slice(0,16);try{localStorage.setItem('mason_seen',JSON.stringify(seenIds))}catch(_){}}
 function renderSeen(){const g=$('#seenG');if(!g)return;const ps=seenIds.map(getP).filter(Boolean).slice(0,12);$('#seen').hidden=ps.length<2;g.innerHTML=ps.map(nwCard).join('');requestAnimationFrame(nwNav)}
-const nwCard=(p,i)=>`<article class="card nw${soldAll(p)?' sold':''}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})"><button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${vis(p,'g')}${nwBadge(p)}</button><span class="brd">${esc(p.b||p.c||'')}</span><button class="nm" data-open="${esc(p.id)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}</div>${!soldAll(p)&&p.s.length?`<div class="qa" role="group" aria-label="Швидко додати в кошик">${p.s.map(s=>isSold(p,s)?'':`<button type="button" data-qa="${esc(p.id)}" data-s="${esc(s)}" aria-label="Додати ${esc(p.n)}, розмір ${esc(s)}, в кошик">${esc(s)}</button>`).join('')}</div>`:''}</article>`;
+const nwCard=(p,i)=>`<article class="card nw${soldAll(p)?' sold':''}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})"><button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${vis(p,'g')}${nwBadge(p)}</button><span class="brd">${esc(p.b||p.c||'')}</span><button class="nm" data-open="${esc(p.id)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}${isSale(p)?`<span class="pct">−${pct(p)}%</span>`:''}</div><div class="szs">${p.s.map(s=>`<span${isSold(p,s)?' class="x" title="Продано"':''}>${esc(s)}</span>`).join('')}</div><button class="add" data-open="${esc(p.id)}">${soldAll(p)?'Продано':'Обрати розмір'}</button>${!soldAll(p)&&p.s.length?`<div class="qa" role="group" aria-label="Швидко додати в кошик">${p.s.map(s=>isSold(p,s)?'':`<button type="button" data-qa="${esc(p.id)}" data-s="${esc(s)}" aria-label="Додати ${esc(p.n)}, розмір ${esc(s)}, в кошик">${esc(s)}</button>`).join('')}</div>`:''}</article>`;
 const byNew=(a,b)=>(soldAll(a)-soldAll(b))||(b.created||0)-(a.created||0);
 const catsByCount=(L=P)=>{const m=new Map();L.forEach(p=>{if(p.c)m.set(p.c,(m.get(p.c)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
 function renderNew(){const H=homeP();
