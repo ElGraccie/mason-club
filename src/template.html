@@ -2114,6 +2114,32 @@ html[data-tone=glow] #admM .asb img{filter:invert(1)!important}
 .vc-qr{top:47.5%!important;height:46%!important;width:22.2%!important}
 .vc-qr.t{left:47.4%!important}
 .vc-qr.k{left:72.9%!important}
+/* taste-skill pass: the first screen alone, one heading size, readable greys, 44px taps on a phone, visible focus */
+html[data-tone=glow] .sph.brand{min-height:calc(100svh - 96px)!important;box-sizing:border-box;padding-top:40px!important;padding-bottom:40px!important}
+html.has-ann[data-tone=glow] .sph.brand{min-height:calc(100svh - 130px)!important}
+html[data-tone=glow] .sph.brand .sphlogo{width:min(860px,80vw)!important}
+@media(max-width:900px){
+ html[data-tone=glow] .sph.brand{min-height:calc(100svh - 72px)!important}
+ html.has-ann[data-tone=glow] .sph.brand{min-height:calc(100svh - 106px)!important}
+ html[data-tone=glow] .sph.brand .sphlogo{width:86vw!important}}
+html[data-tone=glow] .sph.brand .sphsub{color:#3a3a3f!important}
+html[data-tone=glow] .sky2 .card .szs span.x{color:#767679!important;border-color:#e2e2e2!important}
+html[data-tone=glow] .ctile .cttx small{color:#55555a!important}
+html[data-tone=glow] .ctile.empty .cttx b{color:#86868a!important;-webkit-text-fill-color:#86868a!important}
+html[data-tone=glow] body>div.sky2 section h2.disp,html[data-tone=glow] #clubH{font-size:clamp(24px,2.4vw,34px)!important;line-height:1.05!important}
+html[data-tone=glow] .sph.brand .sph1{font-size:clamp(27px,2.7vw,40px)!important}
+html[data-tone=glow] .ctile.empty .cttx b{opacity:1!important;color:#6b6b70!important;-webkit-text-fill-color:#6b6b70!important}
+html[data-tone=glow] .sky2 .card .szs span.x{opacity:1!important}
+html[data-tone=glow] #newin{padding-top:56px!important}
+html[data-tone=glow] #bestAll{display:inline-flex;align-items:center;min-height:44px}
+html[data-tone=glow] .sky2 .card .nm{padding-top:13px!important;padding-bottom:13px!important;margin-top:-11px!important;margin-bottom:-13px!important}
+html[data-tone=glow] .faq details:last-child:nth-child(odd){grid-column:1/-1}
+html[data-tone=glow] a:focus-visible,html[data-tone=glow] button:focus-visible,html[data-tone=glow] summary:focus-visible,html[data-tone=glow] .rvc:focus-visible{outline:2px solid #111!important;outline-offset:3px}
+html[data-tone=glow] .tg a:focus-visible,html[data-tone=glow] .ft a:focus-visible,html[data-tone=glow] .ann a:focus-visible,html[data-tone=glow] .ann button:focus-visible{outline-color:#fff!important}
+@media(max-width:700px){
+ html[data-tone=glow] .ft a{display:flex;align-items:center;min-height:44px}
+ html[data-tone=glow] .ann .annb{width:44px!important;height:44px!important}
+ html[data-tone=glow] .ann #annT{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>
@@ -2188,7 +2214,7 @@ word(1580,'тут',PK,52,50,false,260,true);
 </div>
 
 <section class="hero" id="top">
-  <div class="sph nophoto wait brand" id="sph"><canvas class="lqc" id="lqHero" aria-hidden="true"></canvas><div class="sphglow" aria-hidden="true"></div><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOB__" alt="Mason Club"><div class="sphc"><h2 class="disp sph1" id="sphT">Нові речі вже в наявності</h2><p class="sphsub">Стрітвір і брендові речі з доставкою Новою Поштою. Приміряй на пошті, оплачуй, коли підійшло.</p><div class="sphbtns"><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a><a class="btn o" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати в Telegram</a></div></div></div>
+  <div class="sph nophoto wait brand" id="sph"><canvas class="lqc" id="lqHero" aria-hidden="true"></canvas><div class="sphglow" aria-hidden="true"></div><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOB__" alt="Mason Club"><div class="sphc"><h1 class="disp sph1" id="sphT">Стрітвір і брендовий одяг</h1><p class="sphsub">Нові речі вже в наявності. Відправляємо Новою Поштою за 24 години, а платиш у відділенні, коли річ підійшла.</p><div class="sphbtns"><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a><a class="btn o" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати в Telegram</a></div></div></div>
 </section>
 <script>/* hero: show the last known photo at once, instead of a flash of the placeholder while the shop data loads */
 (function(){var S=document.getElementById('sph');if(!S)return;var c=null;try{c=JSON.parse(localStorage.getItem('mason_hero')||'null')}catch(e){}
@@ -2734,7 +2760,7 @@ $('#navDD').addEventListener('click',e=>{const a=e.target.closest('[data-ddg]');
 $('#splG').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t)showCat(t.dataset.cat)});
 [$('#bestG'),$('#seenG'),$('#sphP')].forEach(g=>g.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))}));
 /* hero: owner's photo + title from the admin; without a photo the cloud logo stands on the glow */
-function setHero(v){v=v||{};const im=$('#sphImg'),imM=$('#sphImgM'),ok=okImg(v.heroImg||''),okM=okImg(v.heroImgM||'');$('#sphT').textContent=v.heroT||'Нові речі вже в наявності';
+function setHero(v){v=v||{};const im=$('#sphImg'),imM=$('#sphImgM'),ok=okImg(v.heroImg||''),okM=okImg(v.heroImgM||'');$('#sphT').textContent=v.heroT||'Стрітвір і брендовий одяг';
  $('#sph').classList.toggle('nophoto',!ok&&!okM);$('#sph').classList.toggle('hasm',okM);
  im.hidden=!(ok||okM);if(ok||okM){const u=blobUrl(ok?v.heroImg:v.heroImgM);if(im.getAttribute('src')!==u)im.src=u}
  imM.hidden=!okM;if(okM){const u=blobUrl(v.heroImgM);if(imM.getAttribute('src')!==u)imM.src=u}
