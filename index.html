@@ -2203,6 +2203,13 @@ html[data-tone=glow] :is(.co input,.co textarea,#drop select,#drop .fside input:
 html[data-tone=glow] :is(#admM input[type=file],#_p11):is(input,#_p12){border-radius:12px!important}
 html[data-tone=glow] #admM input[type=file]::file-selector-button{border-radius:999px}
 @media(prefers-reduced-motion:reduce){html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2){transition:none!important}html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):hover,html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):active{transform:none}}
+/* a little more red (owner's «А, мягче»): a thin deep-red strip under the first screen and red counters; black buttons stay, so sale red still stands out in the product cards */
+html[data-tone=glow]{--brand-red:#c8202f}
+html[data-tone=glow] .spinfo{background:var(--brand-red)!important;padding:0!important}
+html[data-tone=glow] .spmq span{font-size:11.5px!important;padding-top:9px!important;padding-bottom:9px!important;letter-spacing:.02em;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html[data-tone=glow] .spmq span+span{border-left-color:rgba(255,255,255,.32)!important}
+html[data-tone=glow] .cnt{background:var(--brand-red)!important;color:#fff!important}
+@media(max-width:700px){html[data-tone=glow] .spmq span{font-size:11px!important;padding-top:8px!important;padding-bottom:8px!important}}
 </style>
 </head>
 <body>
