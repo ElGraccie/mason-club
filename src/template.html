@@ -1440,7 +1440,7 @@ html[data-tone=glow] .spl{display:none!important}
 html[data-tone=glow] .wipe{position:relative;display:inline-block}
 html[data-tone=glow] .wipe:not(.go){color:transparent}
 html[data-tone=glow] .wipe.go{animation:wipeTxt .7s steps(1,end) forwards}
-html[data-tone=glow] .wipe::after{content:"";position:absolute;left:-.08em;right:-.08em;top:.04em;bottom:.02em;background:var(--wc,#e8007a);transform:scaleX(0);transform-origin:left;pointer-events:none}
+html[data-tone=glow] .wipe::after{content:"";position:absolute;left:-.08em;right:-.08em;top:.04em;bottom:.02em;background:var(--wc,#141215);transform:scaleX(0);transform-origin:left;pointer-events:none}
 html[data-tone=glow] .wipe.go::after{animation:wipeBar .7s cubic-bezier(.75,0,.2,1) forwards}
 html[data-tone=glow] .wipe .ch{transform:none!important;transition:none!important}
 html[data-tone=glow] .wipe.split{filter:none!important}
@@ -2213,6 +2213,14 @@ html[data-tone=glow] .ft .in{background:transparent!important}
 html[data-tone=glow] .cnt{background:var(--brand-red)!important;color:#fff!important}
 @media(max-width:700px){html[data-tone=glow] .spmq span{font-size:11.5px!important;padding-top:10px!important;padding-bottom:10px!important}html[data-tone=glow] .ft{background:radial-gradient(160% 60% at 50% 112%,var(--ch-3) 0%,var(--ch-2) 24%,var(--ch-1) 50%,var(--ch-0) 80%)!important}}
 @media(prefers-reduced-motion:reduce){html[data-tone=glow] .spinfo{animation:none;background-position:50% 0!important}}
+/* softer black-and-white: a warm off-black ink and a near-white ground instead of pure #111 on pure #fff */
+html[data-tone=glow]{--soft-ink:#161416}
+html[data-tone=glow] body,html[data-tone=glow] body>div.sky2,html[data-tone=glow] .pvbox,html[data-tone=glow] .hd,html[data-tone=glow] .sph.brand{background:#fbfbfa!important}
+html[data-tone=glow] body{color:var(--soft-ink)}
+html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .ctile{background:#f0efee!important}
+html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2).d,html[data-tone=glow] .sky2 .card .add,html[data-tone=glow] .sky2 .card .tag:not(.salet){background-color:var(--soft-ink)!important;border-color:var(--soft-ink)!important}
+html[data-tone=glow] .sph.brand .sphlogo{filter:brightness(0) invert(.075)!important}
+html[data-tone=glow] .hd .hlogo{filter:brightness(0) invert(.075)!important}
 </style>
 </head>
 <body>
@@ -3700,12 +3708,12 @@ renderReviews();
 
 /* headings: colour bar sweep, like the lyric video */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
- const C=['#fff','#b8366a','#fff','#8e8a94'];
+ const C=['#141215','#8a1626']; /* the site's ink and its cherry, alternating; was pink and white */
  const els=[...document.querySelectorAll('#sphT,.sbh h2,.shead h2.disp,#faq h2,#about h2,.tg h2')];
  const busy=()=>!!document.querySelector('.intro.x3:not(.gone)');
  const go=el=>{if(busy()){setTimeout(()=>go(el),150);return}el.classList.add('go')};
  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ob.unobserve(e.target);go(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
- els.forEach((el,i)=>{el.style.setProperty('--wc',el.id==='sphT'?'#fff':C[i%C.length]);el.classList.add('wipe');ob.observe(el)});
+ els.forEach((el,i)=>{el.style.setProperty('--wc',el.id==='sphT'?'#141215':el.closest('.tg')?'#8a1626':C[i%C.length]);el.classList.add('wipe');ob.observe(el)});
 })();
 
 /* visitor statistics: Cloudflare Web Analytics, no cookies; only on the live GitHub site */
