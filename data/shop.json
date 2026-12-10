@@ -89,8 +89,9 @@
   "heroImg": "heromc1203a-w",
   "ann": "",
   "annLink": "",
-  "reviews": []
+  "reviews": [],
+  "noCard": true
  },
  "v": 1,
- "updated": 1796896831675
+ "updated": 1796898713708
 }
