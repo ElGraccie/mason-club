@@ -115,6 +115,7 @@ async function route(request, env, ctx, origin, allowed) {
       if (o.post) return await channelPost(o.post, request, env, ctx, ip);
       if (o.notify) return await notifyBack(o.notify, request, env);
       if (o.del) return await deleteOrder(o.del, request, env);
+      if (o.asacc) return await adminAccount(o.asacc, request, env, ctx, ip);
       if (o.acc) {
         if (!allowed) return json({ ok: false, error: 'origin' }, 403);
         if (tooMany(`acc:${ip}`, 90, 10 * 60 * 1000)) return json({ ok: false, error: 'rate' }, 429);
@@ -550,6 +551,7 @@ async function account(a, env) {
     }
     const token = rnd(32);
     await env.ORDERS.put(`s:${token}`, JSON.stringify({ nick: v.nick, uid: v.uid }), { expirationTtl: SESSION_TTL });
+    await env.ORDERS.put(`u:${v.nick}`, String(v.uid), { expirationTtl: 365 * 24 * 3600 }); // нік → акаунт Telegram, щоб адмін бачив його сповіщення про розміри
     await env.ORDERS.delete(`l:${code}`);
     return json({ ok: true, token, nick: v.nick });
   }
@@ -558,7 +560,10 @@ async function account(a, env) {
   if (act === 'logout') { await env.ORDERS.delete(`s:${token}`); return json({ ok: true }); }
   const s = await env.ORDERS.get(`s:${token}`, 'json');
   if (!s || !s.nick) return json({ ok: false, error: 'auth' }, 401);
-  if (act === 'watch' || act === 'unwatch') return await watchSize(act, a, s, env);
+  if (act === 'watch' || act === 'unwatch') {
+    if (s.view) return json({ ok: false, error: 'view' }, 403); // адмін дивиться кабінет — змінювати нічого не можна
+    return await watchSize(act, a, s, env);
+  }
   if (act !== 'orders') return json({ ok: false, error: 'do' }, 400);
   // свої замовлення: за ніком Telegram з метаданих журналу (до 1000 останніх записів)
   const mine = [];
@@ -576,9 +581,31 @@ async function account(a, env) {
     items: (o.items || []).map((x) => ({ id: x.id, n: x.n, b: x.b, s: x.s, q: x.q, p: x.p })),
     track: o.ttn ? await npTrack(o.ttn, o.phone, env) : null,
   })));
-  const watches = (await env.ORDERS.get(`wu:${s.uid}`, 'json')) || [];
-  const card = recs.some((o) => o.st === 'sent');
-  return json({ ok: true, nick: s.nick, orders: out, watches, card });
+  const watches = s.uid ? (await env.ORDERS.get(`wu:${s.uid}`, 'json')) || [] : [];
+  const noCard = !!(await env.ORDERS.get(`nc:${s.nick}`));
+  const card = !noCard && recs.some((o) => o.st === 'sent');
+  return json({ ok: true, nick: s.nick, orders: out, watches, card, noCard, view: !!s.view });
+}
+
+/* адмін: відкрити кабінет покупця за ніком (тільки перегляд, 1 година) і сховати картку клієнта конкретному покупцю */
+const VIEW_TTL = 3600;
+async function adminAccount(q, request, env, ctx, ip) {
+  if (!await isAdmin(request)) {
+    if (tooMany(`auth:${ip}`, 3, 10 * 60 * 1000) && ctx) ctx.waitUntil(alert(env, 'auth', 'Кілька спроб відкрити кабінет покупця з неправильним ключем.', ip));
+    return json({ ok: false, error: 'auth' }, 401);
+  }
+  if (!env.ORDERS) return json({ ok: false, error: 'no_kv' });
+  const nick = normNick(q && q.nick);
+  if (!/^[a-z0-9_]{3,32}$/.test(nick)) return json({ ok: false, error: 'nick' }, 400);
+  if (q.do === 'card') {
+    if (q.hide) await env.ORDERS.put(`nc:${nick}`, '1'); else await env.ORDERS.delete(`nc:${nick}`);
+    return json({ ok: true, nick, noCard: !!q.hide });
+  }
+  if (q.do !== 'view') return json({ ok: false, error: 'do' }, 400);
+  const uid = Number(await env.ORDERS.get(`u:${nick}`)) || 0;
+  const token = rnd(32);
+  await env.ORDERS.put(`s:${token}`, JSON.stringify({ nick, uid, view: true }), { expirationTtl: VIEW_TTL });
+  return json({ ok: true, token, nick, exp: Date.now() + VIEW_TTL * 1000 });
 }
 
 /* «повідомити, коли з'явиться»: список на товар (w:<id>) і на покупця (wu:<uid>) */

@@ -2233,6 +2233,15 @@ html .vc .vc-in,html .vc.flip .vc-in{transform:none;transition:none}
 @keyframes vcFlipA{0%{transform:scaleX(1)}50%{transform:scaleX(.02);filter:brightness(.82)}100%{transform:scaleX(1)}}
 @keyframes vcFlipB{0%{transform:scaleX(1)}50%{transform:scaleX(.02);filter:brightness(.82)}100%{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.vc.anim .vc-in{animation:none}.vc-f,.vc-b{transition:none!important}}
+
+/* ===== admin view of a customer's account + client-card switches */
+.acview{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid #161416;color:#161416}
+.acview p{margin:0;display:grid;gap:3px;min-width:0;flex:1 1 260px}.acview b{font-size:15px;color:#161416}.acview span{font-size:13px;line-height:1.45;color:#55525a}
+.acview b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--brand-red,#c8202f);vertical-align:1px}
+.acvb{display:flex;flex-wrap:wrap;gap:8px}
+html[data-tone=glow] .acview :is(.btn,#_p1):is(.btn,#_p2){min-height:40px;padding:9px 16px;font-size:13px}
+.otab .ovw{display:block;margin-top:2px;padding:0;font-size:12px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+html.nocard #club,html.nocard .ackfig,html.nocard .acben>li:first-child,html.nocard #accK,.accp.nokard .ackfig,.accp.nokard .acben>li:first-child,.accp.nokard #accK{display:none!important}
 </style>
 </head>
 <body>
@@ -2623,6 +2632,12 @@ word(1580,'тут',PK,52,50,false,260,true);
         <div class="pfb"><button class="btn d" id="hSave" type="button">Зберегти головний екран</button><button class="btn o" id="hDel" type="button" hidden>Прибрати фото</button></div>
         <p class="note fmsg" id="hMsg" role="status" aria-live="polite"></p>
       </div>
+      <h4 style="margin-top:28px">Картка клієнта −5%</h4>
+      <div class="pf">
+        <label class="chk"><input type="checkbox" id="kOn"> Показувати картку клієнта на сайті</label>
+        <p class="hint" style="margin:0">Вимкнеш — зникне блок картки на головній і в кабінетах усіх покупців. Сховати картку одному покупцю можна у вкладці «Замовлення» → «Кабінет покупця».</p>
+        <p class="note fmsg" id="kMsg" role="status" aria-live="polite"></p>
+      </div>
       <h4 style="margin-top:28px">Рядок-оголошення над шапкою</h4>
       <div class="pf">
         <label>Текст <small>порожньо — рядок не показується</small><input id="aT" maxlength="120" placeholder="Новий дроп у п’ятницю о 19:00 · −20% на худі"></label>
@@ -2639,6 +2654,11 @@ word(1580,'тут',PK,52,50,false,260,true);
         <label>Статистика: токен Cloudflare Web Analytics <small>необов’язково</small><input id="oCf" maxlength="80" autocomplete="off" spellcheck="false" placeholder="32 символи з коду, який дає Cloudflare"></label>
         <div class="pfb"><button class="btn d" id="oSave" type="button">Зберегти</button><button class="btn o" id="oTest" type="button">Надіслати тестове</button></div>
         <p class="note fmsg" id="oMsg" role="status" aria-live="polite"></p></div>
+      <h4 class="olh">Кабінет покупця</h4>
+      <p class="note">Введи нік з Telegram — відкриється кабінет покупця таким, яким його бачить він. Тільки перегляд, вхід діє годину. Там же можна сховати картку клієнта цьому покупцю.</p>
+      <form class="pf" id="avF" novalidate><label>Нік у Telegram<input id="avN" maxlength="40" placeholder="@nickname" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <div class="pfb"><button class="btn d" id="avGo" type="submit">Відкрити кабінет</button></div>
+        <p class="note fmsg" id="avMsg" role="status" aria-live="polite"></p></form>
       <h4 class="olh">Журнал замовлень</h4>
       <div class="pfb"><button class="btn o" id="oLoad" type="button">Показати замовлення</button></div>
       <div class="olist" id="oList"></div>
@@ -3359,9 +3379,25 @@ $('#oLoad').onclick=async()=>{const L=$('#oList'),b=$('#oLoad');
  try{const r=await fetch(new URL('orders',orderUrl).href,{headers:{'X-GH-Token':ghTok}});const d=await r.json().catch(()=>({}));
   if(!d.ok)throw{code:d.error==='no_kv'?'no_kv':d.error==='auth'?'gh_auth':'post_old'};
   const os=d.orders||[];
-  L.innerHTML=os.length?`<div class="otw"><table class="otab"><thead><tr><th>Коли</th><th>№</th><th>Покупець</th><th>Місто</th><th>Сума</th><th>Статус</th><th></th></tr></thead><tbody>${os.map(o=>`<tr data-st="${esc(o.st)}"><td>${new Date(o.t).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(o.id)}</td><td>${esc(o.n)}<small>${esc(o.tg||'')}</small></td><td>${esc(o.c||'')}</td><td>${fmt(o.sum||0)}<small>${o.q||1} шт.</small></td><td>${ST[o.st]||esc(o.st)}${o.ttn?`<small><a href="https://novaposhta.ua/tracking/?cargo_number=${esc(o.ttn)}" target="_blank" rel="noopener">ТТН ${esc(o.ttn)}</a></small>`:''}</td><td>${o.k?`<button class="odel" type="button" data-odel="${esc(o.k)}" aria-label="Видалити замовлення ${esc(o.id)}">Видалити</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+  L.innerHTML=os.length?`<div class="otw"><table class="otab"><thead><tr><th>Коли</th><th>№</th><th>Покупець</th><th>Місто</th><th>Сума</th><th>Статус</th><th></th></tr></thead><tbody>${os.map(o=>`<tr data-st="${esc(o.st)}"><td>${new Date(o.t).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(o.id)}</td><td>${esc(o.n)}${o.tg?`<button class="lnk ovw" type="button" data-view="${esc(o.tg)}" title="Відкрити кабінет покупця">${esc(o.tg)}</button>`:''}</td><td>${esc(o.c||'')}</td><td>${fmt(o.sum||0)}<small>${o.q||1} шт.</small></td><td>${ST[o.st]||esc(o.st)}${o.ttn?`<small><a href="https://novaposhta.ua/tracking/?cargo_number=${esc(o.ttn)}" target="_blank" rel="noopener">ТТН ${esc(o.ttn)}</a></small>`:''}</td><td>${o.k?`<button class="odel" type="button" data-odel="${esc(o.k)}" aria-label="Видалити замовлення ${esc(o.id)}">Видалити</button>`:''}</td></tr>`).join('')}</tbody></table></div>
   <p class="note" id="oSum">Усього: ${os.length}. Нових: ${os.filter(o=>o.st==='new').length}, підтверджених: ${os.filter(o=>o.st==='ok').length}, відправлених: ${os.filter(o=>o.st==='sent').length}.</p>`:'<p class="note">Замовлень поки немає.</p>'}
  catch(err){L.innerHTML=`<p class="note">${esc(errText(err))}</p>`}finally{b.disabled=false}};
+/* admin: open a customer's account by Telegram nick (read-only, 1 hour) */
+async function adminView(nick){const m=t=>{const e=$('#avMsg');if(e)e.textContent=t};
+ if(!onGH||!ghTok){m(errText({code:'post_gh'}));toast(errText({code:'post_gh'}));return}
+ if(!orderUrl){m(errText({code:'post_url'}));return}
+ const n=String(nick||'').trim().replace(/^https?:\/\/(www\.)?t\.me\//i,'').replace(/^@/,'');
+ if(!/^[A-Za-z0-9_]{3,32}$/.test(n)){m('Введи нік з Telegram, наприклад @nickname.');$('#avN').focus();return}
+ m('Відкриваю кабінет @'+n+'…');
+ try{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({asacc:{do:'view',nick:n}})});const d=await r.json().catch(()=>({}));
+  if(!d.ok||!d.token)throw{code:d.error==='auth'?'gh_auth':d.error==='no_kv'?'no_kv':'post_old'};
+  m('');openAdm(false);window.MAcc&&MAcc.view(d)}
+ catch(err){m(errText(err));toast(errText(err))}}
+$('#avF').addEventListener('submit',e=>{e.preventDefault();adminView($('#avN').value)});
+$('#oList').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)adminView(b.dataset.view)});
+$('#kOn').addEventListener('change',async e=>{const c=e.target,on=c.checked;if(!S.ok()||busy){c.checked=!on;return}busy=true;c.disabled=true;$('#kMsg').textContent='Зберігаю…';
+ try{await S.settings({noCard:!on},on?'Картка клієнта: показується':'Картка клієнта: прихована');siteSet={...siteSet,noCard:!on};setNoCard(!on);$('#kMsg').textContent=done(on?'Картку видно на сайті.':'Картку сховано на всьому сайті.')}
+ catch(err){c.checked=!on;$('#kMsg').textContent=errText(err)}finally{busy=false;c.disabled=false}});
 /* admin: delete an order — first tap arms the button, second tap deletes */
 $('#oList').addEventListener('click',async e=>{const b=e.target.closest('[data-odel]');if(!b||b.disabled)return;
  if(!b.classList.contains('sure')){$('#oList').querySelectorAll('.odel.sure').forEach(x=>{x.classList.remove('sure');x.textContent='Видалити'});b.classList.add('sure');b.textContent='Точно видалити?';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('sure');b.textContent='Видалити'},4000);return}
@@ -3515,9 +3551,11 @@ document.querySelectorAll('.vc').forEach(c=>{
 /* ===== customer account page: sign in with a code from the shop's Telegram bot; orders, TTN, size alerts, saved checkout data ===== */
 (()=>{const PG=$('#accp'),B=$('#accB');if(!PG||!B)return;const H=document.documentElement;
  let acc=null;try{acc=JSON.parse(localStorage.getItem('mason_acc')||'null')}catch(_){}
+ /* admin read-only view of a customer's account: kept in this tab only, never replaces the admin's own sign-in */
+ const VK='mason_accv';let own=acc,view=null;try{view=JSON.parse(sessionStorage.getItem(VK)||'null');if(view&&view.t&&view.exp>Date.now())acc=view;else{view=null;sessionStorage.removeItem(VK)}}catch(_){view=null}
  let code='',link='',timer=0,until=0,busyA=false,sent=false,wait=0,watches=[];
  const hdr=()=>{const s=$('#accBtnT');if(s)s.textContent=acc&&acc.t?'Кабінет':'Увійти'};
- const save=v=>{acc=v;try{v?localStorage.setItem('mason_acc',JSON.stringify(v)):localStorage.removeItem('mason_acc')}catch(_){}hdr()};hdr();
+ const save=v=>{if(view){if(!v)endView('Перегляд кабінету завершився');return}own=v;acc=v;try{v?localStorage.setItem('mason_acc',JSON.stringify(v)):localStorage.removeItem('mason_acc')}catch(_){}hdr()};hdr();
  const buyer=()=>{try{return JSON.parse(localStorage.getItem('mason_buyer')||'{}')||{}}catch(_){return {}}};
  const setBuyer=o=>{try{localStorage.setItem('mason_buyer',JSON.stringify(Object.assign(buyer(),o)))}catch(_){}};
  const api=async b=>{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({acc:b})});const d=await r.json().catch(()=>({}));d.status=r.status;return d};
@@ -3529,8 +3567,13 @@ document.querySelectorAll('.vc').forEach(c=>{
    if(!was){pageIn(PG);render()}}
   else{if(!on())return;H.classList.remove('accv');PG.hidden=true;stop();pageIn(document.querySelector('body>div.sky2'));pageIn($('#top'))}}
  const render=()=>{if(acc&&acc.t)orders();else login()};
+ function startView(d){view={t:d.token,nick:d.nick,exp:d.exp||Date.now()+3600e3};try{sessionStorage.setItem(VK,JSON.stringify(view))}catch(_){}acc=view;watches=[];hdr();
+  if(on())orders();else open(true);toast('Перегляд кабінету @'+d.nick)}
+ function endView(msg){const tk=view&&view.t;view=null;acc=own;watches=[];try{sessionStorage.removeItem(VK)}catch(_){}PG.classList.remove('accview','nokard');hdr();
+  if(tk&&orderUrl)api({do:'logout',token:tk}).catch(()=>{});if(msg)toast(msg)}
+ const hm=t=>{try{return new Date(t).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}catch(_){return ''}};
  /* ---- signed out: name, phone, 6 boxes for the code ---- */
- function login(){stop();sent=false;code='';
+ function login(){stop();sent=false;code='';PG.classList.remove('accview','nokard');
   if(!orderUrl){if(wait++<10){B.innerHTML='<div class="acload"></div>';timer=setTimeout(login,500);return}
    B.innerHTML='<h3 class="acct">Вхід або реєстрація</h3><p class="acsub">Кабінет запрацює, щойно підключать обробник замовлень. Поки що статус підкаже менеджер у Telegram.</p>';return}
   const b=buyer();
@@ -3596,31 +3639,37 @@ document.querySelectorAll('.vc').forEach(c=>{
  </article>`}
  const KART='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="M3 10h18M7 15h4"/></svg>';
  function wlist(){const W=$('#accW');if(!W)return;
-  W.innerHTML=watches.length?`<div class="acwl">${watches.map(w=>{const p=getP(w.id);return `<div class="acw"><span>${p?`<a href="#p-${esc(w.id)}">${esc(p.n)}</a>`:esc(w.n||'Річ')} <small>${w.s==='*'?'будь-який розмір':'розмір '+esc(w.s)}</small></span><button class="lnk" type="button" data-unw="${esc(w.id)}" data-s="${esc(w.s)}">Прибрати</button></div>`}).join('')}</div>`
-   :'<p class="note">Тут будуть розміри, яких ти чекаєш. Натисни на проданий розмір у товарі — і «Повідомити, коли з’явиться».</p>'}
- async function orders(fresh){stop();if(busyA)return;busyA=true;const b=buyer(),nm=b.coN||'';
-  B.innerHTML=`<div class="acme"><span class="acav" aria-hidden="true">${esc((nm||acc.nick).trim().charAt(0).toUpperCase())}</span><div><b>${esc(nm||'@'+acc.nick)}</b><small>${nm?'@'+esc(acc.nick):'Telegram'}</small></div><div class="acchb"><button class="lnk" id="accRe" type="button">Оновити</button><button class="lnk" id="accOut" type="button">Вийти</button></div></div>
+  W.innerHTML=watches.length?`<div class="acwl">${watches.map(w=>{const p=getP(w.id);return `<div class="acw"><span>${p?`<a href="#p-${esc(w.id)}">${esc(p.n)}</a>`:esc(w.n||'Річ')} <small>${w.s==='*'?'будь-який розмір':'розмір '+esc(w.s)}</small></span>${view?'':`<button class="lnk" type="button" data-unw="${esc(w.id)}" data-s="${esc(w.s)}">Прибрати</button>`}</div>`}).join('')}</div>`
+   :view?'<p class="note">Покупець не чекає жодного розміру.</p>':'<p class="note">Тут будуть розміри, яких ти чекаєш. Натисни на проданий розмір у товарі — і «Повідомити, коли з’явиться».</p>'}
+ async function orders(fresh){stop();if(busyA)return;busyA=true;const b=view?{}:buyer(),nm=b.coN||'';PG.classList.toggle('accview',!!view);
+  B.innerHTML=`${view?`<div class="acview" role="status"><p><b>Перегляд кабінету @${esc(acc.nick)}</b><span>Так кабінет бачить покупець. Змінити тут нічого не можна. Перегляд діє до ${hm(view.exp)}.</span></p><div class="acvb"><button class="btn o" id="accKT" type="button" disabled>Картка клієнта…</button><button class="btn d" id="accVX" type="button">Вийти з перегляду</button></div></div>`:''}<div class="acme"><span class="acav" aria-hidden="true">${esc((nm||acc.nick).trim().charAt(0).toUpperCase())}</span><div><b>${esc(nm||'@'+acc.nick)}</b><small>${nm?'@'+esc(acc.nick):'Telegram'}</small></div><div class="acchb"><button class="lnk" id="accRe" type="button">Оновити</button>${view?'':'<button class="lnk" id="accOut" type="button">Вийти</button>'}</div></div>
   <div class="ackart" id="accK">${KART}<span>Картку клієнта −5% покладемо в першу посилку.</span></div>
   <h4 class="acsec">Мої замовлення</h4><div class="acol" id="accL"><div class="acload"></div></div>
   <h4 class="acsec">Чекаю розмір</h4><div id="accW"></div>
-  <h4 class="acsec">Дані для швидкого оформлення</h4>
+  ${view?'':`<h4 class="acsec">Дані для швидкого оформлення</h4>
   <form class="acdata" id="accF" novalidate><label>Ім’я та прізвище<input id="adN" autocomplete="name" maxlength="80" value="${esc(nm)}" placeholder="Іван Петренко"></label><label>Телефон<input id="adP" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="${esc(b.coP||'')}" placeholder="+380 67 123 45 67"></label>
-  <p class="note">${b.coC?`Нова Пошта: ${esc(b.coC)}${b.coB?', '+esc(b.coB):''}. Змінити місто можна під час оформлення.`:'Місто й відділення збережуться після першого замовлення.'}</p><button class="btn o" type="submit">Зберегти</button></form>`;
+  <p class="note">${b.coC?`Нова Пошта: ${esc(b.coC)}${b.coB?', '+esc(b.coB):''}. Змінити місто можна під час оформлення.`:'Місто й відділення збережуться після першого замовлення.'}</p><button class="btn o" type="submit">Зберегти</button></form>`}`;
   wlist();
   try{const d=await api({do:'orders',token:acc.t});
-   if(d.status===401||d.error==='auth'){save(null);busyA=false;login();return}
+   if(d.status===401||d.error==='auth'){busyA=false;if(view){endView('Перегляд кабінету завершився');render();return}save(null);login();return}
    const L=$('#accL');if(!L)return;
-   if(d.ok){watches=Array.isArray(d.watches)?d.watches:[];wlist();if(pvCur)renderSizes();
+   if(d.ok){watches=Array.isArray(d.watches)?d.watches:[];wlist();if(pvCur)renderSizes();PG.classList.toggle('nokard',!!d.noCard);
+    const KT=$('#accKT');if(KT){KT.disabled=false;KT.dataset.h=d.noCard?'1':'';KT.textContent=d.noCard?'Показати картку':'Сховати картку'}
     if(d.card){const K=$('#accK');K.classList.add('on');K.querySelector('span').textContent='Картка клієнта активна: −5% на це й наступні замовлення. Менеджер врахує знижку сам.'}}
-   L.innerHTML=d.ok?(d.orders.length?d.orders.map(card).join(''):`<div class="acempty"><p>Замовлень на @${esc(acc.nick)} поки немає.</p><p class="note">Замовляв з іншим ніком у Telegram? Напиши нам — допоможемо знайти.</p><button class="btn d" type="button" id="accShop">До каталогу</button></div>`)
+   L.innerHTML=d.ok?(d.orders.length?d.orders.map(card).join(''):`<div class="acempty"><p>Замовлень на @${esc(acc.nick)} поки немає.</p>${view?'':`<p class="note">Замовляв з іншим ніком у Telegram? Напиши нам — допоможемо знайти.</p><button class="btn d" type="button" id="accShop">До каталогу</button>`}</div>`)
     :`<p class="note">Не вдалося завантажити замовлення. Спробуй «Оновити».</p>`;
-   if(fresh)pending()}
+   if(fresh&&!view)pending()}
   catch(_){const L=$('#accL');if(L)L.innerHTML='<p class="note">Немає зв’язку. Перевір інтернет і натисни «Оновити».</p>'}
   finally{busyA=false}}
  B.addEventListener('submit',e=>{if(e.target.id!=='accF')return;e.preventDefault();setBuyer({coN:$('#adN').value.trim(),coP:$('#adP').value.trim(),coT:'@'+acc.nick});toast('Збережено — підставимо в наступне замовлення');orders()});
  B.addEventListener('click',async e=>{
   const go=e.target.closest('#accGo');if(go){if(sent){e.preventDefault();submitPin()}else if(code)sentState();else e.preventDefault();return}
   if(e.target.closest('#accRe')){orders();return}
+  if(e.target.closest('#accVX')){endView('Перегляд завершено');open(false);if(typeof openAdm==='function'&&onGH&&ghTok)openAdm(true);return}
+  const kt=e.target.closest('#accKT');if(kt&&view){const hide=kt.dataset.h!=='1',n=acc.nick;kt.disabled=true;
+   try{const r=await fetch(orderUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GH-Token':ghTok},body:JSON.stringify({asacc:{do:'card',nick:n,hide}})});const d=await r.json().catch(()=>({}));
+    if(!d.ok)throw 0;toast(hide?'Картку сховано для @'+n:'Картку знову видно @'+n);orders()}
+   catch(_){kt.disabled=false;toast('Не вдалося змінити картку. Перевір ключ адмінки')}return}
   if(e.target.closest('#accShop')){open(false);showGrp('Все');return}
   if(e.target.closest('#accOut')){const tk=acc&&acc.t;save(null);watches=[];login();toast('Ти вийшов з кабінету');if(tk&&orderUrl)api({do:'logout',token:tk}).catch(()=>{});return}
   const u=e.target.closest('[data-unw]');if(u){u.disabled=true;try{const d=await api({do:'unwatch',token:acc.t,id:u.dataset.unw,s:u.dataset.s});if(d.ok){watches=d.watches||[];wlist();toast('Прибрали')}}catch(_){toast('Немає зв’язку')}u.disabled=false;return}
@@ -3628,6 +3677,7 @@ document.querySelectorAll('.vc').forEach(c=>{
  /* ---- size alerts from the product view ---- */
  const PW='mason_pw';
  async function watch(p,s){if(!orderUrl){toast('Сповіщення ще не підключені');return}
+  if(view){toast('Ти в режимі перегляду @'+view.nick+' — сповіщення тут не змінюються');return}
   if(!acc||!acc.t){try{sessionStorage.setItem(PW,JSON.stringify({id:p.id,s,n:p.n}))}catch(_){}toast('Увійди через Telegram — і ми напишемо, щойно розмір з’явиться');
    if(pvCur)closeProduct();setTimeout(()=>open(true),320);return}
   const had=watches.some(w=>w.id===p.id&&w.s===s);
@@ -3639,7 +3689,7 @@ document.querySelectorAll('.vc').forEach(c=>{
   if(pvCur)renderSizes();wlist()}
  function pending(){let w=null;try{w=JSON.parse(sessionStorage.getItem(PW)||'null');sessionStorage.removeItem(PW)}catch(_){}
   if(w&&w.id){const p=getP(w.id)||{id:w.id,n:w.n};if(!watches.some(x=>x.id===w.id&&x.s===w.s))watch(p,w.s)}}
- window.MAcc={open,watch,watching:(id,s)=>watches.some(w=>w.id===id&&w.s===s)};
+ window.MAcc={open,watch,view:startView,watching:(id,s)=>watches.some(w=>w.id===id&&w.s===s)};
  /* ---- entry points ---- */
  $('#accBtn').onclick=()=>open(true);
  $('#cdAcc').onclick=()=>{openCart(false);open(true)};
@@ -3735,7 +3785,8 @@ function cfBeacon(tok){if(cfOn||!liveGH||!/^[\w-]{10,80}$/.test(tok||''))return;
 function setProducts(list,cached){
  if(!list.length&&cached&&!realMode)return;
  realMode=list.length>0;P=list.slice();soon=!realMode;renderShop();render();if(pvCur){const np=getP(pvCur.id);if(np)pvCur=np;else closeProduct()}checkHash();if(window.MSw)MSw.refresh();if(admM.classList.contains('on'))renderAdminList()}
-function applySettings(v){v=v||{};siteSet=v;if(typeof renderReviews==='function')renderReviews();setAnn(v.ann,v.annLink);setHero(v);tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';try{localStorage.removeItem('mason_look')}catch(_){}}
+function setNoCard(off){document.documentElement.classList.toggle('nocard',!!off);const k=document.getElementById('kOn');if(k)k.checked=!off}
+function applySettings(v){v=v||{};siteSet=v;setNoCard(v.noCard);if(typeof renderReviews==='function')renderReviews();setAnn(v.ann,v.annLink);setHero(v);tsKey=/^[\w-]{10,80}$/.test(v.tsKey||'')?v.tsKey:'';cfBeacon(v.cfToken);orderUrl=/^https:\/\/\S+$/.test(v.orderUrl||'')?v.orderUrl:'';try{localStorage.removeItem('mason_look')}catch(_){}}
 /* GitHub Pages: the admin signs in once per device with a GitHub key that can only change this repo */
 const ghM=$('#ghM'),ghMsg=t=>{$('#ghMsg').textContent=t};
 const openGh=o=>{ghM.classList.toggle('on',o);if(o){ghMsg('');setTimeout(()=>$('#ghKey').focus(),60)}};
