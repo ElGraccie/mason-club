@@ -2223,6 +2223,18 @@ html[data-tone=glow] .sky2 .card .ph,html[data-tone=glow] .ctile{background:#f0e
 html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2).d:not(.tg *):not(.ft *),html[data-tone=glow] .sky2 .card .add,html[data-tone=glow] .sky2 .card .tag:not(.salet){background-color:var(--soft-ink)!important;border-color:var(--soft-ink)!important}
 html[data-tone=glow] .sph.brand .sphlogo{filter:brightness(0) invert(.075)!important}
 html[data-tone=glow] .hd .hlogo{filter:brightness(0) invert(.075)!important}
+/* client card flip without 3D: iPhone Safari can drop both faces of a 3D-rotated card. The card now narrows to its edge,
+   swaps the face at the middle and opens again — the same in every browser */
+.vc,.vc-in{transform-style:flat!important;-webkit-transform-style:flat!important}
+html .vc .vc-in,html .vc.flip .vc-in{transform:none;transition:none}
+.vc-f,.vc-b{backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+.vc-b,.vc.flip .vc-b{transform:none!important}
+.vc-f,.vc-b{transition:opacity 0s .32s,visibility 0s .32s!important}
+.vc.anim .vc-in{animation:vcFlipA .64s cubic-bezier(.45,0,.55,1)}
+.vc.anim.anim2 .vc-in{animation-name:vcFlipB}
+@keyframes vcFlipA{0%{transform:scaleX(1)}50%{transform:scaleX(.02);filter:brightness(.82)}100%{transform:scaleX(1)}}
+@keyframes vcFlipB{0%{transform:scaleX(1)}50%{transform:scaleX(.02);filter:brightness(.82)}100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.vc.anim .vc-in{animation:none}.vc-f,.vc-b{transition:none!important}}
 </style>
 </head>
 <body>
@@ -3427,7 +3439,7 @@ renderShop();render();checkHash();
 
 /* ===== client card: click / Enter flips it; on a mouse it tilts toward the pointer with a glare ===== */
 document.querySelectorAll('.vc').forEach(c=>{
- const set=f=>{c.classList.toggle('flip',f);c.setAttribute('aria-pressed',String(f));c.querySelectorAll('.vc-qr').forEach(a=>a.tabIndex=f?0:-1)};
+ const set=f=>{if(c.classList.contains('flip')!==f){c.classList.toggle('anim2');c.classList.add('anim')}c.classList.toggle('flip',f);c.setAttribute('aria-pressed',String(f));c.querySelectorAll('.vc-qr').forEach(a=>a.tabIndex=f?0:-1)};
  /* turns to the QR side by itself and back; pauses while the pointer is on it and for a while after a tap */
  let vis=false,hold=0,hov=false;
  if(!reduce){new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(c);
