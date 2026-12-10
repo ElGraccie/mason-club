@@ -2201,14 +2201,17 @@ html[data-tone=glow] :is(.co input,.co textarea,#drop select,#drop .fside input:
 html[data-tone=glow] :is(#admM input[type=file],#_p11):is(input,#_p12){border-radius:12px!important}
 html[data-tone=glow] #admM input[type=file]::file-selector-button{border-radius:999px}
 @media(prefers-reduced-motion:reduce){html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2){transition:none!important}html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):hover,html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):active{transform:none}}
-/* the strip under the first screen in the same dark chrome as the Telegram block at the bottom: black with a slow silver sheen; red stays on the counters and sale marks */
-html[data-tone=glow]{--brand-red:#c8202f}
-html[data-tone=glow] .spinfo{background:linear-gradient(105deg,#060607 0%,#18171b 24%,#34333a 40%,#6f6e78 50%,#34333a 60%,#18171b 76%,#060607 100%)!important;background-size:160% 100%!important;animation:spSheen 14s ease-in-out infinite alternate;padding:0!important;border:0!important}
+/* premium cherry: near-black with deep cherry light coming from inside, never flat bright red;
+   the same light on the strip under the first screen and at the very bottom of the site */
+html[data-tone=glow]{--brand-red:#c8202f;--ch-0:#0a0708;--ch-1:#2b070d;--ch-2:#5c0f1b;--ch-3:#8a1626}
+html[data-tone=glow] .spinfo{background:linear-gradient(100deg,var(--ch-0) 0%,var(--ch-1) 22%,var(--ch-2) 40%,var(--ch-3) 50%,var(--ch-2) 60%,var(--ch-1) 78%,var(--ch-0) 100%)!important;background-size:170% 100%!important;animation:spSheen 16s ease-in-out infinite alternate;padding:0!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(0,0,0,.6)}
 @keyframes spSheen{from{background-position:0% 0}to{background-position:100% 0}}
-html[data-tone=glow] .spmq span{font-size:12px!important;padding-top:12px!important;padding-bottom:12px!important;letter-spacing:.03em;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.55)}
-html[data-tone=glow] .spmq span+span{border-left-color:rgba(255,255,255,.22)!important}
+html[data-tone=glow] .spmq span{font-size:12px!important;padding-top:12px!important;padding-bottom:12px!important;letter-spacing:.04em;color:#f5eeee!important;-webkit-text-fill-color:#f5eeee!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+html[data-tone=glow] .spmq span+span{border-left-color:rgba(255,220,225,.16)!important}
+html[data-tone=glow] .ft{background:radial-gradient(120% 70% at 50% 118%,var(--ch-3) 0%,var(--ch-2) 22%,var(--ch-1) 48%,var(--ch-0) 78%)!important}
+html[data-tone=glow] .ft .in{background:transparent!important}
 html[data-tone=glow] .cnt{background:var(--brand-red)!important;color:#fff!important}
-@media(max-width:700px){html[data-tone=glow] .spmq span{font-size:11.5px!important;padding-top:10px!important;padding-bottom:10px!important}}
+@media(max-width:700px){html[data-tone=glow] .spmq span{font-size:11.5px!important;padding-top:10px!important;padding-bottom:10px!important}html[data-tone=glow] .ft{background:radial-gradient(160% 60% at 50% 112%,var(--ch-3) 0%,var(--ch-2) 24%,var(--ch-1) 50%,var(--ch-0) 80%)!important}}
 @media(prefers-reduced-motion:reduce){html[data-tone=glow] .spinfo{animation:none;background-position:50% 0!important}}
 </style>
 </head>
