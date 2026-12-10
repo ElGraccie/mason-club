@@ -2189,6 +2189,20 @@ html[data-tone=glow] .sph.brand .sphsub{font-size:clamp(15px,1.15vw,17px)!import
 /* menu on laptops: tighter from 1200 to 1360, the burger below 1200 so the menu never runs into the logo */
 @media(min-width:1200px) and (max-width:1360px){html[data-tone=glow] .hd .nav{gap:16px!important}html[data-tone=glow] .hd .nav a{font-size:11.5px!important;letter-spacing:0!important}}
 @media(max-width:1199px){html[data-tone=glow] .hd .nav{display:none!important}html[data-tone=glow] .hd .burger{display:grid!important}}
+/* buttons as pills with a soft shadow everywhere (owner's choice «Б»); the doubled :is(#…) beats every older square rule */
+html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2){border-radius:999px!important;box-shadow:0 8px 20px rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.10)!important;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease!important}
+@media(hover:hover){html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.17),0 2px 4px rgba(0,0,0,.10)!important}}
+html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):active{transform:translateY(0) scale(.98);box-shadow:0 4px 10px rgba(0,0,0,.14)!important}
+html[data-tone=glow] :is(.ft,.tg,.ann) :is(.btn,#_p1):is(.btn,#_p2){box-shadow:0 8px 22px rgba(0,0,0,.45)!important}
+html[data-tone=glow] :is(.sky2 .card .add,#_p3):is(.add,#_p4){border-radius:999px!important;box-shadow:0 6px 14px rgba(0,0,0,.2)!important}
+html[data-tone=glow] .sky2 .card .szs span{border-radius:999px!important}
+html[data-tone=glow] :is(.pvsz button,#_q1):is(button,#_q2){border-radius:999px!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important}
+html[data-tone=glow] :is(.chip,#_p5):is(.chip,#_p6){border-radius:999px!important}
+html[data-tone=glow] :is(.sz button,#_p7):is(button,#_p8){border-radius:999px!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important}
+html[data-tone=glow] :is(.co input,.co textarea,#drop select,#drop .fside input:not([type=checkbox]),#admM input:not([type=checkbox]):not([type=radio]):not([type=file]),#admM select,#admM textarea,#_p9):is(input,select,textarea,#_p10){border-radius:12px!important}
+html[data-tone=glow] :is(#admM input[type=file],#_p11):is(input,#_p12){border-radius:12px!important}
+html[data-tone=glow] #admM input[type=file]::file-selector-button{border-radius:999px}
+@media(prefers-reduced-motion:reduce){html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2){transition:none!important}html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):hover,html[data-tone=glow] :is(.btn,#_p1):is(.btn,#_p2):active{transform:none}}
 </style>
 </head>
 <body>
