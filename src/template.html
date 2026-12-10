@@ -1668,7 +1668,7 @@ html.has-ann #swp{padding-top:calc(130px + 34px)}
 @media(max-width:520px){#swp .acH{margin-bottom:10px}.swsub{font-size:13.5px;margin:0 0 16px}.swdeck{width:max(240px,min(340px,100%,calc((100svh - 455px)*.72)))}.swbar{margin-top:14px}.swbtn{width:58px;height:58px}}
 @media(prefers-reduced-motion:reduce){.swc{transition:none}}
 .hd #accBtn .ibt{display:none}
-@media(min-width:1101px){.hd #accBtn{width:auto;gap:8px;padding:0 16px 0 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;grid-auto-flow:column;font:600 13px inherit}.hd #accBtn .ibt{display:inline}.hd #accBtn svg{width:19px;height:19px}}
+@media(min-width:1101px){.hd #accBtn{width:auto;gap:8px;padding:0 16px 0 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;grid-auto-flow:column;font-weight:600;font-size:13px}.hd #accBtn .ibt{display:inline}.hd #accBtn svg{width:19px;height:19px}}
 /* ===== customer account page ===== */
 #accp{display:none}
 html.accv #accp{display:block}
@@ -2242,6 +2242,11 @@ html .vc .vc-in,html .vc.flip .vc-in{transform:none;transition:none}
 html[data-tone=glow] .acview :is(.btn,#_p1):is(.btn,#_p2){min-height:40px;padding:9px 16px;font-size:13px}
 .otab .ovw{display:block;margin-top:2px;padding:0;font-size:12px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 html.nocard #club,html.nocard .ackfig,html.nocard .acben>li:first-child,html.nocard #accK,.accp.nokard .ackfig,.accp.nokard .acben>li:first-child,.accp.nokard #accK{display:none!important}
+
+/* ===== header buttons «Адмінка» / «Кабінет»: same type as the menu on the left */
+html .hd :is(.admb,#accBtn){font-family:var(--fd)!important;font-weight:700!important;font-size:11.5px!important;line-height:1!important;text-transform:uppercase!important;letter-spacing:.02em!important}
+html .hd :is(.admb,#accBtn) :not(svg):not(path){font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}
+@media(min-width:1200px) and (max-width:1360px){html .hd :is(.admb,#accBtn){font-size:10.5px!important;letter-spacing:0!important;padding-left:11px!important;padding-right:13px!important;gap:6px!important}}
 </style>
 </head>
 <body>
