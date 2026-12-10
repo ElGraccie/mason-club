@@ -212,18 +212,72 @@ async function handleUpdate(u, env) {
   }
 
   const msg = u.message;
-  if (msg && chatOk(msg.chat) && msg.reply_to_message && msg.reply_to_message.from && msg.reply_to_message.from.is_bot) {
-    const t = /(?:^|\D)(\d{14})(?:\D|$)/.exec(String(msg.text || '').replace(/\s+/g, ''));
-    if (t) {
-      const orig = msg.reply_to_message;
-      const { nick } = readKeyboard(orig.reply_markup);
-      await tg(env, 'editMessageReplyMarkup', {
-        chat_id: orig.chat.id, message_id: orig.message_id, reply_markup: keyboard('sent', nick, t[1], kyivTime()),
-      });
-      await tg(env, 'setMessageReaction', { chat_id: msg.chat.id, message_id: msg.message_id, reaction: [{ type: 'emoji', emoji: '👍' }] });
-      await saveStatus(env, orig.message_id, { st: 'sent', ttn: t[1] });
-    }
+  if (msg && msg.chat && typeof msg.text === 'string') await ttnMessage(msg, chatOk(msg.chat), env);
+}
+
+/* ---------- ТТН з Telegram ----------
+   Приймається: відповідь на повідомлення із замовленням з 14 цифрами
+   або звичайне повідомлення «MC-XXXXX 20451234567890» у чаті замовлень.
+   Бот завжди відповідає: що прив'язав або чому не вийшло. */
+async function ttnMessage(msg, inOrdersChat, env) {
+  const raw = String(msg.text || '');
+  if (/^\//.test(raw)) return;
+  const idm = /\bMC-[A-Z0-9]{4,8}\b/i.exec(raw);
+  const orderId = idm ? idm[0].toUpperCase() : '';
+  const digits = raw.replace(idm ? idm[0] : '', ' ').replace(/[\s-]+/g, '');
+  const runs = digits.match(/\d+/g) || [];
+  const ttn = (runs.find((r) => r.length === 14) || '');
+  const longest = runs.reduce((a, r) => (r.length > a.length ? r : a), '');
+  const phone = /^(380|0)\d{9}$/.test(longest);
+  const looksTtn = longest.length >= 10 && longest.length <= 20 && !phone;
+  const replyBot = msg.reply_to_message && msg.reply_to_message.from && msg.reply_to_message.from.is_bot;
+  const say = (text) => tg(env, 'sendMessage', { chat_id: msg.chat.id, reply_to_message_id: msg.message_id, allow_sending_without_reply: true, text });
+
+  if (!inOrdersChat) {
+    // хтось пише боту ТТН не там, куди приходять замовлення
+    if (msg.chat.type === 'private' && (ttn || orderId)) await say('ТТН приймаю тільки в чаті, куди приходять замовлення: там натисни «Відповісти» на повідомлення із замовленням і надішли номер.');
+    return;
   }
+  if (!ttn) {
+    if ((replyBot || orderId) && looksTtn) await say(`Не схоже на ТТН Нової Пошти: тут ${longest.length} цифр, а має бути 14. Перевір номер і надішли ще раз.`);
+    else if (orderId && !longest) await say(`Бачу замовлення ${orderId}, але не бачу ТТН. Надішли так: ${orderId} 20451234567890`);
+    return;
+  }
+  // знайти замовлення: за відповіддю або за номером MC-…
+  let rec = null, key = '';
+  if (env.ORDERS) {
+    if (replyBot) key = (await env.ORDERS.get(`m:${msg.reply_to_message.message_id}`)) || '';
+    if (!key && orderId) key = await findOrderKey(env, orderId);
+    if (key) rec = await env.ORDERS.get(key, 'json');
+  }
+  if (!rec && !replyBot) {
+    await say(orderId
+      ? `Не знайшов замовлення ${orderId} у журналі. Перевір номер або натисни «Відповісти» на повідомлення із замовленням і надішли ТТН.`
+      : 'Не знаю, до якого замовлення цей ТТН. Натисни «Відповісти» на повідомлення із замовленням і надішли номер — або напиши номер замовлення разом з ТТН, наприклад: MC-7K2QF ' + ttn);
+    return;
+  }
+  const msgId = rec && rec.msg ? rec.msg : replyBot ? msg.reply_to_message.message_id : 0;
+  let nick = rec && rec.tg ? normNick(rec.tg) : '';
+  if (!nick && replyBot && msgId === msg.reply_to_message.message_id) nick = readKeyboard(msg.reply_to_message.reply_markup).nick;
+  if (msgId) {
+    await tg(env, 'editMessageReplyMarkup', { chat_id: env.CHAT_ID, message_id: msgId, reply_markup: keyboard('sent', nick, ttn, kyivTime()) }).catch(() => {});
+  }
+  const saved = msgId ? await saveStatus(env, msgId, { st: 'sent', ttn }) : undefined;
+  await tg(env, 'setMessageReaction', { chat_id: msg.chat.id, message_id: msg.message_id, reaction: [{ type: 'emoji', emoji: '👍' }] }).catch(() => {});
+  const nice = ttn.replace(/(\d{4})(?=\d)/g, '$1 ');
+  if (saved === undefined) await say(`ТТН ${nice} додав до повідомлення, але цього замовлення немає в журналі сайту (тестове або дуже старе) — у кабінеті покупця ТТН не з'явиться.`);
+  else await say(`✅ ТТН ${nice} прив'язано до ${rec ? rec.id : 'замовлення'}${nick ? ` (@${nick})` : ''}. Статус «Відправлено» — покупець бачить номер і трекінг у кабінеті на сайті.${saved || ''}`);
+}
+async function findOrderKey(env, id) {
+  let cursor;
+  for (let page = 0; page < 5; page++) {
+    const r = await env.ORDERS.list({ prefix: 'o:', limit: 200, cursor });
+    const k = r.keys.find((x) => x.name.endsWith(':' + id));
+    if (k) return k.name;
+    if (r.list_complete || !r.cursor) break;
+    cursor = r.cursor;
+  }
+  return '';
 }
 
 /* ---------- журнал замовлень (KV) ---------- */
