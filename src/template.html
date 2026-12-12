@@ -2247,6 +2247,11 @@ html.nocard #club,html.nocard .ackfig,html.nocard .acben>li:first-child,html.noc
 html .hd :is(.admb,#accBtn){font-family:var(--fd)!important;font-weight:700!important;font-size:11.5px!important;line-height:1!important;text-transform:uppercase!important;letter-spacing:.02em!important}
 html .hd :is(.admb,#accBtn) :not(svg):not(path){font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}
 @media(min-width:1200px) and (max-width:1360px){html .hd :is(.admb,#accBtn){font-size:10.5px!important;letter-spacing:0!important;padding-left:11px!important;padding-right:13px!important;gap:6px!important}}
+/* ===== checkout: consent checkbox */
+.co label.cok{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.45;color:var(--mute);cursor:pointer}
+.co label.cok input{appearance:auto;-webkit-appearance:checkbox;flex:none;width:20px;height:20px;min-height:20px;margin:1px 0 0;padding:0;border-radius:4px;accent-color:var(--brand-red,#c8202f);cursor:pointer}
+.co label.cok.bad,html[data-tone=glow] .co label.cok.bad{color:#d4343d!important}
+.co label.cok.bad input{outline:2px solid #e5484d;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -2536,6 +2541,7 @@ word(1580,'тут',PK,52,50,false,260,true);
       <div class="ac"><label>Місто<input id="coC" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acCL" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Почни вводити, наприклад «Ума»"></label><ul class="acl" id="acCL" role="listbox" aria-label="Міста" hidden></ul></div>
       <div class="ac"><label>Відділення або поштомат Нової Пошти<input id="coB" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="acBL" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Номер або вулиця"></label><ul class="acl" id="acBL" role="listbox" aria-label="Відділення" hidden></ul></div>
       <label><span>Коментар <small>необов’язково</small></span><textarea id="coM" rows="2" maxlength="500" placeholder="Наприклад, коли зручно отримати"></textarea></label>
+      <label class="cok"><input type="checkbox" id="coOk"><span>Погоджуюсь, щоб мої ім’я, телефон і адресу використали для доставки й зв’язку щодо цього замовлення</span></label>
       <input class="hp" id="coHp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="cosum" id="coSum"></div>
       <div class="cots" id="coTs"></div>
@@ -2608,7 +2614,7 @@ word(1580,'тут',PK,52,50,false,260,true);
           <label>Талія<input id="fMT" type="number" inputmode="numeric" min="0" max="399" placeholder="—"></label></div></div>
         <div class="fso"><span>Продані розміри — натисни, щоб позначити:</span><div id="fSo" class="soq"></div></div>
         <label>Опис (необов’язково)<textarea id="fD" rows="3" maxlength="1200" placeholder="Тканина, посадка, на кого розмір на фото"></textarea></label>
-        <details><summary>Немає фото? Обери намальований силует</summary><div class="two"><label>Тип<select id="fK"></select></label><label>Колір<input id="fCol" type="color" value="#d9d2e6"></label></div></details>
+        <details><summary>Немає фото? Обери намальований силует</summary><div class="two"><label>Тип<select id="fK"></select></label><label>Колір<input id="fCol" type="color" value="#cfcbc6"></label></div></details>
         <label class="chk" id="fPostW"><input type="checkbox" id="fPost" checked> Опублікувати в каналі @themasonclub</label>
         <div class="pfb"><button class="btn d" id="fSave" type="submit">Додати на сайт</button><button class="btn o" type="button" id="fCancel" hidden>Скасувати</button></div>
         <p class="note fmsg" id="fMsg" role="status" aria-live="polite"></p>
@@ -2793,7 +2799,7 @@ async function ghLoad(){
 
 /* product picture: uploaded photo, or a drawn silhouette */
 const okImg=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{8,80}$/.test(v);
-const okCol=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#d9d2e6';
+const okCol=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#cfcbc6';
 const vis=(p,cls,style)=>okImg(p.img)
  ?`<img class="ph-img ${cls}" decoding="async" src="${blobUrl(p.img)}" alt="${esc(p.n)}" loading="lazy"${style?` style="${style}"`:''}>`
  :svg(G[p.k]?p.k:'hoodie',okCol(p.col),cls,style?`style="${style}"`:'');
@@ -3092,6 +3098,7 @@ coF.addEventListener('submit',async e=>{e.preventDefault();if(coBusy)return;
  const gone=its.filter(({x,p})=>isSold(p,x.s));if(gone.length){coMsg(`«${gone[0].p.n}», розмір ${gone[0].x.s}, вже продано — прибери з кошика.`);return}
  const v={name:$('#coN').value.trim(),phone:normPhone($('#coP').value),tg:normTg($('#coT').value),city:$('#coC').value.trim(),branch:$('#coB').value.trim(),comment:$('#coM').value.trim()};
  const bad=[];if(v.name.length<3)bad.push(['coN','ім’я та прізвище']);if(!v.phone)bad.push(['coP','телефон']);if(!v.tg)bad.push(['coT','Telegram']);if(!v.city)bad.push(['coC','місто']);if(!v.branch)bad.push(['coB','відділення']);
+ const noOk=!$('#coOk').checked;$('#coOk').closest('label').classList.toggle('bad',noOk);if(noOk&&!bad.length){coMsg('Постав галочку згоди на використання даних для доставки.');$('#coOk').focus();return}
  CO.forEach(k=>$('#'+k).closest('label').classList.toggle('bad',bad.some(b=>b[0]===k)));
  if(bad.length){const tgBad=bad.length===1&&bad[0][0]==='coT'&&$('#coT').value.trim();coMsg(tgBad?'Вкажи нік у Telegram, наприклад @ivan_petr — без номера телефону.':'Заповни: '+bad.map(b=>b[1]).join(', ')+'.');$('#'+bad[0][0]).focus();return}
  try{localStorage.setItem('mason_buyer',JSON.stringify({coN:v.name,coP:$('#coP').value.trim(),coT:$('#coT').value.trim(),coC:v.city,coB:v.branch,coCref:npCity&&npCity.name===v.city?npCity.ref:''}))}catch(_){}
@@ -3286,7 +3293,7 @@ function renderPhotos(){$('#photos').innerHTML=photos.map((ph,i)=>`<div class="p
 $('#photos').addEventListener('click',e=>{const m=e.target.closest('[data-mv]'),r=e.target.closest('[data-rmph]');
  if(m){const i=+m.dataset.mv,j=i+(+m.dataset.d);if(j<0||j>=photos.length)return;[photos[i],photos[j]]=[photos[j],photos[i]];renderPhotos()}
  else if(r){photos.splice(+r.dataset.rmph,1);renderPhotos()}});
-function resetForm(keepMsg){editId=null;photos=[];renderPhotos();pf.reset();$('#fS').value='S, M, L, XL';fSold=[];renderSoldPick();$('#fPost').checked=true;$('#fPostW').hidden=!onGH;$('#fCol').value='#d9d2e6';$('#fD').value='';$('#fB').value='';
+function resetForm(keepMsg){editId=null;photos=[];renderPhotos();pf.reset();$('#fS').value='S, M, L, XL';fSold=[];renderSoldPick();$('#fPost').checked=true;$('#fPostW').hidden=!onGH;$('#fCol').value='#cfcbc6';$('#fD').value='';$('#fB').value='';
  $('#pfT').textContent='Новий товар';$('#fSave').textContent='Додати на сайт';$('#fCancel').hidden=true;if(!keepMsg)msg('')}
 function fillForm(p){if(!p)return;editId=p.id;photos=(p.imgs||[]).map(id=>({id,url:blobUrl(id)}));renderPhotos();$('#fD').value=p.d||'';
  $('#fN').value=p.n;$('#fB').value=p.b||'';$('#fP').value=p.p||'';$('#fOP').value=p.op||'';$('#fC').value=p.c;$('#fG').value=p.g||'';$('#fT').value=['Новинка','Хіт','Останні','Знижка'].includes(p.t)?p.t:'';
