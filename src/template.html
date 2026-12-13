@@ -1765,7 +1765,7 @@ html.has-ann #accp{padding-top:calc(130px + 34px)}
  .tabbar b{position:absolute;top:1px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#fff;color:#0b0a0d;font:700 10px/17px inherit;text-align:center;display:none}
  .tabbar b.on{display:block}
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(.modal.on) .tabbar,body:has(#admM.on) .tabbar,body:has(.intro.x3:not(.gone)) .tabbar{transform:translateY(110%)}
+ html.pv-open .tabbar,html.fs-open .tabbar,html.rv-open .tabbar,body:has(#drawer.on) .tabbar,body:has(#mnav.on) .tabbar,body:has(.modal.on) .tabbar,body:has(#admM.on) .tabbar,html.intro-on .tabbar{transform:translateY(110%)}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
  .hd #srBtn,.hd #favBtn{display:none}
 }
@@ -2247,6 +2247,11 @@ html.nocard #club,html.nocard .ackfig,html.nocard .acben>li:first-child,html.noc
 html .hd :is(.admb,#accBtn){font-family:var(--fd)!important;font-weight:700!important;font-size:11.5px!important;line-height:1!important;text-transform:uppercase!important;letter-spacing:.02em!important}
 html .hd :is(.admb,#accBtn) :not(svg):not(path){font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}
 @media(min-width:1200px) and (max-width:1360px){html .hd :is(.admb,#accBtn){font-size:10.5px!important;letter-spacing:0!important;padding-left:11px!important;padding-right:13px!important;gap:6px!important}}
+
+/* ===== intro: words and bars start hidden and are shown only by their own animations (compositor-friendly) */
+.intro .kw b,.intro .kw i{opacity:0;will-change:opacity,transform}
+.intro .kw i{transform-origin:0 0}
+.intro .kw b span{display:inline-block;opacity:0;will-change:opacity}
 </style>
 </head>
 <body>
@@ -2264,14 +2269,19 @@ html .hd :is(.admb,#accBtn) :not(svg):not(path){font:inherit!important;letter-sp
 var seen=null;try{seen=sessionStorage.getItem('mason_i4')}catch(e){}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||seen){I.remove();return}
 try{sessionStorage.setItem('mason_i4','1')}catch(e){}
-I.classList.add('x3');
+if(!I.animate){I.remove();return}
+I.classList.add('x3');document.documentElement.classList.add('intro-on');
+/* every word and bar gets its own animation right now, with a delay. The browser plays opacity/transform animations
+   apart from page loading, so the sequence no longer freezes while the shop renders (it used to run on setTimeout). */
 var K=document.createElement('div');K.className='kw';I.appendChild(K);
 var PK='#e1251b',RD='#e1251b',YL='#111',WH='#111';
-function word(at,txt,c,x,y,typed,life,big){setTimeout(function(){var b=document.createElement('b');b.style.left=x+'%';b.style.top=y+'%';b.style.color=c;if(big)b.style.fontSize='clamp(72px,22vw,300px)';K.appendChild(b);
- if(typed){var n=0;(function s(){b.textContent=txt.slice(0,++n);if(n<txt.length)setTimeout(s,45)})()}else b.textContent=txt;
- setTimeout(function(){b.remove()},life)},at)}
-function bar(at,c,a,z,dur,life){setTimeout(function(){var e=document.createElement('i');e.style.background=c;for(var k in a)e.style[k]=a[k];K.appendChild(e);
- if(e.animate)e.animate([a,z],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});setTimeout(function(){e.remove()},life)},at)}
+function show(e,at,life){e.animate([{opacity:1},{opacity:.999}],{delay:at,duration:life})} /* 1→.999, not 1→1: an animation with no visible change is not handed to the compositor */
+function word(at,txt,c,x,y,typed,life,big){var b=document.createElement('b');b.style.left=x+'%';b.style.top=y+'%';b.style.color=c;if(big)b.style.fontSize='clamp(72px,22vw,300px)';
+ if(typed){txt.split('').forEach(function(ch,n){var s=document.createElement('span');s.textContent=ch;b.appendChild(s);if(n)show(s,at+45*n,life-45*n);else s.style.opacity=1})}else b.textContent=txt;
+ K.appendChild(b);show(b,at,life)}
+function bar(at,c,a,z,dur,life){var e=document.createElement('i'),f=parseFloat;e.style.background=c;for(var k in z)e.style[k]=z[k];
+ var from='translate('+(f(a.left)-f(z.left))+'vw,'+(f(a.top)-f(z.top))+'vh) scale('+(f(a.width)/f(z.width))+','+(f(a.height)/f(z.height))+')';
+ K.appendChild(e);e.animate([{transform:from},{transform:'none'}],{delay:at,duration:dur,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});show(e,at,life)}
 bar(0,PK,{left:'12%',top:'33%',width:'46%',height:'28%'},{left:'12%',top:'46%',width:'46%',height:'3%'},340,540);
 word(40,'MASON',WH,40,47,false,520);
 word(540,'CLUB',PK,68,32,false,460);
@@ -2281,12 +2291,13 @@ word(1060,'речі',WH,62,42,true,440);
 bar(1300,RD,{left:'64%',top:'0%',width:'7%',height:'100%'},{left:'30%',top:'0%',width:'7%',height:'100%'},240,280);
 word(1310,'вже',YL,30,52,false,300);
 word(1580,'тут',PK,52,50,false,260,true);
+setTimeout(function(){K.remove()},2600);
 })();
 
 /* end of the intro: the logo glides up into its place in the header while the background dissolves */
 (function(){const I=document.querySelector('.intro.x3');if(!I)return;const bg=document.createElement('div');bg.className='ibg';
  bg.style.opacity='0';I.insertBefore(bg,I.firstChild);
- const finish=()=>{I.classList.add('gone');const h=document.querySelector('.hd .hb');if(h)h.style.removeProperty('opacity')};
+ const finish=()=>{I.classList.add('gone');document.documentElement.classList.remove('intro-on');const h=document.querySelector('.hd .hb');if(h)h.style.removeProperty('opacity')};
  setTimeout(()=>{const il=I.querySelector('.ilw'),hl=document.querySelector('.hd .hb .hlogo')||document.querySelector('.hd .hb img'),hb=document.querySelector('.hd .hb');
   const r1=il&&il.getBoundingClientRect(),r2=hl&&hl.getBoundingClientRect();
   const ok=r1&&r2&&r2.width>4&&r1.width>4&&getComputedStyle(hb).opacity!=='0'&&getComputedStyle(hb).visibility!=='hidden';
