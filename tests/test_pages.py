@@ -16,11 +16,14 @@ const out=[];for(const el of document.querySelectorAll('body *')){
 return out})()"""
 
 HEADER = r"""(()=>{const vis=e=>e&&e.offsetParent!==null&&e.getBoundingClientRect().width>0;
- const nav=[...document.querySelectorAll('.hd .nav a')].filter(vis).pop();
+ const R=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom}};
  const logo=[...document.querySelectorAll('.hd img')].find(vis);
- const right=[...document.querySelectorAll('.hd .admb,.hd #accBtn,.hd button')].filter(vis).filter(e=>logo&&e.getBoundingClientRect().left>logo.getBoundingClientRect().left);
- const L=logo&&logo.getBoundingClientRect();const firstR=right.length?Math.min(...right.map(e=>e.getBoundingClientRect().left)):1e9;
- return {navRight:nav?nav.getBoundingClientRect().right:0,logoL:L?L.left:0,logoR:L?L.right:0,firstR,overflow:document.documentElement.scrollWidth>innerWidth+1}})()"""
+ const nav=document.querySelector('.hd .nav');const navOk=vis(nav);
+ const right=[...document.querySelectorAll('.hd .hact>*')].filter(vis);
+ const boxes=[logo,navOk?nav:null,...right].filter(Boolean).map(R);
+ let overlap=0;for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(a.l<b.r-1&&b.l<a.r-1&&a.t<b.b-1&&b.t<a.b-1)overlap++}
+ const hd=document.querySelector('.hd').getBoundingClientRect();
+ return {logo:!!logo,overlap,inside:boxes.every(x=>x.l>=-1&&x.r<=innerWidth+1),overflow:document.documentElement.scrollWidth>innerWidth+1}})()"""
 
 
 async def main():
@@ -32,9 +35,9 @@ async def main():
             pg = await page(b, url, w, 844 if mob else 900, mob, init="localStorage.setItem('mason_acc',JSON.stringify({t:'c'.repeat(64),nick:'test'}))")
             await pg.evaluate("document.querySelectorAll('.admb').forEach(e=>{e.hidden=false;e.style.display=''})")
             h = await pg.evaluate(HEADER)
-            check(h['logoL'] > 0, 'лого в шапці видно')
-            check(h['navRight'] <= h['logoL'] - 8, f"меню не наїжджає на лого ({round(h['navRight'])} < {round(h['logoL'])})")
-            check(h['firstR'] >= h['logoR'] + 8, f"кнопки справа не наїжджають на лого ({round(h['logoR'])} < {round(h['firstR'])})")
+            check(h['logo'], 'лого в шапці видно')
+            check(h['overlap'] == 0, f"лого, меню й кнопки в шапці не наїжджають одне на одне (перетинів: {h['overlap']})")
+            check(h['inside'], 'усе в шапці вміщається в ширину екрана')
             check(not h['overflow'], 'немає горизонтальної прокрутки')
             if w in (390, 1440):
                 bad = []
