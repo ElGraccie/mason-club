@@ -193,7 +193,7 @@ details>summary::-webkit-details-marker{display:none}
 .split .ch{display:inline-block}
 #sphT .ch{animation:lt .85s var(--out) calc(.12s + var(--i,0)*.08s) backwards}
 html.rvon .split:not(#sphT):not(.in) .ch{opacity:0;transform:translateY(16px)}
-html.rvon .split:not(#sphT) .ch{transition:opacity .6s ease calc(var(--i,0)*.07s),transform .8s var(--out) calc(var(--i,0)*.07s)}
+html.rvon .split:not(#sphT) .ch{transition:opacity .4s ease calc(var(--i,0)*.04s),transform .55s var(--out) calc(var(--i,0)*.04s)}
 html.catv #drop,html.accv #accp,html.swv #swp{animation:viewIn .5s var(--out)}
 html:not(.catv):not(.accv):not(.swv) .hero{animation:viewIn .5s var(--out)}
 .grid .card:not(.hide){animation:cardIn .6s var(--out) var(--d,0s) backwards}
@@ -205,7 +205,7 @@ html:not(.catv):not(.accv):not(.swv) .hero{animation:viewIn .5s var(--out)}
 .pvsz button:nth-child(2){animation-delay:.04s}.pvsz button:nth-child(3){animation-delay:.08s}.pvsz button:nth-child(4){animation-delay:.12s}.pvsz button:nth-child(n+5){animation-delay:.16s}
 .mnav a:nth-child(2){transition-delay:.03s}.mnav a:nth-child(3){transition-delay:.06s}.mnav a:nth-child(4){transition-delay:.09s}.mnav a:nth-child(5){transition-delay:.12s}.mnav a:nth-child(6){transition-delay:.15s}.mnav a:nth-child(7){transition-delay:.18s}.mnav a:nth-child(8){transition-delay:.21s}.mnav a:nth-child(n+9){transition-delay:.24s}
 /* light under the cursor on cards (desktop) */
-.card::after,.ctile::after,.splt::after,.spig>div::after,.sphc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,32,47,.16),transparent 45%);opacity:0;transition:opacity .35s}
+@media(hover:hover) and (pointer:fine){.card::after,.ctile::after,.splt::after,.spig>div::after,.sphc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,32,47,.16),transparent 45%);opacity:0;transition:opacity .35s}}
 .sphc,.ctile,.splt{position:relative}
 @media(hover:hover) and (pointer:fine){.card:hover::after,.ctile:hover::after,.splt:hover::after,.spig>div:hover::after,.sphc:hover::after{opacity:1}}
 /* sliding pill: phone tab bar and the menu in the header */
@@ -216,9 +216,10 @@ html:not(.catv):not(.accv):not(.swv) .hero{animation:viewIn .5s var(--out)}
 .hd .nav .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--soft2);opacity:0;transition:left .45s var(--ease),width .45s var(--ease),opacity .25s;pointer-events:none}
 .hd .nav>a,.hd .ndw{position:relative;z-index:1}
 .hd .nav.ind-on>a:hover,.hd .nav.ind-on .ndw>a:hover,.hd .nav.ind-on .ndw:hover>a{background:transparent}
-/* header: glass when the page is scrolled */
+/* header: glass when the page is scrolled (blur only on computers — on phones it repaints on every scroll frame) */
 .hd{transition:background .35s}
-.hd.sc{background:rgba(10,10,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hd.sc{background:rgba(10,10,12,.94)}
+@media(min-width:701px){.hd.sc{background:rgba(10,10,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
 /* sheets spring in, the page behind blurs (desktop only — blur is heavy on phones) */
 .mbox{transform:translateY(16px) scale(.96);transition:transform .45s var(--ease)}
 .srbox{transition:transform .45s var(--ease)}
@@ -227,8 +228,8 @@ html:not(.catv):not(.accv):not(.swv) .hero{animation:viewIn .5s var(--out)}
 .toast.on{transform:translate(-50%,0) scale(1)}
 @media(prefers-reduced-motion:reduce){#sphT .ch,.grid .card,.dl .it,.pvsz button{animation:none}}
 
-html.rvon .rv:not(.in){opacity:0;translate:0 30px;scale:.975}
-html.rvon .rv{transition:opacity .75s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .9s var(--out) var(--d,0s),scale .9s var(--out) var(--d,0s),transform .45s var(--ease),box-shadow .45s}
+html.rvon .rv:not(.in){opacity:0;translate:0 18px;scale:.985}
+html.rvon .rv{transition:opacity .4s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .55s var(--out) var(--d,0s),scale .55s var(--out) var(--d,0s),transform .45s var(--ease),box-shadow .45s}
 html.rvon .rv.in{opacity:1;translate:none;scale:none}
 @media(max-width:820px){
  .sph{grid-template-columns:1fr;grid-template-rows:none;padding:0 14px;gap:10px}
@@ -1447,7 +1448,8 @@ const vis=(p,cls,style)=>okImg(p.img)
 const isHot=p=>p.t==='Останні'||p.t==='Знижка';
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+/* a block starts to appear just before it reaches the screen; its whole row comes with it (rows that scroll sideways would otherwise stay empty) */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;[t,...(t.classList.contains('rv')?[...t.parentElement.children].filter(x=>x.classList.contains('rv')):[])].forEach(x=>{x.classList.add('in');io.unobserve(x)})}),{rootMargin:'0px 0px 6% 0px'});
 const watch=root=>root.querySelectorAll('.rv:not(.in),.split:not(.in)').forEach(el=>io.observe(el));
 /* ===== motion helpers, as in the CRM ===== */
 (()=>{
@@ -1468,7 +1470,7 @@ document.querySelectorAll('.split:not(#sphT)').forEach(e=>io.observe(e));
 const reveal=()=>{if(!document.documentElement.classList.contains('rvon'))return;
  const els=[...document.querySelectorAll(RV)].filter(e=>!e.dataset.rv&&!e.closest('.pvw,.drawer,.modal,.srch,.mnav,#admM,.swdeck'));
  els.forEach(e=>{e.dataset.rv=1;const sib=[...e.parentElement.children].filter(x=>x.matches(RV));const i=Math.max(0,sib.indexOf(e));
-  e.style.setProperty('--d',(Math.min(i%8,7)*0.07).toFixed(2)+'s');e.classList.add('rv');io.observe(e)})};
+  e.style.setProperty('--d',(Math.min(i%8,4)*0.04).toFixed(2)+'s');e.classList.add('rv');io.observe(e)})};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('rvon');
  let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;reveal()})}).observe(document.body,{childList:true,subtree:true});
  requestAnimationFrame(reveal);

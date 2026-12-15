@@ -52,6 +52,16 @@ async def main():
             check(not diff, 'поява при прокрутці не міняє вигляд блоків' + ('' if not diff else ': ' + '; '.join(diff)))
             hidden = await pg.evaluate("[...document.querySelectorAll('.rv:not(.in)')].filter(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&e.offsetParent}).length")
             check(hidden == 0, f'після прокрутки нічого не лишилось невидимим ({hidden})')
+            # блок, до якого догорнули, видно повністю швидко — інакше прокрутка здається «лаганою»
+            await pg.evaluate('scrollTo(0,0)'); await pg.wait_for_timeout(200)
+            await pg.reload(); await pg.wait_for_timeout(1200)
+            slow = await pg.evaluate(r"""(async()=>{const t=document.querySelector('#cats,.ctiles,.faq,.spig');if(!t)return ['нема блоку'];
+              t.scrollIntoView({block:'center'});await new Promise(r=>setTimeout(r,650));
+              return [...document.querySelectorAll('.rv')].filter(e=>{const r=e.getBoundingClientRect();return e.offsetParent&&r.top<innerHeight*.85&&r.bottom>0&&+getComputedStyle(e).opacity<.97}).slice(0,4).map(e=>(e.className+'').slice(0,40)+' '+(+getComputedStyle(e).opacity).toFixed(2))})()""")
+            check(not slow, 'блок на екрані видно повністю за 0,65 с після прокрутки' + ('' if not slow else ': ' + '; '.join(slow)))
+            if mob:
+                spot = await pg.evaluate("[...document.querySelectorAll('.card,.ctile,.splt')].filter(e=>getComputedStyle(e,'::after').content!=='none').length")
+                check(spot == 0, f'на телефоні немає підсвітки під мишкою, яка гальмує прокрутку ({spot})')
             plus = await pg.evaluate(r"""(()=>{const bad=[];const I=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
               document.querySelectorAll('.card').forEach(c=>{if(!c.offsetParent)return;const a=c.querySelector('.add'),p=c.querySelector('.pr'),z=c.querySelector('.szs'),n=c.querySelector('.nm');if(!a||!p)return;
                const A=a.getBoundingClientRect(),P=p.getBoundingClientRect();
