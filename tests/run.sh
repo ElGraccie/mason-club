@@ -14,6 +14,7 @@ if [ "${1:-}" != quick ]; then
   step "Сторінки: шапка, контраст, помилки JS" "$PY" tests/test_pages.py
   step "Кабінет покупця з адмінки" "$PY" tests/test_account.py
   step "Усі кнопки: телефон і комп'ютер" "$PY" tests/test_clicks.py
+  step "Вікна й меню не налазять одне на одне" "$PY" tests/test_layers.py
 fi
 echo
 if [ $fail = 0 ]; then echo "✅ Усі перевірки пройшли"; else echo "❌ Є помилки — дивись ✗ вище"; fi
