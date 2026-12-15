@@ -42,7 +42,7 @@
  --r:24px;--r2:18px;--r3:14px;
  --sh:0 0 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.45);
  --sh2:0 0 0 1px rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.6);
- --ease:cubic-bezier(.3,1.35,.5,1);--ease2:cubic-bezier(.2,.8,.2,1);
+ --ease:cubic-bezier(.3,1.35,.5,1);--ease2:cubic-bezier(.2,.8,.2,1);--out:cubic-bezier(.16,1,.3,1);
  --f:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fd:var(--f);
  --t0:#1C1D22;--t1:#1C1D22;--t2:#1C1D22;--t3:#1C1D22;--t4:#1C1D22;--phbg:var(--soft);--photobg:var(--soft);--acc:var(--ink);
  --hd:72px;
@@ -185,8 +185,50 @@ details>summary::-webkit-details-marker{display:none}
 .sphpi:hover{transform:translateY(-4px)}
 .sphpi img{width:100%;height:100%;object-fit:cover}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-html.rvon .rv:not(.in){opacity:0;translate:0 26px;scale:.985}
-html.rvon .rv{transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .35s var(--ease),box-shadow .3s}
+/* ===== motion, as in the CRM: spring curve, views slide in, words rise, cards rise again when the catalogue changes ===== */
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes lt{from{opacity:0;transform:translateY(18px) rotate(6deg);filter:blur(5px)}}
+@keyframes bump{40%{transform:scale(1.18)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.985)}}
+.split .ch{display:inline-block}
+#sphT .ch{animation:lt .85s var(--out) calc(.12s + var(--i,0)*.08s) backwards}
+html.rvon .split:not(#sphT):not(.in) .ch{opacity:0;transform:translateY(16px)}
+html.rvon .split:not(#sphT) .ch{transition:opacity .6s ease calc(var(--i,0)*.07s),transform .8s var(--out) calc(var(--i,0)*.07s)}
+html.catv #drop,html.accv #accp,html.swv #swp{animation:viewIn .5s var(--out)}
+html:not(.catv):not(.accv):not(.swv) .hero{animation:viewIn .5s var(--out)}
+.grid .card:not(.hide){animation:cardIn .6s var(--out) var(--d,0s) backwards}
+.card:active,.ctile:active,.splt:active{transform:scale(.985);transition-duration:.15s}
+.card .fav.on svg,.pvfav.on svg{animation:bump .4s var(--ease)}
+.dl .it{animation:cardIn .5s var(--out) backwards}
+.dl .it:nth-child(2){animation-delay:.05s}.dl .it:nth-child(3){animation-delay:.1s}.dl .it:nth-child(n+4){animation-delay:.15s}
+.pvsz button{animation:pop .45s var(--ease) backwards}
+.pvsz button:nth-child(2){animation-delay:.04s}.pvsz button:nth-child(3){animation-delay:.08s}.pvsz button:nth-child(4){animation-delay:.12s}.pvsz button:nth-child(n+5){animation-delay:.16s}
+.mnav a:nth-child(2){transition-delay:.03s}.mnav a:nth-child(3){transition-delay:.06s}.mnav a:nth-child(4){transition-delay:.09s}.mnav a:nth-child(5){transition-delay:.12s}.mnav a:nth-child(6){transition-delay:.15s}.mnav a:nth-child(7){transition-delay:.18s}.mnav a:nth-child(8){transition-delay:.21s}.mnav a:nth-child(n+9){transition-delay:.24s}
+/* light under the cursor on cards (desktop) */
+.card::after,.ctile::after,.splt::after,.spig>div::after,.sphc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,32,47,.16),transparent 45%);opacity:0;transition:opacity .35s}
+.sphc,.ctile,.splt{position:relative}
+@media(hover:hover) and (pointer:fine){.card:hover::after,.ctile:hover::after,.splt:hover::after,.spig>div:hover::after,.sphc:hover::after{opacity:1}}
+/* sliding pill: phone tab bar and the menu in the header */
+.tabbar .tbi{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:var(--pri);opacity:0;transition:left .5s var(--ease),width .5s var(--ease),opacity .25s;pointer-events:none}
+.tabbar button{z-index:1;transition:color .3s}
+.tabbar.ind button.on{background:transparent}
+.hd .nav{position:relative}
+.hd .nav .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--soft2);opacity:0;transition:left .45s var(--ease),width .45s var(--ease),opacity .25s;pointer-events:none}
+.hd .nav>a,.hd .ndw{position:relative;z-index:1}
+.hd .nav.ind-on>a:hover,.hd .nav.ind-on .ndw>a:hover,.hd .nav.ind-on .ndw:hover>a{background:transparent}
+/* header: glass when the page is scrolled */
+.hd{transition:background .35s}
+.hd.sc{background:rgba(10,10,12,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* sheets spring in, the page behind blurs (desktop only — blur is heavy on phones) */
+.mbox{transform:translateY(16px) scale(.96);transition:transform .45s var(--ease)}
+.srbox{transition:transform .45s var(--ease)}
+@media(min-width:701px){.modal.on,.ov.on,.srch.on{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
+.toast{transform:translate(-50%,30px) scale(.92);transition:opacity .3s,transform .5s var(--ease)}
+.toast.on{transform:translate(-50%,0) scale(1)}
+@media(prefers-reduced-motion:reduce){#sphT .ch,.grid .card,.dl .it,.pvsz button{animation:none}}
+
+html.rvon .rv:not(.in){opacity:0;translate:0 30px;scale:.975}
+html.rvon .rv{transition:opacity .75s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .9s var(--out) var(--d,0s),scale .9s var(--out) var(--d,0s),transform .45s var(--ease),box-shadow .45s}
 html.rvon .rv.in{opacity:1;translate:none;scale:none}
 @media(max-width:820px){
  .sph{grid-template-columns:1fr;grid-template-rows:none;padding:0 14px;gap:10px}
@@ -248,8 +290,8 @@ html.rvon .rv.in{opacity:1;translate:none;scale:none}
 .szs{grid-area:szs;display:flex;flex-wrap:wrap;gap:5px;margin:10px 6px 0}
 .szs span{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:var(--soft);font:700 12px/1 var(--f)}
 .szs .x{color:#82848C;text-decoration:line-through}
-.card .add{grid-area:add;align-self:center;justify-self:end;margin:10px 6px 0 0;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pri);color:transparent;font-size:0;box-shadow:0 8px 18px rgba(0,0,0,.22);transition:transform .3s var(--ease)}
-.card .add::before{content:"";width:16px;height:16px;background:#fff;-webkit-mask:linear-gradient(#000 0 0) center/16px 2px no-repeat,linear-gradient(#000 0 0) center/2px 16px no-repeat;mask:linear-gradient(#000 0 0) center/16px 2px no-repeat,linear-gradient(#000 0 0) center/2px 16px no-repeat}
+.card .add{grid-area:add;align-self:center;justify-self:end;margin:10px 6px 0 0;position:relative;overflow:hidden;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pri);color:transparent;font-size:0;box-shadow:0 8px 18px rgba(0,0,0,.22);transition:transform .3s var(--ease)}
+.card .add::before{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;background:#fff;-webkit-mask:linear-gradient(#000 0 0) center/16px 2px no-repeat,linear-gradient(#000 0 0) center/2px 16px no-repeat;mask:linear-gradient(#000 0 0) center/16px 2px no-repeat,linear-gradient(#000 0 0) center/2px 16px no-repeat}
 .card .add:hover{transform:scale(1.08)}
 .card.sold .add{width:auto;height:30px;margin:10px 6px 0 0;padding:0 12px;border-radius:999px;background:var(--soft2);color:var(--mute);font:700 12px/1 var(--f);box-shadow:none;justify-self:start;align-self:flex-start}
 .card.sold .add::before{display:none}
@@ -451,7 +493,7 @@ html.catv #drop{padding-top:16px;min-height:70vh;min-height:70dvh}
 .tg .btn.o:hover{background:rgba(0,0,0,.4)}
 .hsoc{display:flex;gap:16px;margin-top:4px}
 .hsoc a{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.88);font-weight:700;font-size:14px}
-.hsoc svg{width:18px;height:18px;fill:currentColor}
+.hsoc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.tg>.wrap{width:auto;margin:0 14px;max-width:none}.hbtns .btn{flex:1}}
 @media(min-width:701px){.tg>.wrap{width:calc(100% - 48px)}}
 /* footer */
@@ -1123,7 +1165,7 @@ html.rv-open{overflow:hidden}
  </div>
 </div>
 <div class="ov" id="ov"></div>
-<nav class="tabbar" id="tabbar" aria-label="Швидка навігація"><button type="button" data-tb="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>Головна</span></button><button type="button" data-tb="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span>Каталог</span></button><button type="button" data-tb="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Пошук</span></button><button type="button" data-tb="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span>Обране</span><b id="tbFav" aria-label="в обраному"></b></button><button type="button" data-tb="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Кошик</span><b id="tbCart" aria-label="у кошику"></b></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Швидка навігація"><i class="tbi" aria-hidden="true"></i><button type="button" data-tb="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>Головна</span></button><button type="button" data-tb="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2"/></svg><span>Каталог</span></button><button type="button" data-tb="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Пошук</span></button><button type="button" data-tb="fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg><span>Обране</span><b id="tbFav" aria-label="в обраному"></b></button><button type="button" data-tb="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Кошик</span><b id="tbCart" aria-label="у кошику"></b></button></nav>
 <aside class="drawer sky2" id="drawer" aria-label="Кошик">
   <div class="dh"><h3 id="dT">Кошик</h3><button class="ib" id="dclose" aria-label="Закрити кошик"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="dv" id="dvCart">
@@ -1407,8 +1449,22 @@ const isHot=p=>p.t==='Останні'||p.t==='Знижка';
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const watch=root=>root.querySelectorAll('.rv:not(.in),.split:not(.in)').forEach(el=>io.observe(el));
+/* ===== motion helpers, as in the CRM ===== */
+(()=>{
+ /* header menu: a soft pill follows the pointer */
+ const nav=document.querySelector('.hd .nav');
+ if(nav&&matchMedia('(hover:hover) and (pointer:fine)').matches){const ind=document.createElement('i');ind.className='ind';ind.setAttribute('aria-hidden','true');nav.prepend(ind);nav.classList.add('ind-on');
+  nav.addEventListener('pointerover',e=>{const a=e.target.closest('.nav>a,.ndw>a');if(!a)return;const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();ind.style.left=(r.left-n.left)+'px';ind.style.width=r.width+'px';ind.style.opacity=1});
+  nav.addEventListener('pointerleave',()=>{ind.style.opacity=0})}
+ /* light under the cursor on cards */
+ let raf=0;document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||raf)return;const c=e.target.closest&&e.target.closest('.card,.ctile,.splt,.spig>div,.sphc');if(!c)return;
+  raf=requestAnimationFrame(()=>{raf=0;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})},{passive:true});
+ /* header turns to glass once the page is scrolled */
+ const hd=document.querySelector('.hd');let t=0;const sc=()=>{t=0;hd.classList.toggle('sc',scrollY>8)};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(sc)},{passive:true});sc();
+})();
 /* smooth appearance of cards and blocks: each floats up once, neighbours in a row one after another */
 const RV='.card,.ctile,.splt,.spig>div,.faq details,.faqw>div:first-child,.about>*,.tg>.wrap,.clubg>*,.sbh,.rvc,.acben li';
+document.querySelectorAll('.split:not(#sphT)').forEach(e=>io.observe(e));
 const reveal=()=>{if(!document.documentElement.classList.contains('rvon'))return;
  const els=[...document.querySelectorAll(RV)].filter(e=>!e.dataset.rv&&!e.closest('.pvw,.drawer,.modal,.srch,.mnav,#admM,.swdeck'));
  els.forEach(e=>{e.dataset.rv=1;const sib=[...e.parentElement.children].filter(x=>x.matches(RV));const i=Math.max(0,sib.indexOf(e));
@@ -2341,7 +2397,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qa]');if(!
  add(b.dataset.qa,b.dataset.s);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),900)},true);
 /* phone tab bar */
 (()=>{const bar=$('#tabbar');if(!bar)return;
- const act=()=>{const H=document.documentElement,cv=H.classList.contains('catv'),av=H.classList.contains('accv');bar.querySelectorAll('[data-tb]').forEach(b=>b.classList.toggle('on',!av&&b.dataset.tb===(cv?'cat':'home')))};
+ const tbi=bar.querySelector('.tbi');const act=()=>{const H=document.documentElement,cv=H.classList.contains('catv'),av=H.classList.contains('accv');bar.querySelectorAll('[data-tb]').forEach(b=>b.classList.toggle('on',!av&&b.dataset.tb===(cv?'cat':'home')));
+   /* the red pill slides to the active tab */
+   const on=bar.querySelector('[data-tb].on');if(tbi){bar.classList.add('ind');if(on){tbi.style.left=on.offsetLeft+'px';tbi.style.width=on.offsetWidth+'px';tbi.style.opacity=1}else tbi.style.opacity=0}};
+  addEventListener('resize',act,{passive:true});
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(!b)return;const k=b.dataset.tb;
   if(k==='home')document.querySelector('.hd .hb').click();
   else if(k==='cat'){if(pvCur)closeProduct();goCatalog()}

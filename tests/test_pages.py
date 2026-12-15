@@ -1,5 +1,6 @@
 """Головна, каталог, товар, кабінет: без помилок JS, шапка не наїжджає на лого, текст читається (контраст ≥ 3)."""
-import asyncio
+import asyncio, io
+from PIL import Image
 from playwright.async_api import async_playwright
 from web import serve, browser, page, check, done
 
@@ -58,6 +59,17 @@ async def main():
                if(n&&I(A,n.getBoundingClientRect()))bad.push(c.dataset.id+': «+» на назві');
                if(I(A,P))bad.push(c.dataset.id+': «+» на ціні');
                const cy=A.top+A.height/2;if(cy<P.top-4||cy>P.bottom+4)bad.push(c.dataset.id+': «+» не в рядку з ціною')});return bad.slice(0,5)})()""")
+            # хрестик «+» рівно посередині кола (міряємо по пікселях знімка кнопки)
+            add = pg.locator('.card .add').first
+            if await add.count() and await add.is_visible():
+                await add.scroll_into_view_if_needed(); await pg.wait_for_timeout(1000)
+                im = Image.open(io.BytesIO(await add.screenshot())).convert('RGB'); bw, bh = im.size
+                pts = [(x, y) for x in range(bw) for y in range(bh) if min(im.getpixel((x, y))) > 200]
+                if pts:
+                    cx = sum(x for x, _ in pts) / len(pts); cy = sum(y for _, y in pts) / len(pts)
+                    off = max(abs(cx - (bw - 1) / 2), abs(cy - (bh - 1) / 2))
+                    check(off <= 1.5, f'хрестик «+» посередині кнопки (зсув {off:.1f} px)')
+                await pg.evaluate('scrollTo(0,0)')
             check(not plus, '«+» на картках у рядку з ціною й ні на що не налазить' + ('' if not plus else ': ' + '; '.join(plus)))
             await pg.evaluate('scrollTo(0,0)')
             if w in (390, 1440):
