@@ -39,6 +39,27 @@ async def main():
             check(h['overlap'] == 0, f"лого, меню й кнопки в шапці не наїжджають одне на одне (перетинів: {h['overlap']})")
             check(h['inside'], 'усе в шапці вміщається в ширину екрана')
             check(not h['overflow'], 'немає горизонтальної прокрутки')
+            # поява при прокрутці не повинна міняти вигляд елементів (так зламався блок «Пиши нам»)
+            H = await pg.evaluate('document.documentElement.scrollHeight')
+            for y in range(0, H, 600):
+                await pg.evaluate(f'scrollTo(0,{y})'); await pg.wait_for_timeout(60)
+            await pg.wait_for_timeout(900)
+            diff = await pg.evaluate(r"""(()=>{const P=['backgroundColor','backgroundImage','paddingTop','paddingLeft','borderTopLeftRadius','boxShadow','width'];const out=[];
+              for(const e of document.querySelectorAll('.rv.in,.split.in')){const a=P.map(k=>getComputedStyle(e)[k]);e.classList.remove('in');
+               const b=P.map(k=>getComputedStyle(e)[k]);e.classList.add('in');const d=P.filter((k,i)=>a[i]!==b[i]);if(d.length)out.push((e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].join('.'))+': '+d.join(','))}
+              return out.slice(0,6)})()""")
+            check(not diff, 'поява при прокрутці не міняє вигляд блоків' + ('' if not diff else ': ' + '; '.join(diff)))
+            hidden = await pg.evaluate("[...document.querySelectorAll('.rv:not(.in)')].filter(e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&e.offsetParent}).length")
+            check(hidden == 0, f'після прокрутки нічого не лишилось невидимим ({hidden})')
+            plus = await pg.evaluate(r"""(()=>{const bad=[];const I=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+              document.querySelectorAll('.card').forEach(c=>{if(!c.offsetParent)return;const a=c.querySelector('.add'),p=c.querySelector('.pr'),z=c.querySelector('.szs'),n=c.querySelector('.nm');if(!a||!p)return;
+               const A=a.getBoundingClientRect(),P=p.getBoundingClientRect();
+               if(z&&z.offsetParent&&I(A,z.getBoundingClientRect()))bad.push(c.dataset.id+': «+» на розмірах');
+               if(n&&I(A,n.getBoundingClientRect()))bad.push(c.dataset.id+': «+» на назві');
+               if(I(A,P))bad.push(c.dataset.id+': «+» на ціні');
+               const cy=A.top+A.height/2;if(cy<P.top-4||cy>P.bottom+4)bad.push(c.dataset.id+': «+» не в рядку з ціною')});return bad.slice(0,5)})()""")
+            check(not plus, '«+» на картках у рядку з ціною й ні на що не налазить' + ('' if not plus else ': ' + '; '.join(plus)))
+            await pg.evaluate('scrollTo(0,0)')
             if w in (390, 1440):
                 bad = []
                 H = await pg.evaluate('document.documentElement.scrollHeight')

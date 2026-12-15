@@ -62,6 +62,10 @@ async def main():
             pg = await new(b, url, w, mob)
             pid = await pg.evaluate("(document.querySelector('[data-id]')||{dataset:{}}).dataset.id||''")
             await shot(pg, f'{s}_01_home_top')
+            H = await pg.evaluate('document.documentElement.scrollHeight')
+            for y in range(0, H, 500):
+                await pg.evaluate(f'scrollTo(0,{y})'); await pg.wait_for_timeout(80)
+            await pg.wait_for_timeout(1000); await pg.evaluate('scrollTo(0,0)')
             await shot(pg, f'{s}_02_home_full', True)
             if not mob:
                 await pg.locator('.hd .ndw').first.hover(); await shot(pg, f'{s}_03_nav_dropdown'); await pg.mouse.move(700, 800)
