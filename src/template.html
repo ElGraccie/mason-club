@@ -275,7 +275,7 @@ details>summary::-webkit-details-marker{display:none}
 .ctile[aria-pressed=true]{background:var(--ink);color:#fff}
 .ctile[aria-pressed=true] .cttx small{color:#C9CAD0}
 .ctile[aria-pressed=true] .ctarr{background:#2A2B31}
-.ctcat{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding:2px 2px 6px}
+.ctiles.ctcat{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding:2px 2px 6px}
 .ctcat::-webkit-scrollbar{display:none}
 .ctcat .ctile{min-height:0;grid-template-rows:auto;grid-template-columns:56px 1fr;align-items:center;gap:10px;padding:8px}
 .ctcat .ctph{min-height:56px;height:56px;border-radius:14px}
@@ -1426,7 +1426,7 @@ let seenIds=[];try{seenIds=JSON.parse(localStorage.getItem('mason_seen')||'[]').
 function markSeen(id){seenIds=[id,...seenIds.filter(x=>x!==id)].slice(0,16);try{localStorage.setItem('mason_seen',JSON.stringify(seenIds))}catch(_){}}
 const SHOW_SEEN=false; /* «Ви нещодавно дивились» is off: with a handful of products it only repeats «Новинки»; set true to bring it back */
 function renderSeen(){const g=$('#seenG');if(!g)return;if(!SHOW_SEEN){$('#seen').hidden=true;g.innerHTML='';return}const ps=seenIds.map(getP).filter(Boolean).slice(0,12);$('#seen').hidden=ps.length<2;g.innerHTML=ps.map(nwCard).join('');requestAnimationFrame(nwNav)}
-const nwCard=(p,i)=>`<article class="card nw${soldAll(p)?' sold':''}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})"><button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${vis(p,'g')}${nwBadge(p)}</button><span class="brd">${esc(p.b||p.c||'')}</span><button class="nm" data-open="${esc(p.id)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}${isSale(p)?`<span class="pct">−${pct(p)}%</span>`:''}</div><div class="szs">${p.s.map(s=>`<span${isSold(p,s)?' class="x" title="Продано"':''}>${esc(s)}</span>`).join('')}</div><button class="add" data-open="${esc(p.id)}">${soldAll(p)?'Продано':'Обрати розмір'}</button>${!soldAll(p)&&p.s.length?`<div class="qa" role="group" aria-label="Швидко додати в кошик">${p.s.map(s=>isSold(p,s)?'':`<button type="button" data-qa="${esc(p.id)}" data-s="${esc(s)}" aria-label="Додати ${esc(p.n)}, розмір ${esc(s)}, в кошик">${esc(s)}</button>`).join('')}</div>`:''}</article>`;
+const nwCard=(p,i)=>`<article class="card nw${soldAll(p)?' sold':''}" data-id="${esc(p.id)}" style="--tint:var(--t${i%5})"><button class="ph${okImg(p.img)?' has-photo':''}" data-open="${esc(p.id)}" aria-label="Відкрити ${esc(p.n)}">${vis(p,'g')}${nwBadge(p)}</button><button class="fav${isFav(p.id)?' on':''}" type="button" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}" aria-label="${isFav(p.id)?'Прибрати з обраного':'Додати в обране'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg></button><span class="brd">${esc(p.b||p.c||'')}</span><button class="nm" data-open="${esc(p.id)}">${esc(p.n)}</button><div class="pr cp">${p.op>p.p?`<s>${fmt(p.op)}</s>`:''}${fmt(p.p)}${isSale(p)?`<span class="pct">−${pct(p)}%</span>`:''}</div><div class="szs">${p.s.map(s=>`<span${isSold(p,s)?' class="x" title="Продано"':''}>${esc(s)}</span>`).join('')}</div><button class="add" data-open="${esc(p.id)}">${soldAll(p)?'Продано':'Обрати розмір'}</button>${!soldAll(p)&&p.s.length?`<div class="qa" role="group" aria-label="Швидко додати в кошик">${p.s.map(s=>isSold(p,s)?'':`<button type="button" data-qa="${esc(p.id)}" data-s="${esc(s)}" aria-label="Додати ${esc(p.n)}, розмір ${esc(s)}, в кошик">${esc(s)}</button>`).join('')}</div>`:''}</article>`;
 const byNew=(a,b)=>(soldAll(a)-soldAll(b))||(b.created||0)-(a.created||0);
 const catsByCount=(L=P)=>{const m=new Map();L.forEach(p=>{if(p.c)m.set(p.c,(m.get(p.c)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
 function renderNew(){const H=homeP();
@@ -1520,9 +1520,9 @@ function toggleFav(id){if(!id)return;const on=!isFav(id);if(on)document.querySel
  favUI();if(favOnly)applyFilter();toast(on?'Додано в обране ♡':'Прибрано з обраного');
  const c=$('#fcnt');if(on){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}
 function setFavOnly(on){favOnly=on;const ch=document.querySelector('[data-favonly]');if(ch){ch.classList.toggle('on',on);ch.setAttribute('aria-pressed',on)}applyFilter();favUI()}
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(b){e.stopPropagation();toggleFav(b.dataset.fav)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.card [data-fav]');if(b){e.stopPropagation();e.preventDefault();toggleFav(b.dataset.fav)}},true);
 $('#pvFav').addEventListener('click',()=>{if(pvCur)toggleFav(pvCur.id)});
-$('#favBtn').addEventListener('click',()=>{if(!favs.filter(id=>getP(id)).length){toast('Натисни ♡ на товарі, щоб зберегти його в обране');return}
+$('#favBtn').addEventListener('click',()=>{
  if(pvCur)closeProduct();if(srOpen())openSearch(false);$('#cSr').value='';setCat('Все');setFavOnly(true);
  goCatalog()});
 /* brand, size and sort for the catalogue */
