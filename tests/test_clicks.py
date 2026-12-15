@@ -97,8 +97,14 @@ async def run(b, url, w, mob):
 
     # ---------- головна: герой, новинки, категорії ----------
     await home()
-    if await click('.sphbtns .btn.d', 'кнопка героя «Перейти в каталог»'):
+    if await click('#sphB', 'кнопка героя «Каталог»'):
         check((await st())['catv'], 'кнопка героя → каталог')
+    await home()
+    if await click('#sphBuy', 'кнопка героя «Обрати розмір»'):
+        check(await pg.evaluate("document.documentElement.classList.contains('pv-open')||!!document.querySelector('.pvw.on')"), 'кнопка героя «Обрати розмір» відкриває річ')
+    await home()
+    if await click('.spsdots button:nth-child(2)', 'крапка на сцені героя', 500):
+        check(await pg.evaluate("document.querySelectorAll('.spsi')[1].classList.contains('on')&&document.getElementById('sphBuy').dataset.open===document.querySelectorAll('.spsi')[1].dataset.open"), 'крапка перемикає річ на сцені разом з кнопкою')
     await home()
     if await click('#bestG .card .fav', 'сердечко на картці «Новинки»', 500):
         check((await st())['favs'] == 1, 'сердечко на картці «Новинки» додає в обране')

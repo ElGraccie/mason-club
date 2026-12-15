@@ -182,6 +182,37 @@ details>summary::-webkit-details-marker{display:none}
 .sphpi.mid{height:100%}
 .sphpi:hover{transform:translateY(-4px)}
 .sphpi img{width:100%;height:100%;object-fit:cover}
+/* stage (variant «А», Dec 2026): the newest piece large on red light, info and buttons beside/below it */
+.sps{display:none}
+.sph.stage{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:clamp(420px,40vw,560px)}
+.sph.stage>.sphimg,.sph.stage>.sphp,.sph.stage>.sphlogo{display:none!important}
+.sph.stage>.sps{display:block;grid-column:2;grid-row:1;position:relative;overflow:hidden;border-radius:var(--r);box-shadow:var(--sh);touch-action:pan-y;
+ background:radial-gradient(58% 55% at 50% 52%,rgba(200,32,47,.55),rgba(200,32,47,.08) 62%,transparent 78%),#0E0E11;animation:rise .5s .06s var(--ease2) both}
+.spsl{position:absolute;inset:0}
+.spsi{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.spsi img{width:84%;height:84%;object-fit:contain;transform:scale(.9) rotate(-2deg);transition:transform 1s var(--out)}
+.spsi img:not(.lit){width:70%;height:70%;border-radius:var(--r2);background:var(--t0);object-fit:cover}
+.spsi img.lit{mix-blend-mode:lighten}
+.spsi.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.spsi.on img{transform:scale(1) rotate(-6deg)}
+.spsi.out img{transform:scale(1.06) rotate(-9deg)}
+@media(hover:hover){.spsi.on:hover img{transform:scale(1.03) rotate(-4deg)}}
+.spstag{position:absolute;left:16px;top:16px;z-index:2;padding:6px 12px;border-radius:999px;background:var(--pri);color:var(--prit);font-weight:700;font-size:12.5px}
+.spsdots{position:absolute;left:0;right:0;bottom:12px;z-index:2;display:flex;justify-content:center;gap:2px}
+.spsdots button{width:26px;height:24px;display:grid;place-items:center;border-radius:12px}
+.spsdots button::before{content:"";width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.32);transition:width .45s var(--ease),background .3s}
+.spsdots button.on::before{width:22px;background:#fff}
+.sph.stage .sphc{justify-content:flex-end}
+.sph.stage .sph1{order:-1;font-size:15px;font-weight:700;letter-spacing:0;line-height:1.3;color:var(--mute)}
+.sph.stage .sphtg{display:none}
+.sph.stage .sphsub{order:-1;margin-top:8px;font-size:15px}
+.sti{margin-top:auto}
+.stib{color:var(--red);font-weight:700;font-size:14px}
+.stin{margin:6px 0 10px;font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.035em;overflow-wrap:anywhere}
+.stip{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-weight:800;font-size:22px}
+.stip s{color:var(--mute);font-weight:600;font-size:16px}
+.stip span{color:var(--mute);font-weight:600;font-size:15px;letter-spacing:.04em}
+.sph.stage .sphbtns{margin-top:0;padding-top:24px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* ===== motion, as in the CRM: spring curve, views slide in, words rise, cards rise again when the catalogue changes ===== */
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}}
@@ -237,6 +268,13 @@ html.rvon .rv.in{opacity:1;translate:none;scale:none}
  .sphbtns{padding-top:22px}
  .sph1{font-size:30px}.sphsub{font-size:15px;margin-top:10px}
  .sphbtns .btn{flex:1}
+ .sph.stage{grid-template-columns:1fr;grid-template-rows:none}
+ .sph.stage>.sps{grid-column:1;grid-row:1;aspect-ratio:1/1.02}
+ .sph.stage .sphc{grid-row:2;min-height:0;padding:14px 8px 0;background:none;box-shadow:none;justify-content:flex-start}
+ .sph.stage .sphsub{display:none}
+ .sti{margin-top:0}
+ .sph.stage .sph1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .stin{font-size:34px}
 }
 
 /* ---------- sections ---------- */
@@ -968,10 +1006,19 @@ html.rv-open{overflow:hidden}
 </div>
 
 <section class="hero" id="top">
-  <div class="sph nophoto wait brand" id="sph"><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOB__" alt="Mason Club"><div class="sphc"><h1 class="disp sph1" id="sphT">Стрітвір і брендовий одяг</h1><p class="sphsub">Нові речі вже в наявності. Відправляємо Новою Поштою за 24 години, а платиш у відділенні, коли річ підійшла.</p><div class="sphbtns"><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a><a class="btn o" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати в Telegram</a></div></div></div>
+  <div class="sph nophoto wait brand" id="sph"><img class="sphimg" id="sphImg" alt="" hidden><img class="sphimg sphimgm" id="sphImgM" alt="" hidden><div class="sphp" id="sphP" hidden></div><img class="sphlogo" src="__LOGOB__" alt="Mason Club"><div class="sps" id="sps" hidden></div><div class="sphc"><div class="sti" id="stInf" hidden></div><h1 class="disp sph1" id="sphT">Стрітвір і брендовий одяг</h1><p class="sphsub">Нові речі вже в наявності. Відправляємо Новою Поштою за 24 години, а платиш у відділенні, коли річ підійшла.</p><div class="sphbtns"><button class="btn d sphbuy" type="button" id="sphBuy" hidden>Обрати розмір</button><a class="btn d" href="#drop" id="sphB">Перейти в каталог</a><a class="btn o sphtg" href="https://t.me/masonclubb" target="_blank" rel="noopener">Написати в Telegram</a></div></div></div>
 </section>
 <script>/* hero: show the last known photo at once, instead of a flash of the placeholder while the shop data loads */
+/* stage: the newest pieces on red light, one at a time. stageDraw is shared with the main script */
+window.stageDraw=function(L){var S=document.getElementById('sph'),st=document.getElementById('sps'),inf=document.getElementById('stInf'),buy=document.getElementById('sphBuy'),cat=document.getElementById('sphB');if(!S||!st)return;
+ var E=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var on=!!(L&&L.length);S.classList.toggle('stage',on);st.hidden=inf.hidden=buy.hidden=!on;cat.textContent=on?'Каталог':'Перейти в каталог';cat.classList.toggle('o',on);cat.classList.toggle('d',!on);if(!on){st.innerHTML='';st.dataset.k='';return}
+ var k=L.map(function(q){return q.id+q.u+q.pr}).join();if(st.dataset.k===k)return;st.dataset.k=k;
+ st.innerHTML='<span class="spstag" id="spsTag"></span><div class="spsl">'+L.map(function(q,i){return '<button class="spsi'+(i?'':' on')+'" type="button" data-open="'+E(q.id)+'" aria-label="Відкрити '+E(q.n)+'"><img alt="" src="'+E(q.u)+'"'+(i?' loading="lazy"':' fetchpriority="high"')+' decoding="async"></button>'}).join('')+'</div>'+
+  (L.length>1?'<div class="spsdots">'+L.map(function(q,i){return '<button type="button" data-i="'+i+'"'+(i?'':' class="on"')+' aria-label="Річ '+(i+1)+'"></button>'}).join('')+'</div>':'');
+ st._L=L;window.stageShow&&window.stageShow(0,true)||(function(){var q=L[0];document.getElementById('spsTag').textContent=q.t||'Новинка';inf.innerHTML='<div class="stib">'+E(q.b)+'</div><div class="stin">'+E(q.n)+'</div><div class="stip">'+q.pr+'<span>'+E(q.sz)+'</span></div>';buy.dataset.open=q.id})()};
 (function(){var S=document.getElementById('sph');if(!S)return;var c=null;try{c=JSON.parse(localStorage.getItem('mason_hero')||'null')}catch(e){}
+ try{var sc=JSON.parse(localStorage.getItem('mason_stage')||'null');if(sc&&sc.length){stageDraw(sc);S.classList.remove('wait');c=null}}catch(e){}
  if(c&&(c.u||c.um)){var a=document.getElementById('sphImg'),b=document.getElementById('sphImgM');a.src=c.u||c.um;a.hidden=false;if(c.um){b.src=c.um;b.hidden=false;S.classList.add('hasm')}S.classList.remove('nophoto')}
  if(c&&c.t)document.getElementById('sphT').textContent=c.t;
  setTimeout(function(){S.classList.remove('wait')},4000)})();</script>
@@ -1536,7 +1583,7 @@ const showGrp=g=>{$('#cSr').value='';if(favOnly)setFavOnly(false);if(saleOnly)se
 $('#bestAll').addEventListener('click',e=>{e.preventDefault();showCat('Все')});
 $('#navDD').addEventListener('click',e=>{const a=e.target.closest('[data-ddg]');if(!a)return;e.preventDefault();showGrp(a.dataset.ddg)});
 $('#splG').addEventListener('click',e=>{const t=e.target.closest('[data-cat]');if(t)showCat(t.dataset.cat)});
-[$('#bestG'),$('#seenG'),$('#sphP')].forEach(g=>g.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))}));
+[$('#bestG'),$('#seenG'),$('#sphP'),$('#sps')].forEach(g=>g.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openProduct(o.dataset.open,true,o.closest('.card')?.querySelector('.ph'))}));
 /* hero: owner's photo + title from the admin; without a photo the cloud logo stands on the glow */
 function setHero(v){v=v||{};const im=$('#sphImg'),imM=$('#sphImgM'),ok=okImg(v.heroImg||''),okM=okImg(v.heroImgM||'');$('#sphT').textContent=v.heroT||'Стрітвір і брендовий одяг';
  $('#sph').classList.toggle('nophoto',!ok&&!okM);$('#sph').classList.toggle('hasm',okM);
@@ -1544,6 +1591,31 @@ function setHero(v){v=v||{};const im=$('#sphImg'),imM=$('#sphImgM'),ok=okImg(v.h
  imM.hidden=!okM;if(okM){const u=blobUrl(v.heroImgM);if(imM.getAttribute('src')!==u)imM.src=u}
  {const ai=$('#aboutImg');if(ai&&(ok||okM)){const u=blobUrl(ok?v.heroImg:v.heroImgM);if(ai.getAttribute('src')!==u)ai.src=u}}$('#sph').classList.remove('wait');try{localStorage.setItem('mason_hero',JSON.stringify({u:ok?blobUrl(v.heroImg):okM?blobUrl(v.heroImgM):'',um:okM?blobUrl(v.heroImgM):'',t:v.heroT||''}))}catch(_){}
  renderHeroPicks()}
+/* hero stage: up to 5 newest pieces in stock, shown one at a time on red light (owner's choice, Dec 2026) */
+function stageList(){let L=[];try{L=P}catch(_){}
+ return L.filter(p=>okImg(p.img)&&!soldAll(p)).sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,5)
+  .map(p=>({id:p.id,u:blobUrl(p.img),b:p.b||'',n:p.n,t:p.t||'Новинка',pr:(p.op>p.p?`<s>${fmt(p.op)}</s>`:'')+fmt(p.p),sz:p.s.filter(z=>!isSold(p,z)).join(' · ')}))}
+function renderStage(){const L=stageList();stageDraw(L);try{localStorage.setItem('mason_stage',JSON.stringify(L.filter(q=>!/^blob:/.test(q.u))))}catch(_){}
+ $('#sps').querySelectorAll('.spsi img').forEach(im=>{const f=()=>{try{/* cut-out (transparent) or black background: the piece stands straight on the light; otherwise it gets a tile */
+   const c=document.createElement('canvas');c.width=c.height=12;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,12,12);const d=g.getImageData(0,0,12,12).data;
+   const ok=[0,11,132,143].every(i=>{const q=i*4;return d[q+3]<40||d[q]+d[q+1]+d[q+2]<75});im.classList.toggle('lit',ok)}catch(_){}};if(im.complete)f();else im.addEventListener('load',f,{once:true})})}
+(()=>{const st=$('#sps'),inf=$('#stInf'),buy=$('#sphBuy');let cur=0,tm=0;
+ window.stageShow=(i,first)=>{const L=st._L;if(!L||!L.length)return true;i=(i+L.length)%L.length;const q=L[i],old=cur;cur=i;
+  st.querySelectorAll('.spsi').forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('out',j===old&&j!==i&&!first);b.tabIndex=j===i?0:-1});
+  st.querySelectorAll('.spsdots button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('#spsTag').textContent=q.t;buy.dataset.open=q.id;
+  inf.innerHTML=`<div class="stib">${esc(q.b)}</div><div class="stin">${esc(q.n)}</div><div class="stip">${q.pr}<span>${esc(q.sz)}</span></div>`;
+  if(!first&&!reduce)inf.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.16,1,.3,1)'});
+  plan();return true};
+ const plan=()=>{clearTimeout(tm);if(reduce||!st._L||st._L.length<2)return;tm=setTimeout(()=>{if(!document.hidden&&st.getBoundingClientRect().bottom>0)stageShow(cur+1);else plan()},5000)};
+ st.addEventListener('click',e=>{const d=e.target.closest('.spsdots button');if(d){e.stopPropagation();stageShow(+d.dataset.i)}});
+ buy.addEventListener('click',()=>{if(buy.dataset.open)openProduct(buy.dataset.open,true,st.querySelector('.spsi.on img'))});
+ /* swipe left/right on the stage */
+ let x0=null,y0=0,moved=false;st.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;moved=false},{passive:true});
+ st.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){moved=true;stageShow(cur+(dx<0?1:-1))}},{passive:true});
+ st.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+ document.addEventListener('visibilitychange',plan);
+ if(st._L)stageShow(0,true)})();
 /* no hero photo yet: three real pieces (different categories, newest in the middle) on rose light */
 function renderHeroPicks(){const box=$('#sphP'),sph=$('#sph');if(!box||!sph)return;
  let L=[];try{L=P}catch(_){}const ph=L.filter(p=>okImg(p.img)&&!soldAll(p)).sort((a,b)=>(b.created||0)-(a.created||0));
@@ -1567,7 +1639,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 function syncCatv(){const h=location.hash;if(/^#(drop|sale)$/.test(h))openCatalog();else if(!h.startsWith('#p-'))closeCatv()}
 addEventListener('hashchange',syncCatv);addEventListener('popstate',syncCatv);
 if(/^#(drop|sale)$/.test(location.hash))openCatalog();
-function renderShop(){renderNew();if(typeof renderHeroPicks==='function')renderHeroPicks();
+function renderShop(){renderNew();if(typeof renderHeroPicks==='function')renderHeroPicks();if(typeof renderStage==='function')renderStage();
  const cats=['Все',...new Set(P.map(p=>p.c).filter(Boolean))];
  if(!cats.includes(curCat))curCat='Все';
  $('#filters').innerHTML=cats.map(c=>`<button class="chip${c===curCat?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')+`${P.some(isSale)?`<button class="chip salechip${saleOnly?' on':''}" data-sale aria-pressed="${saleOnly}">Акції</button>`:''}<button class="chip favchip${favOnly?' on':''}" data-favonly aria-pressed="${favOnly}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>Обране <b id="favN">${favs.length}</b></button>`;

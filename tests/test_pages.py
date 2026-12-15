@@ -96,6 +96,8 @@ async def main():
                     await pg.wait_for_timeout(300)
                 bad = sorted(set(bad))
                 check(not bad, 'текст читається всюди' + ('' if not bad else ':\n      ' + '\n      '.join(bad[:15])))
+            dup = await pg.evaluate("(()=>{const c={};document.querySelectorAll('[id]').forEach(e=>c[e.id]=(c[e.id]||0)+1);return Object.keys(c).filter(k=>c[k]>1)})()")
+            check(not dup, 'кожен id на сторінці один (однакові id ламають переходи з меню)' + ('' if not dup else ': ' + ', '.join(dup[:5])))
             check(not pg.errs, 'без помилок JS' + ('' if not pg.errs else ': ' + '; '.join(pg.errs[:3])))
             await pg.context.close()
         await b.close()
